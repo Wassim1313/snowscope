@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-28",
+ "snow_day0": "2026-11-29",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -68,7 +68,7 @@
      "cm": 105,
      "p20": 95,
      "p50": 105,
-     "p80": 125,
+     "p80": 115,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 135,
@@ -76,13 +76,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 26,
+       "snowfall_p50_cm": 27,
        "p50_cm": 110
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 44,
+       "snowfall_p50_cm": 51,
        "p50_cm": 105
       }
      },
@@ -183,7 +183,7 @@
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 39,
+       "snowfall_p50_cm": 45,
        "p50_cm": 105
       }
      },
@@ -267,9 +267,9 @@
     "now_cm": 80,
     "start": {
      "cm": 85,
-     "p20": 85,
+     "p20": 80,
      "p50": 85,
-     "p80": 105,
+     "p80": 100,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 130,
@@ -277,14 +277,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 16,
-       "p50_cm": 100
+       "snowfall_p50_cm": 11,
+       "p50_cm": 95
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 17,
-       "p50_cm": 85
+       "snowfall_p50_cm": 7,
+       "p50_cm": 80
       }
      },
      "winters": 46
@@ -319,10 +319,10 @@
     "nights from 137 EUR per person",
     "~85 cm at the start"
    ],
-   "score": 78.6,
+   "score": 79.7,
    "score_parts": {
     "MONEY": 88,
-    "SNOW": 69
+    "SNOW": 71
    },
    "rank": 3
   },
@@ -379,14 +379,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 26,
+       "snowfall_p50_cm": 28,
        "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 44,
-       "p50_cm": 75
+       "snowfall_p50_cm": 51,
+       "p50_cm": 80
       }
      },
      "winters": 46
@@ -421,10 +421,10 @@
     "nights from 146 EUR per person",
     "~80 cm at the start"
    ],
-   "score": 76.7,
+   "score": 78.1,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 62
+    "SNOW": 64
    },
    "rank": 4
   },
@@ -468,26 +468,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 50,
+    "now_cm": 45,
     "start": {
      "cm": 65,
      "p20": 55,
      "p50": 65,
      "p80": 80,
-     "p_ge50": 0.89,
+     "p_ge50": 0.91,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 30,
-       "p50_cm": 70
+       "snowfall_p50_cm": 32,
+       "p50_cm": 65
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 34,
+       "snowfall_p50_cm": 37,
        "p50_cm": 60
       }
      },
@@ -522,10 +522,10 @@
     "nights from 128 EUR per person",
     "~65 cm at the start"
    ],
-   "score": 66.4,
+   "score": 68.6,
    "score_parts": {
     "MONEY": 94,
-    "SNOW": 38
+    "SNOW": 43
    },
    "rank": 5
   },
@@ -574,21 +574,21 @@
      "cm": 85,
      "p20": 75,
      "p50": 85,
-     "p80": 95,
-     "p_ge50": 1.0,
+     "p80": 90,
+     "p_ge50": 0.99,
      "basis": "ensemble+climatology",
      "normal_cm": 125,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 29,
-       "p50_cm": 90
+       "snowfall_p50_cm": 21,
+       "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 59,
+       "snowfall_p50_cm": 60,
        "p50_cm": 85
       }
      },
@@ -623,10 +623,10 @@
     "nights from 201 EUR per person",
     "~85 cm at the start"
    ],
-   "score": 64.9,
+   "score": 66.0,
    "score_parts": {
     "MONEY": 61,
-    "SNOW": 69
+    "SNOW": 71
    },
    "rank": 6
   },
@@ -672,24 +672,24 @@
    "snow": {
     "now_cm": 40,
     "start": {
-     "cm": 50,
-     "p20": 45,
-     "p50": 50,
-     "p80": 60,
-     "p_ge50": 0.39,
+     "cm": 45,
+     "p20": 40,
+     "p50": 45,
+     "p80": 55,
+     "p_ge50": 0.3,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 24,
-       "p50_cm": 60
+       "snowfall_p50_cm": 13,
+       "p50_cm": 55
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 12,
        "p50_cm": 45
       }
      },
@@ -714,7 +714,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.55,
+   "value_cm_per_eur": 0.49,
    "pros": [
     "113 km of pistes",
     "skiing up to 3913 m",
@@ -723,12 +723,12 @@
    "cons": [
     "1,921 EUR per person",
     "nights from 128 EUR per person",
-    "~50 cm at the start"
+    "~45 cm at the start"
    ],
-   "score": 57.7,
+   "score": 57.1,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 15
+    "SNOW": 14
    },
    "rank": 7
   },
@@ -774,25 +774,25 @@
    "snow": {
     "now_cm": 30,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
-     "p80": 55,
-     "p_ge50": 0.32,
+     "cm": 40,
+     "p20": 35,
+     "p50": 40,
+     "p80": 50,
+     "p_ge50": 0.2,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 26,
-       "p50_cm": 55
+       "snowfall_p50_cm": 13,
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 31,
-       "p50_cm": 45
+       "snowfall_p50_cm": 24,
+       "p50_cm": 40
       }
      },
      "winters": 46
@@ -816,7 +816,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.49,
+   "value_cm_per_eur": 0.44,
    "pros": [
     "215 km of pistes",
     "skiing up to 3526 m",
@@ -825,12 +825,12 @@
    "cons": [
     "2,081 EUR per person",
     "nights from 146 EUR per person",
-    "~45 cm at the start"
+    "~40 cm at the start"
    ],
-   "score": 49.8,
+   "score": 49.5,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 8
+    "SNOW": 7
    },
    "rank": 8
   },
@@ -876,24 +876,24 @@
    "snow": {
     "now_cm": 25,
     "start": {
-     "cm": 40,
-     "p20": 35,
-     "p50": 40,
-     "p80": 65,
-     "p_ge50": 0.3,
+     "cm": 35,
+     "p20": 30,
+     "p50": 35,
+     "p80": 55,
+     "p_ge50": 0.24,
      "basis": "ensemble+climatology",
      "normal_cm": 110,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 36,
-       "p50_cm": 60
+       "snowfall_p50_cm": 25,
+       "p50_cm": 50
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 30,
+       "snowfall_p50_cm": 23,
        "p50_cm": 35
       }
      },
@@ -918,7 +918,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.33,
+   "value_cm_per_eur": 0.29,
    "pros": [
     "118 km of pistes",
     "skiing up to 3213 m"
@@ -926,7 +926,7 @@
    "cons": [
     "2,097 EUR per person",
     "nights from 128 EUR per person",
-    "~40 cm at the start"
+    "~35 cm at the start"
    ],
    "score": 45.6,
    "score_parts": {
@@ -978,9 +978,9 @@
     "now_cm": 80,
     "start": {
      "cm": 95,
-     "p20": 90,
+     "p20": 85,
      "p50": 95,
-     "p80": 110,
+     "p80": 105,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
@@ -988,13 +988,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 36,
-       "p50_cm": 105
+       "snowfall_p50_cm": 25,
+       "p50_cm": 100
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 35,
+       "snowfall_p50_cm": 34,
        "p50_cm": 95
       }
      },
@@ -1029,10 +1029,10 @@
     "nights from 342 EUR per person",
     "~95 cm at the start"
    ],
-   "score": 42.3,
+   "score": 42.9,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 85
+    "SNOW": 86
    },
    "rank": 10
   }
