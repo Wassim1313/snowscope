@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>SnowScope · 5-day snow forecast widget</title>
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F4F7FB;--bg3:#EBF1FA;--hair:rgba(11,18,32,.09);--outline:#DCE3EE;
+  --ink:#0B1220;--ink2:#364152;--ink3:#64748B;--accent:#1463F3;--accent-ink:#0E4FC4;
+  --accent-tint:#EAF2FF;--bar:#1463F3;--bar-bg:#E2E8F0;--shadow:0 1px 3px rgba(11,18,32,.07);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#111927;--bg2:#182334;--bg3:#1E2C42;--hair:rgba(255,255,255,.10);--outline:#29374E;
+  --ink:#F2F5F9;--ink2:#C5CEDA;--ink3:#8F9BAC;--accent:#5C9DFF;--accent-ink:#8DBBFF;
+  --accent-tint:#172B4D;--bar:#5C9DFF;--bar-bg:#243247;--shadow:0 1px 3px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#111927;--bg2:#182334;--bg3:#1E2C42;--hair:rgba(255,255,255,.10);--outline:#29374E;
+    --ink:#F2F5F9;--ink2:#C5CEDA;--ink3:#8F9BAC;--accent:#5C9DFF;--accent-ink:#8DBBFF;
+    --accent-tint:#172B4D;--bar:#5C9DFF;--bar-bg:#243247;--shadow:0 1px 3px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent;color:var(--ink);
+  font:13.5px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.card{background:var(--bg);border:1px solid var(--outline);border-radius:14px;
+  padding:12px 13px 10px;box-shadow:var(--shadow);width:100%;max-width:100%}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hd-l{min-width:0;flex:1}
+.title{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.25px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title:hover{color:var(--accent)}
+.sub{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.utog{display:inline-flex;border:1px solid var(--outline);border-radius:8px;overflow:hidden;flex:none;background:var(--bg2)}
+.utog button{border:0;background:transparent;color:var(--ink3);font:600 11px/1 system-ui,sans-serif;
+  padding:5px 7px;cursor:pointer;transition:background .12s,color .12s}
+.utog button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 9px}
+.kpi{background:var(--bg2);border-radius:10px;padding:7px 10px;min-width:0}
+.kpi.hl{background:var(--accent-tint)}
+.kpi-l{font-size:10.5px;font-weight:650;letter-spacing:.3px;text-transform:uppercase;color:var(--ink3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.hl .kpi-l{color:var(--accent-ink)}
+.kpi-v{font-size:19px;font-weight:760;letter-spacing:-.4px;color:var(--ink);margin-top:1px;line-height:1.15}
+.kpi.hl .kpi-v{color:var(--accent-ink)}
+.kpi-s{font-size:11px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:4px}
+.day{background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:6px 4px 6px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
+.day.now{background:var(--accent-tint);border-color:color-mix(in srgb,var(--accent) 26%,transparent)}
+.dw{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.15;white-space:nowrap}
+.day.now .dw{color:var(--accent-ink)}
+.dd{font-size:10px;color:var(--ink3);line-height:1.15;margin-top:1px}
+.barw{height:24px;width:100%;display:flex;align-items:flex-end;justify-content:center;margin:5px 0 4px}
+.bar{width:14px;border-radius:4px 4px 2px 2px;background:var(--bar-bg);min-height:3px;transition:height .2s}
+.bar.on{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 74%,#09265C))}
+.nw{font-size:11.5px;font-weight:720;color:var(--accent-ink);line-height:1.15;white-space:nowrap}
+.nw.z{color:var(--ink3);font-weight:500}
+.dp{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.15;white-space:nowrap}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;
+  padding-top:7px;border-top:1px solid var(--hair);font-size:11px;color:var(--ink3)}
+.brand{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.brand:hover{color:var(--accent)}
+.brand svg{width:15px;height:15px;flex:none;border-radius:3px}
+.more{font-weight:650;color:var(--accent-ink);white-space:nowrap}
+.more:hover{text-decoration:underline}
+.msg{padding:22px 12px;text-align:center;color:var(--ink3);font-size:13px}
+.msg a{color:var(--accent);font-weight:600}
+body.compact .card{padding:10px 11px 9px}
+body.compact .kpis{display:none}
+body.compact .strip{margin-top:8px}
+body.compact .barw{height:18px;margin:4px 0 3px}
+body.compact .ft{margin-top:7px;padding-top:6px}
+@media (max-width:300px){
+  .card{padding:10px 9px 9px}
+  .strip{gap:3px}
+  .day{padding:5px 2px}
+  .nw,.dp{font-size:10.5px}
+  .kpi-v{font-size:17px}
+  .ft{font-size:10.5px;gap:4px}
+}
+</style>
+</head>
+<body>
+<div class="card" id="w" role="region" aria-label="5-day snow forecast">
+  <div class="msg" id="st">Loading forecast…</div>
+</div>
+<script>
+(function(){
+  const SITE = "https://snowscope.app/";
+  const qp = new URLSearchParams(location.search);
+  const rawSlug = (qp.get("resort") || qp.get("s") || qp.get("slug") || "").trim().toLowerCase();
+  if (!rawSlug) { location.replace("./preview.html"); return; }
+
+  const hideCredit = qp.get("credit") === "0";
+  const theme = (qp.get("theme") || "light").toLowerCase();
+  document.documentElement.dataset.theme = (theme === "dark" || theme === "auto") ? theme : "light";
+  if (qp.get("compact") === "1" || qp.get("compact") === "true") document.body.classList.add("compact");
+
+  const I18N = {
+    en: {
+      days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+      today: "Today", depth: "Snow depth", fresh5: "5-day new snow",
+      base: "Base", upper: "Upper slopes", fc5: "5-day forecast",
+      dry: "Dry spell", powered: "Powered by SnowScope", full: "Full forecast",
+      notFound: "Resort not found.", browse: "Choose a resort"
+    },
+    fr: {
+      days: ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],
+      today: "Auj.", depth: "Neige au sol", fresh5: "Neige fraîche 5 j",
+      base: "Bas", upper: "Sommet", fc5: "Prévision 5 jours",
+      dry: "Temps sec", powered: "Propulsé par SnowScope", full: "Prévision complète",
+      notFound: "Station introuvable.", browse: "Choisir une station"
+    },
+    de: {
+      days: ["So","Mo","Di","Mi","Do","Fr","Sa"],
+      today: "Heute", depth: "Schneehöhe", fresh5: "Neuschnee 5 Tage",
+      base: "Tal", upper: "Berg", fc5: "5-Tage-Prognose",
+      dry: "Trocken", powered: "Powered by SnowScope", full: "Alle Details",
+      notFound: "Skigebiet nicht gefunden.", browse: "Skigebiet wählen"
+    },
+    it: {
+      days: ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"],
+      today: "Oggi", depth: "Neve al suolo", fresh5: "Neve fresca 5 gg",
+      base: "Valle", upper: "Monte", fc5: "Previsione 5 giorni",
+      dry: "Asciutto", powered: "Powered by SnowScope", full: "Previsione completa",
+      notFound: "Località non trovata.", browse: "Scegli una località"
+    },
+    es: {
+      days: ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],
+      today: "Hoy", depth: "Espesor nieve", fresh5: "Nieve nueva 5 d",
+      base: "Base", upper: "Cota alta", fc5: "Previsión 5 días",
+      dry: "Sin nevadas", powered: "Con datos de SnowScope", full: "Previsión completa",
+      notFound: "Estación no encontrada.", browse: "Elegir estación"
+    }
+  };
+  const langParam = (qp.get("lang") || "en").slice(0,2).toLowerCase();
+  const lang = I18N[langParam] ? langParam : "en";
+  document.documentElement.lang = lang;
+  const T = I18N[lang];
+
+  const LOGO = '<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#09265C"/><stop offset="1" stop-color="#165CC4"/></linearGradient><clipPath id="sc"><rect width="108" height="108" rx="24"/></clipPath></defs><g clip-path="url(#sc)"><rect width="108" height="108" fill="url(#sg)"/><path fill="#fff" fill-opacity=".18" d="M0,78 L26,50 L40,62 L60,34 L80,56 L92,46 L108,62 L108,108 L0,108 Z"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M8,74 L26,50 L40,62 L60,34 L80,56 L92,46 L100,54"/><path fill="#fff" d="M60,34 L52,45 L57,43 L60,47 L64,43 L68,45 Z"/></g></svg>';
+
+  function shardId(slug) {
+    let h = 2166136261;
+    const b = new TextEncoder().encode(slug);
+    for (let i = 0; i < b.length; i++) {
+      h ^= b[i];
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return (h & 63).toString(16).padStart(2, "0");
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function fmtSnow(cm, unit, plus) {
+    if (cm === null || cm === undefined) return "—";
+    const v = unit === "in" ? Math.round(cm / 2.54) : Math.round(cm);
+    if (plus) return v > 0 ? ("+" + v + " " + unit) : "—";
+    return v + " " + unit;
+  }
+
+  function fmtElev(b, t, unit) {
+    if (!b && !t) return "";
+    const conv = m => unit === "in" ? Math.round(m * 3.28084).toLocaleString("en-US") : Math.round(m).toLocaleString("en-US");
+    const u = unit === "in" ? "ft" : "m";
+    if (b && t) return conv(b) + "–" + conv(t) + " " + u;
+    return conv(t || b) + " " + u;
+  }
+
+  function notifyHeight(slug) {
+    try {
+      const h = document.getElementById("w").getBoundingClientRect().height;
+      window.parent && window.parent.postMessage({type: "snowscope-widget-height", slug: slug, height: Math.ceil(h)}, "*");
+    } catch (_) {}
+  }
+
+  async function loadShard(slug) {
+    const res = await fetch("../snow/w/" + shardId(slug) + ".json", {cache: "default"});
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }
+
+  async function resolveResort(slug) {
+    const sh = await loadShard(slug);
+    const rec = sh.r && sh.r[slug];
+    if (!rec) return null;
+    if (rec.a) {
+      const sh2 = await loadShard(rec.a);
+      const rec2 = sh2.r && sh2.r[rec.a];
+      return rec2 ? {slug: rec.a, dates: sh2.dates, rec: rec2} : null;
+    }
+    return {slug: slug, dates: sh.dates, rec: rec};
+  }
+
+  function render(slug, dates, rec, unit) {
+    const days = (rec.d || []).slice(0, 5);
+    const d0 = days[0] || [null, null];
+    const dep0 = d0[0];
+    const dispVal = cm => (cm === null || cm === undefined) ? null : (unit === "in" ? Math.round(cm / 2.54) : Math.round(cm));
+    const dispNew = days.map(x => dispVal(x ? x[1] : null));
+    const sum5Disp = dispNew.reduce((acc, v) => acc + (v && v > 0 ? v : 0), 0);
+    const maxNew = Math.max(unit === "in" ? 8 : 20, ...dispNew.map(v => v || 0));
+
+    const where = [rec.g, rec.c].filter(Boolean).join(", ");
+    const elev = fmtElev(rec.b, rec.t, unit);
+    const sub = [where, elev].filter(Boolean).join(" · ");
+
+    const rawPath = rec.p || ("resorts/" + slug + ".html");
+    const sep = rawPath.includes("?") ? "&" : "?";
+    const href = SITE + rawPath + sep + "utm_source=widget&utm_medium=embed&utm_campaign=" + encodeURIComponent(slug);
+
+    const bdDisp = dispVal(rec.bd);
+    const d0Disp = dispVal(dep0);
+    const baseSub = (bdDisp !== null && d0Disp !== null && bdDisp < d0Disp)
+      ? (T.base + " " + bdDisp + " " + unit)
+      : T.upper;
+    const freshSub = sum5Disp > 0 ? T.fc5 : T.dry;
+    const freshVal = sum5Disp > 0 ? ("+" + sum5Disp + " " + unit) : ("0 " + unit);
+
+    const cols = dates.slice(0, 5).map((iso, idx) => {
+      const dt = new Date(iso + "T12:00:00Z");
+      const dow = idx === 0 ? T.today : T.days[dt.getUTCDay()];
+      const dom = dt.getUTCDate();
+      const pair = days[idx] || [null, null];
+      const dep = pair[0], nv = dispNew[idx];
+      const hasNew = nv !== null && nv > 0;
+      const pct = hasNew ? Math.max(18, Math.min(100, Math.round((nv / maxNew) * 100))) : 12;
+      return '<div class="day' + (idx === 0 ? " now" : "") + '">' +
+        '<div class="dw">' + esc(dow) + '</div>' +
+        '<div class="dd">' + dom + '</div>' +
+        '<div class="barw"><div class="bar' + (hasNew ? " on" : "") + '" style="height:' + pct + '%"></div></div>' +
+        '<div class="nw' + (hasNew ? "" : " z") + '">' + esc(hasNew ? ("+" + nv + " " + unit) : "—") + '</div>' +
+        '<div class="dp">' + esc(fmtSnow(dep, unit, false)) + '</div>' +
+      '</div>';
+    }).join("");
+
+    const box = document.getElementById("w");
+    box.setAttribute("aria-label", T.fc5 + " · " + rec.n);
+    box.innerHTML =
+      '<div class="hd">' +
+        '<div class="hd-l">' +
+          '<a class="title" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(rec.n) + '</a>' +
+          (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') +
+        '</div>' +
+        '<div class="utog" role="group" aria-label="Units">' +
+          '<button type="button" data-u="cm" aria-pressed="' + (unit === "cm") + '">cm</button>' +
+          '<button type="button" data-u="in" aria-pressed="' + (unit === "in") + '">in</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><div class="kpi-l">' + esc(T.depth) + '</div><div class="kpi-v">' + esc(fmtSnow(dep0, unit, false)) + '</div><div class="kpi-s">' + esc(baseSub) + '</div></div>' +
+        '<div class="kpi' + (sum5Disp > 0 ? " hl" : "") + '"><div class="kpi-l">' + esc(T.fresh5) + '</div><div class="kpi-v">' + esc(freshVal) + '</div><div class="kpi-s">' + esc(freshSub) + '</div></div>' +
+      '</div>' +
+      '<div class="strip">' + cols + '</div>' +
+      '<div class="ft">' +
+        '<a class="brand" href="' + esc(href) + '" target="_blank" rel="noopener">' + LOGO + '<span>' + esc(hideCredit ? T.fc5 : T.powered) + '</span></a>' +
+        '<a class="more" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(T.full) + ' ↗</a>' +
+      '</div>';
+
+    box.querySelectorAll(".utog button").forEach(btn => {
+      btn.addEventListener("click", () => render(slug, dates, rec, btn.dataset.u));
+    });
+    notifyHeight(slug);
+  }
+
+  resolveResort(rawSlug).then(found => {
+    if (!found) {
+      document.getElementById("w").innerHTML = '<div class="msg">' + esc(T.notFound) + ' <a href="./preview.html" target="_blank" rel="noopener">' + esc(T.browse) + '</a></div>';
+      notifyHeight(rawSlug);
+      return;
+    }
+    const up = (qp.get("units") || "").toLowerCase();
+    const unit = (up === "in" || up === "cm") ? up : (found.rec.u || "cm");
+    render(found.slug, found.dates, found.rec, unit);
+  }).catch(() => {
+    document.getElementById("w").innerHTML = '<div class="msg">' + esc(T.notFound) + ' <a href="' + esc(SITE) + '" target="_blank" rel="noopener">SnowScope</a></div>';
+    notifyHeight(rawSlug);
+  });
+})();
+</script>
+</body>
+</html>

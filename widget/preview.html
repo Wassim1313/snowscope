@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Free Ski Resort Snow Forecast Widget · SnowScope</title>
+<meta name="description" content="Embed a free, lightweight 5-day snow forecast widget adapted exclusively for your ski station.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#F4F6F9;--surface:#FFFFFF;--surface2:#EEF2F8;--hair:rgba(11,18,32,.09);--outline:#D3DAE3;
+  --ink:#0B1220;--ink2:#364152;--ink3:#5A6577;--accent:#1463F3;--accent-ink:#0E4FC4;
+  --accent-tint:#E6EFFF;--good:#0B7A53;--good-tint:#E3F5EC;--shadow:0 4px 18px rgba(11,18,32,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{background:var(--surface);border-bottom:1px solid var(--hair)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.3px}
+.brand img{width:28px;height:28px;border-radius:7px}
+.badge{display:inline-flex;align-items:center;background:var(--accent-tint);color:var(--accent-ink);
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+main{padding:26px 0 44px}
+h1{margin:6px 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.6px}
+.lede{margin:0 0 22px;color:var(--ink2);max-width:680px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.over{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.stage{background:linear-gradient(145deg,#EDF2FA,#F8FAFC);border:1px dashed var(--outline);border-radius:14px;
+  padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px}
+.stage.darkbg{background:linear-gradient(145deg,#0B111C,#162133);border-color:#2A3950}
+.frame-wrap{width:100%;max-width:390px;transition:max-width .18s}
+.frame-wrap.narrow{max-width:290px}
+.frame-wrap iframe{width:100%;border:0;border-radius:14px;display:block;overflow:hidden}
+.credit-preview{margin:5px 6px 0;font-size:11px;text-align:right;color:#64748b}
+.stage.darkbg .credit-preview{color:#94a3b8}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.ctrl{display:flex;flex-direction:column;gap:5px}
+.ctrl label{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.4px}
+.seg{display:inline-flex;border:1px solid var(--outline);border-radius:10px;overflow:hidden;background:var(--surface2)}
+.seg button{border:0;background:transparent;color:var(--ink2);font:600 12.5px/1 system-ui,sans-serif;
+  padding:7px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.code-box{position:relative;margin-top:8px}
+textarea.code{width:100%;min-height:136px;border:1px solid var(--outline);border-radius:12px;
+  background:#0F172A;color:#E2E8F0;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  padding:12px 13px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;
+  border-radius:10px;border:0;font:650 13.5px/1 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-ink);text-decoration:none}
+.btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--outline)}
+.btn.sec:hover{background:#E3EAF4;text-decoration:none}
+.copied{font-size:12.5px;font-weight:650;color:var(--good);background:var(--good-tint);
+  padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .18s}
+.copied.show{opacity:1}
+.notes{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2);
+  font-size:13px;color:var(--ink2)}
+.notes ul{margin:4px 0 0;padding-left:18px}
+.notes li{margin:3px 0}
+.picker{margin-top:22px}
+.search-wrap{position:relative;max-width:440px}
+.search-wrap input{width:100%;height:42px;border-radius:11px;border:1px solid var(--outline);
+  background:var(--surface);padding:0 14px;font:14px system-ui,sans-serif;color:var(--ink)}
+.search-wrap input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.res-list{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.res-list button{width:100%;text-align:left;padding:8px 11px;border-radius:10px;border:1px solid var(--outline);
+  background:var(--surface);cursor:pointer;font:600 13px/1.3 system-ui,sans-serif;color:var(--ink)}
+.res-list button:hover{border-color:var(--accent);background:var(--accent-tint)}
+.res-list small{display:block;font-weight:500;color:var(--ink3);font-size:11.5px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink3);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../logo.svg" alt="" width="28" height="28">SnowScope</a>
+  <span class="badge">Free Embeddable Widget</span>
+</div></header>
+
+<main class="wrap">
+  <div class="over" id="eyebrow">Station snow widget</div>
+  <h1 id="heading">Free 5-day snow forecast widget</h1>
+  <p class="lede" id="lede">Add a live 5-day snow forecast adapted exclusively for your station. Lightweight HTML iframe, automatically refreshed every day, completely free with no account, no API key and no ads.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <div class="over" style="margin:0">Live preview</div>
+        <div class="seg" role="group" aria-label="Preview width" id="w-seg">
+          <button type="button" data-w="standard" aria-pressed="true">Card</button>
+          <button type="button" data-w="narrow" aria-pressed="false">Sidebar</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="frame-wrap" id="fwrap">
+          <iframe id="prev" src="about:blank" width="100%" height="286" frameborder="0" loading="lazy" title="5-day snow forecast widget preview"></iframe>
+          <p class="credit-preview" id="cprev">Powered by <a href="https://snowscope.app/" target="_blank" rel="noopener" style="color:#1463F3;font-weight:600">SnowScope</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="over">Customize &amp; embed</div>
+      <div class="ctrl-row">
+        <div class="ctrl">
+          <label>Theme</label>
+          <div class="seg" data-k="theme">
+            <button type="button" data-v="light" aria-pressed="true">Light</button>
+            <button type="button" data-v="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-v="auto" aria-pressed="false">Auto</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <label>Units</label>
+          <div class="seg" data-k="units">
+            <button type="button" data-v="cm" aria-pressed="true">cm</button>
+            <button type="button" data-v="in" aria-pressed="false">in</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <label>Layout</label>
+          <div class="seg" data-k="compact">
+            <button type="button" data-v="0" aria-pressed="true">Standard</button>
+            <button type="button" data-v="1" aria-pressed="false">Compact</button>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl">
+          <label>Language</label>
+          <div class="seg" data-k="lang">
+            <button type="button" data-v="en" aria-pressed="true">EN</button>
+            <button type="button" data-v="de" aria-pressed="false">DE</button>
+            <button type="button" data-v="fr" aria-pressed="false">FR</button>
+            <button type="button" data-v="it" aria-pressed="false">IT</button>
+            <button type="button" data-v="es" aria-pressed="false">ES</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="over" style="margin-top:6px;margin-bottom:4px">HTML embed code (copy &amp; paste)</div>
+      <div class="code-box">
+        <textarea class="code" id="code" readonly spellcheck="false" aria-label="HTML embed code"></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn pri" type="button" id="copy">Copy embed code</button>
+        <a class="btn sec" id="resortLink" href="../" target="_blank" rel="noopener">Open full resort page</a>
+        <span class="copied" id="copied" role="status">Copied!</span>
+      </div>
+
+      <div class="notes">
+        <strong>Works everywhere</strong>
+        <ul>
+          <li>Paste into WordPress (Custom HTML block), Wix, Squarespace, Webflow, Shopify, or any HTML page.</li>
+          <li>Zero scripts, zero cookies, zero ads — loads in milliseconds and updates automatically every day.</li>
+          <li>Questions or custom styling? Contact <a href="mailto:contact@snowscope.app">contact@snowscope.app</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel picker" id="picker">
+    <div class="over">Switch ski station</div>
+    <div class="search-wrap">
+      <input type="search" id="q" placeholder="Search any ski resort (e.g. Chamonix, Zermatt, Verbier, Vail…)" autocomplete="off">
+    </div>
+    <ul class="res-list" id="rlist"></ul>
+  </section>
+
+  <footer>
+    <span>© 2026 SnowScope · Atlas Labs</span>
+    <span><a href="../">Snow map</a> · <a href="../resorts/">All ski resorts</a> · <a href="mailto:contact@snowscope.app">contact@snowscope.app</a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const SITE = "https://snowscope.app/";
+  const qp = new URLSearchParams(location.search);
+  const state = {
+    slug: (qp.get("resort") || qp.get("s") || qp.get("slug") || "chamonix").trim().toLowerCase(),
+    name: "",
+    path: "",
+    defaultUnit: "cm",
+    theme: ["light","dark","auto"].includes((qp.get("theme")||"").toLowerCase()) ? qp.get("theme").toLowerCase() : "light",
+    units: ["cm","in"].includes((qp.get("units")||"").toLowerCase()) ? qp.get("units").toLowerCase() : "",
+    lang: ["en","de","fr","it","es"].includes((qp.get("lang")||"").slice(0,2).toLowerCase()) ? qp.get("lang").slice(0,2).toLowerCase() : "en",
+    compact: (qp.get("compact") === "1" || qp.get("compact") === "true") ? "1" : "0"
+  };
+
+  function shardId(slug) {
+    let h = 2166136261;
+    const b = new TextEncoder().encode(slug);
+    for (let i = 0; i < b.length; i++) {
+      h ^= b[i];
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return (h & 63).toString(16).padStart(2, "0");
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+  async function fetchResort(slug) {
+    const res = await fetch("../snow/w/" + shardId(slug) + ".json");
+    if (!res.ok) return null;
+    const sh = await res.json();
+    const rec = sh.r && sh.r[slug];
+    if (!rec) return null;
+    if (rec.a) return fetchResort(rec.a);
+    return {slug, rec};
+  }
+
+  function buildSrc(relative) {
+    const p = new URLSearchParams();
+    p.set("resort", state.slug);
+    if (state.theme !== "light") p.set("theme", state.theme);
+    if (state.units && state.units !== state.defaultUnit) p.set("units", state.units);
+    if (state.lang !== "en") p.set("lang", state.lang);
+    if (state.compact === "1") p.set("compact", "1");
+    p.set("credit", "0");
+    return (relative ? "./index.html?" : SITE + "widget/?") + p.toString();
+  }
+
+  function updateUI() {
+    document.querySelectorAll(".seg[data-k]").forEach(seg => {
+      const k = seg.dataset.k;
+      seg.querySelectorAll("button").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.v === state[k]));
+      });
+    });
+
+    const h = state.compact === "1" ? 204 : 286;
+    const prev = document.getElementById("prev");
+    prev.height = String(h);
+    prev.src = buildSrc(true);
+    document.getElementById("stage").classList.toggle("darkbg", state.theme === "dark");
+
+    const resortUrl = SITE + (state.path || ("resorts/" + state.slug + ".html"));
+    const displayName = state.name || state.slug;
+    document.getElementById("heading").textContent = "Free 5-day snow widget for " + displayName;
+    document.getElementById("lede").textContent =
+      "Adapted exclusively for " + displayName + ". Lightweight HTML iframe updated automatically every day — completely free, no account, no API key and no ads.";
+    document.title = displayName + " · Free Snow Forecast Widget · SnowScope";
+
+    const rlink = document.getElementById("resortLink");
+    rlink.href = resortUrl;
+    const creditColor = state.theme === "dark" ? "#94a3b8" : "#64748b";
+    const linkColor = state.theme === "dark" ? "#5C9DFF" : "#1463F3";
+    document.getElementById("cprev").innerHTML =
+      'Powered by <a href="' + esc(resortUrl) + '" target="_blank" rel="noopener" style="color:' + linkColor + ';font-weight:600">SnowScope</a>';
+
+    const snippet =
+      '<div class="snowscope-widget" style="max-width:400px;font-family:system-ui,-apple-system,sans-serif">\n' +
+      '  <iframe src="' + buildSrc(false) + '" width="100%" height="' + h + '" frameborder="0" loading="lazy" title="5-day snow forecast for ' + esc(displayName) + '" style="border:0;border-radius:14px;display:block;overflow:hidden"></iframe>\n' +
+      '  <p style="margin:5px 6px 0;font-size:11px;text-align:right;color:' + creditColor + '">Powered by <a href="' + resortUrl + '" target="_blank" rel="noopener" style="color:' + linkColor + ';text-decoration:none;font-weight:600">SnowScope</a></p>\n' +
+      '</div>';
+    document.getElementById("code").value = snippet;
+  }
+
+  async function selectResort(slug, keepUnit) {
+    const found = await fetchResort(slug);
+    if (found) {
+      state.slug = found.slug;
+      state.name = found.rec.n;
+      state.path = found.rec.p || ("resorts/" + found.slug + ".html");
+      state.defaultUnit = found.rec.u || "cm";
+      if (!keepUnit || !state.units) state.units = state.defaultUnit;
+    } else {
+      state.slug = slug;
+      state.name = slug;
+      state.path = "resorts/" + slug + ".html";
+      state.defaultUnit = "cm";
+      if (!state.units) state.units = "cm";
+    }
+    const u = new URL(location.href);
+    u.searchParams.set("resort", state.slug);
+    history.replaceState(null, "", u.toString());
+    updateUI();
+  }
+
+  document.querySelectorAll(".seg[data-k] button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.parentElement.dataset.k;
+      state[k] = btn.dataset.v;
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll("#w-seg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#w-seg button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      document.getElementById("fwrap").classList.toggle("narrow", btn.dataset.w === "narrow");
+    });
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const txt = document.getElementById("code").value;
+    try { await navigator.clipboard.writeText(txt); } catch (_) {
+      const el = document.getElementById("code"); el.select(); document.execCommand("copy");
+    }
+    const c = document.getElementById("copied");
+    c.classList.add("show");
+    setTimeout(() => c.classList.remove("show"), 2000);
+  });
+
+  window.addEventListener("message", ev => {
+    if (ev.data && ev.data.type === "snowscope-widget-height" && ev.data.height > 120 && ev.data.height < 500) {
+      document.getElementById("prev").height = String(ev.data.height);
+    }
+  });
+
+  // Lazy-load resort index only when user interacts with the station switcher
+  let allResorts = null;
+  const qEl = document.getElementById("q");
+  const listEl = document.getElementById("rlist");
+  async function ensureIndex() {
+    if (allResorts) return allResorts;
+    const res = await fetch("../snow/resorts.json");
+    const d = await res.json();
+    const fi = Object.fromEntries(d.fields.map((k, i) => [k, i]));
+    allResorts = d.rows.map(r => ({
+      slug: r[fi.slug], name: r[fi.short] || r[fi.name], full: r[fi.name],
+      where: [r[fi.region], r[fi.country]].filter(Boolean).join(", ")
+    }));
+    return allResorts;
+  }
+  qEl.addEventListener("input", async () => {
+    const term = qEl.value.trim().toLowerCase();
+    if (term.length < 2) { listEl.innerHTML = ""; return; }
+    const rows = await ensureIndex();
+    const hits = rows.filter(r => r.name.toLowerCase().includes(term) || r.full.toLowerCase().includes(term) || r.where.toLowerCase().includes(term)).slice(0, 12);
+    listEl.innerHTML = hits.map(r =>
+      '<li><button type="button" data-slug="' + esc(r.slug) + '">' + esc(r.name) + '<small>' + esc(r.where) + '</small></button></li>'
+    ).join("");
+    listEl.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => {
+        selectResort(b.dataset.slug, false);
+        qEl.value = "";
+        listEl.innerHTML = "";
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+    });
+  });
+
+  selectResort(state.slug, Boolean(state.units));
+})();
+</script>
+</body>
+</html>
