@@ -901,7 +901,38 @@
   // in-app browsers (Facebook, Instagram, Messenger, TikTok...): they often send no referrer, and Facebook PRELOADS
   // links in a hidden webview before (or without) the tap: views are counted only once the page is really seen
   const IAB = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|musical_ly|BytedanceWebview|Line\//i.test(navigator.userAgent || "");
+  const UTM_HOST = {
+    ig: "instagram.com", instagram: "instagram.com", reels: "instagram.com",
+    fb: "facebook.com", facebook: "facebook.com",
+    tt: "tiktok.com", tiktok: "tiktok.com",
+    yt: "youtube.com", youtube: "youtube.com",
+    reddit: "reddit.com", x: "x.com", twitter: "x.com",
+    wa: "whatsapp.com", whatsapp: "whatsapp.com",
+    threads: "threads.net", bsky: "bsky.app", bluesky: "bsky.app",
+    email: "email.newsletter", newsletter: "email.newsletter",
+  };
+  function utmHost() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const raw = (q.get("utm_source") || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+      if (raw && raw !== "site") {
+        let med = (q.get("utm_medium") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16);
+        let src = raw;
+        const m = /^(ig|instagram|fb|facebook|tt|tiktok|yt|youtube)[_-]([a-z0-9-]+)$/.exec(raw);
+        if (m) { src = m[1]; if (!med) med = m[2].slice(0, 16); }
+        const host = UTM_HOST[src] || (src.includes(".") ? src : src + ".utm");
+        return med && !host.startsWith(med + ".") && host !== "email.newsletter" ? med + "." + host : host;
+      }
+      if (q.has("igsh") || q.has("igshid")) return "instagram.com";
+      if (q.has("fbclid")) return "facebook.com";
+      if (q.has("ttclid")) return "tiktok.com";
+      if (q.has("gclid")) return "google.com";
+    } catch { /* odd query */ }
+    return "";
+  }
   function refHost() {
+    const u = utmHost();
+    if (u) return u;
     try { if (document.referrer) return new URL(document.referrer).hostname; } catch { /* odd referrer */ }
     const ua = navigator.userAgent || "";
     return /Instagram/i.test(ua) ? "instagram.com" : /FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua) ? "facebook.com" : /musical_ly|Bytedance/i.test(ua) ? "tiktok.com" : "";
@@ -964,14 +995,20 @@
   });
   addEventListener("pagehide", flushTime);
   // real person (2026-11-16): crawlers run the page but never touch it; the first tap / mouse move / wheel / key of
-  // the page sends /web/human once, and only those visitors count as people on the owner dashboard
+  // the page sends /web/human once, and only those visitors count as people on the owner dashboard.
+  // Flush after loadConfig() if the visitor already interacted before S.api was known (fix 2026-11-29).
   const HUMAN_EV = ["pointerdown", "pointermove", "touchstart", "wheel", "keydown"];
-  let HUMAN = false;
+  let HUMAN = false, humanSent = false;
+  function sendHuman() {
+    if (humanSent || !HUMAN || BOT || !S.api || !navigator.sendBeacon) return;
+    humanSent = true;
+    beacon("/web/human", "", "web");
+  }
   function human(e) {
     if (e && e.isTrusted === false) return;
     HUMAN_EV.forEach((t) => removeEventListener(t, human, true));
     HUMAN = true;
-    beacon("/web/human", "", "web");
+    sendHuman();
     dispatchEvent(new Event("ss:human"));            // Stay22 cards wait for this (app.js bindStays)
   }
   if (!BOT) HUMAN_EV.forEach((t) => addEventListener(t, human, { capture: true, passive: true }));
@@ -998,6 +1035,7 @@
   } catch { document.documentElement.classList.add("msok"); }
   async function start() {
     await loadConfig();
+    sendHuman();
     const cf = ((S.cfg && S.cfg.analytics) || {}).cf_beacon_token;
     if (cf && /^[0-9a-f]{20,40}$/i.test(cf)) {          // Cloudflare Web Analytics: cookieless, no consent needed
       const b = document.createElement("script");
