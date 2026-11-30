@@ -304,6 +304,20 @@ body.app .legend{position:fixed;left:auto;right:12px;bottom:84px;z-index:14;max-
 .rich .rq-stats b{font-size:14px;color:var(--ink)}
 .rich .rq-acts{display:flex;flex-wrap:wrap;gap:6px}
 .rich .rq-acts .btn{font-size:12.5px;padding:6px 10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rich .rstorm-stay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,rgba(20,99,243,.12),rgba(20,99,243,.04));border:1px solid color-mix(in srgb,var(--accent,#1463f3) 35%,var(--hair));border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.rich .rstorm-stay .rs-t{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);font-weight:620}
+.rich .rstorm-stay .rs-t .ms{color:var(--accent,#1463f3);font-size:19px}
+.rich .rstorm-stay .btn{font-size:12.5px;padding:6px 11px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rich .rgear{border:1px solid var(--hair);border-radius:12px;padding:11px 12px;background:var(--surface2)}
+.rich .rgear-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rich .rgear-h h2{margin:0;font-size:15px}
+.rich .rgear-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px}
+.rich .rgear-grid a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:9px;background:var(--surface,#fff);border:1px solid var(--hair);text-decoration:none;color:var(--ink);height:100%}
+.rich .rgear-grid a:hover{border-color:var(--accent,#1463f3)}
+.rich .rgear-grid b{font-size:13px;line-height:1.25}
+.rich .rgear-grid small{font-size:11.5px;color:var(--ink3);line-height:1.3}
+.rich .rgear-grid em{margin-top:auto;padding-top:4px;font-style:normal;font-size:12px;font-weight:650;color:var(--accent,#1463f3)}
+.rich .rgear-disc{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
 .rich ul.stl li{padding:3px 0;border-bottom:1px solid var(--hair);font-size:14px}.rich ul.stl small{color:var(--ink3)}
 .rich .richlist{font-size:13px}.rich section{margin:12px 0}
 .rchart{margin:6px 0 10px}.rchart svg{width:100%;height:150px;display:block;color:var(--ink3);font-family:inherit}

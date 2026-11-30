@@ -16,54 +16,63 @@
 (() => {
   "use strict";
   const T = {
-    en: { s_title: "Storm coming {w}: +{n} cm", s_stay: "Stays for those dates", s_rent: "Rent skis for {d}", h: "Plan your trip", partner: "Partner", stay: "Stays", rental: "Rentals", transfer: "Transfers", pass: "Lift pass",
+    en: { s_title: "Storm coming {w}: +{n} cm", s_stay: "Stays for those dates", s_rent: "Rent skis for {d}", s_gear: "Storm gear", h: "Plan your trip", partner: "Partner", stay: "Stays", rental: "Rentals", transfer: "Transfers", pass: "Lift pass",
           lesson: "Lessons", insurance: "Insurance", gear: "Gear",
           c_rental_powder: "Fresh snow at {r}: rent skis", c_rental: "Rent skis at {r}", c_lesson: "Lessons & tours at {r}",
           c_transfer: "Airport transfer to {r} · {d}", c_pass: "Lift pass & ski packages · {r}", c_stay: "Stays near {r} · {d}",
-          c_insurance: "Ski travel insurance for {d}", c_gear: "Ski gear for next winter", note: "Partner links: we may earn a commission." },
-    fr: { s_title: "Tempête attendue {w} : +{n} cm", s_stay: "Logements pour ces dates", s_rent: "Louer ses skis pour {d}", h: "Préparer le séjour", partner: "Partenaire", stay: "Logements", rental: "Location", transfer: "Transferts", pass: "Forfait",
+          c_insurance: "Ski travel insurance for {d}", c_gear: "Ski & storm gear for {r}", note: "Partner links: we may earn a commission.",
+          amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
+    fr: { s_title: "Tempête attendue {w} : +{n} cm", s_stay: "Logements pour ces dates", s_rent: "Louer ses skis pour {d}", s_gear: "Équipement neige", h: "Préparer le séjour", partner: "Partenaire", stay: "Logements", rental: "Location", transfer: "Transferts", pass: "Forfait",
           lesson: "Cours", insurance: "Assurance", gear: "Matériel",
           c_rental_powder: "Neige fraîche à {r} : louez vos skis", c_rental: "Louer ses skis à {r}", c_lesson: "Cours et sorties à {r}",
           c_transfer: "Transfert aéroport vers {r} · {d}", c_pass: "Forfaits et séjours ski · {r}", c_stay: "Logements près de {r} · {d}",
-          c_insurance: "Assurance voyage ski pour le {d}", c_gear: "Matériel de ski pour l'hiver prochain", note: "Liens partenaires : nous pouvons toucher une commission." },
-    de: { s_title: "Sturm im Anmarsch {w}: +{n} cm", s_stay: "Unterkünfte für diese Tage", s_rent: "Ski leihen für {d}", h: "Reise planen", partner: "Partner", stay: "Unterkünfte", rental: "Skiverleih", transfer: "Transfers", pass: "Skipass",
+          c_insurance: "Assurance voyage ski pour le {d}", c_gear: "Équipement ski & neige pour {r}", note: "Liens partenaires : nous pouvons toucher une commission.",
+          amz_disc: "En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises." },
+    de: { s_title: "Sturm im Anmarsch {w}: +{n} cm", s_stay: "Unterkünfte für diese Tage", s_rent: "Ski leihen für {d}", s_gear: "Winterausrüstung", h: "Reise planen", partner: "Partner", stay: "Unterkünfte", rental: "Skiverleih", transfer: "Transfers", pass: "Skipass",
           lesson: "Skikurse", insurance: "Versicherung", gear: "Ausrüstung",
           c_rental_powder: "Neuschnee in {r}: Ski leihen", c_rental: "Ski leihen in {r}", c_lesson: "Kurse & Touren in {r}",
           c_transfer: "Flughafentransfer nach {r} · {d}", c_pass: "Skipass & Skireisen · {r}", c_stay: "Unterkünfte bei {r} · {d}",
-          c_insurance: "Ski-Reiseversicherung für {d}", c_gear: "Skiausrüstung für den nächsten Winter", note: "Partnerlinks: wir erhalten ggf. eine Provision." },
-    it: { s_title: "In arrivo una nevicata {w}: +{n} cm", s_stay: "Alloggi per quelle date", s_rent: "Noleggia gli sci per {d}", h: "Organizza il viaggio", partner: "Partner", stay: "Alloggi", rental: "Noleggio", transfer: "Transfer", pass: "Skipass",
+          c_insurance: "Ski-Reiseversicherung für {d}", c_gear: "Ski- & Schneeausrüstung für {r}", note: "Partnerlinks: wir erhalten ggf. eine Provision.",
+          amz_disc: "Als Amazon-Partner verdienen wir an qualifizierten Verkäufen." },
+    it: { s_title: "In arrivo una nevicata {w}: +{n} cm", s_stay: "Alloggi per quelle date", s_rent: "Noleggia gli sci per {d}", s_gear: "Attrezzatura neve", h: "Organizza il viaggio", partner: "Partner", stay: "Alloggi", rental: "Noleggio", transfer: "Transfer", pass: "Skipass",
           lesson: "Lezioni", insurance: "Assicurazione", gear: "Attrezzatura",
           c_rental_powder: "Neve fresca a {r}: noleggia gli sci", c_rental: "Noleggia gli sci a {r}", c_lesson: "Lezioni e tour a {r}",
           c_transfer: "Transfer dall'aeroporto a {r} · {d}", c_pass: "Skipass e pacchetti · {r}", c_stay: "Alloggi vicino a {r} · {d}",
-          c_insurance: "Assicurazione viaggio sci per il {d}", c_gear: "Attrezzatura per il prossimo inverno", note: "Link partner: potremmo ricevere una commissione." },
-    es: { s_title: "Llega una tormenta {w}: +{n} cm", s_stay: "Alojamiento para esas fechas", s_rent: "Alquila esquís para {d}", h: "Planifica el viaje", partner: "Socio", stay: "Alojamiento", rental: "Alquiler", transfer: "Traslados", pass: "Forfait",
+          c_insurance: "Assicurazione viaggio sci per il {d}", c_gear: "Attrezzatura sci e neve per {r}", note: "Link partner: potremmo ricevere una commissione.",
+          amz_disc: "In qualità di Affiliato Amazon riceviamo un guadagno dagli acquisti idonei." },
+    es: { s_title: "Llega una tormenta {w}: +{n} cm", s_stay: "Alojamiento para esas fechas", s_rent: "Alquila esquís para {d}", s_gear: "Equipo de nieve", h: "Planifica el viaje", partner: "Socio", stay: "Alojamiento", rental: "Alquiler", transfer: "Traslados", pass: "Forfait",
           lesson: "Clases", insurance: "Seguro", gear: "Material",
           c_rental_powder: "Nieve fresca en {r}: alquila esquís", c_rental: "Alquila esquís en {r}", c_lesson: "Clases y excursiones en {r}",
           c_transfer: "Traslado desde el aeropuerto a {r} · {d}", c_pass: "Forfaits y paquetes de esquí · {r}", c_stay: "Alojamiento cerca de {r} · {d}",
-          c_insurance: "Seguro de viaje de esquí para el {d}", c_gear: "Material de esquí para el próximo invierno", note: "Enlaces de socios: podemos recibir una comisión." },
-    ar: { s_title: "عاصفة ثلجية قادمة {w}: +{n} سم", s_stay: "إقامة لهذه التواريخ", s_rent: "اكتري الزلاجات ليوم {d}", h: "خطّط لرحلتك", partner: "شريك", stay: "الإقامة", rental: "كراء المعدات", transfer: "النقل", pass: "تذكرة المصاعد",
+          c_insurance: "Seguro de viaje de esquí para el {d}", c_gear: "Equipo de esquí y nieve para {r}", note: "Enlaces de socios: podemos recibir una comisión.",
+          amz_disc: "En calidad de Afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables." },
+    ar: { s_title: "عاصفة ثلجية قادمة {w}: +{n} سم", s_stay: "إقامة لهذه التواريخ", s_rent: "اكتري الزلاجات ليوم {d}", s_gear: "معدات الثلج", h: "خطّط لرحلتك", partner: "شريك", stay: "الإقامة", rental: "كراء المعدات", transfer: "النقل", pass: "تذكرة المصاعد",
           lesson: "دروس", insurance: "تأمين", gear: "معدات",
           c_rental_powder: "ثلج جديد في {r}: اكتري الزلاجات", c_rental: "اكتري الزلاجات في {r}", c_lesson: "دروس وجولات في {r}",
           c_transfer: "النقل من المطار إلى {r} · {d}", c_pass: "تذاكر وعروض التزلج · {r}", c_stay: "إقامة قرب {r} · {d}",
-          c_insurance: "تأمين سفر للتزلج ليوم {d}", c_gear: "معدات التزلج للشتاء المقبل", note: "روابط شركاء: قد نحصل على عمولة." },
+          c_insurance: "تأمين سفر للتزلج ليوم {d}", c_gear: "معدات التزلج والثلج", note: "روابط شركاء: قد نحصل على عمولة.",
+          amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
     // Nordic (owner 2026-11-13)
-    sv: { s_title: "Snöoväder på väg {w}: +{n} cm", s_stay: "Boende för de dagarna", s_rent: "Hyr skidor för {d}", h: "Planera resan", partner: "Partner", stay: "Boende", rental: "Skiduthyrning", transfer: "Transfer", pass: "Liftkort",
+    sv: { s_title: "Snöoväder på väg {w}: +{n} cm", s_stay: "Boende för de dagarna", s_rent: "Hyr skidor för {d}", s_gear: "Vinterutrustning", h: "Planera resan", partner: "Partner", stay: "Boende", rental: "Skiduthyrning", transfer: "Transfer", pass: "Liftkort",
           lesson: "Skidskola", insurance: "Försäkring", gear: "Utrustning",
           c_rental_powder: "Nysnö i {r}: hyr skidor", c_rental: "Hyr skidor i {r}", c_lesson: "Skidskola och turer i {r}",
           c_transfer: "Flygplatstransfer till {r} · {d}", c_pass: "Liftkort och skidpaket · {r}", c_stay: "Boende nära {r} · {d}",
-          c_insurance: "Reseförsäkring för skidåkning, {d}", c_gear: "Skidutrustning för nästa vinter", note: "Partnerlänkar: vi kan få en provision." },
-    nb: { s_title: "Snøstorm på vei {w}: +{n} cm", s_stay: "Overnatting for de dagene", s_rent: "Lei ski for {d}", h: "Planlegg turen", partner: "Partner", stay: "Overnatting", rental: "Skiutleie", transfer: "Transfer", pass: "Heiskort",
+          c_insurance: "Reseförsäkring för skidåkning, {d}", c_gear: "Skid- & snöutrustning för {r}", note: "Partnerlänkar: vi kan få en provision.",
+          amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
+    nb: { s_title: "Snøstorm på vei {w}: +{n} cm", s_stay: "Overnatting for de dagene", s_rent: "Lei ski for {d}", s_gear: "Vinterutstyr", h: "Planlegg turen", partner: "Partner", stay: "Overnatting", rental: "Skiutleie", transfer: "Transfer", pass: "Heiskort",
           lesson: "Skiskole", insurance: "Forsikring", gear: "Utstyr",
           c_rental_powder: "Nysnø i {r}: lei ski", c_rental: "Lei ski i {r}", c_lesson: "Skiskole og turer i {r}",
           c_transfer: "Flyplasstransfer til {r} · {d}", c_pass: "Heiskort og skipakker · {r}", c_stay: "Overnatting nær {r} · {d}",
-          c_insurance: "Reiseforsikring for skiferie, {d}", c_gear: "Skiutstyr til neste vinter", note: "Partnerlenker: vi kan få en provisjon." },
-    fi: { s_title: "Lumimyräkkä tulossa {w}: +{n} cm", s_stay: "Majoitus niille päiville", s_rent: "Vuokraa sukset: {d}", h: "Suunnittele matka", partner: "Kumppani", stay: "Majoitus", rental: "Välinevuokraus", transfer: "Kuljetukset", pass: "Hissilippu",
+          c_insurance: "Reiseforsikring for skiferie, {d}", c_gear: "Ski- & snøutstyr for {r}", note: "Partnerlenker: vi kan få en provisjon.",
+          amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
+    fi: { s_title: "Lumimyräkkä tulossa {w}: +{n} cm", s_stay: "Majoitus niille päiville", s_rent: "Vuokraa sukset: {d}", s_gear: "Talvivarusteet", h: "Suunnittele matka", partner: "Kumppani", stay: "Majoitus", rental: "Välinevuokraus", transfer: "Kuljetukset", pass: "Hissilippu",
           lesson: "Hiihtokoulu", insurance: "Vakuutus", gear: "Varusteet",
           c_rental_powder: "Uutta lunta, {r}: vuokraa sukset", c_rental: "Vuokraa sukset, {r}", c_lesson: "Hiihtokoulu ja retket, {r}",
           c_transfer: "Lentokenttäkuljetus, {r} · {d}", c_pass: "Hissiliput ja hiihtopaketit · {r}", c_stay: "Majoitus lähellä, {r} · {d}",
-          c_insurance: "Hiihtomatkan matkavakuutus, {d}", c_gear: "Hiihtovarusteet ensi talveksi", note: "Kumppanilinkit: voimme saada palkkion." },
+          c_insurance: "Hiihtomatkan matkavakuutus, {d}", c_gear: "Hiihto- & lumivarusteet", note: "Kumppanilinkit: voimme saada palkkion.",
+          amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
   };
-  const STORM_CM = 20, STORM_DAY_CM = 3;
+  const STORM_CM = 12, STORM_DAY_CM = 3;
   const ICON = { stay: "hotel", rental: "downhill_skiing", transfer: "airport_shuttle", pass: "confirmation_number", lesson: "school",
                  insurance: "health_and_safety", gear: "shopping_bag" };
   const lang = () => { const l = ((window.I18N && I18N.lang) || "en").slice(0, 2); return T[l] ? l : "en"; };
@@ -188,6 +197,7 @@
         ? '<button type="button" class="pchip" data-pstorm data-from="' + esc(storm.from) + '" data-to="' + esc(storm.powder_day) + '" data-pid="' + esc(storm.stay.id) + '" data-ppl="' + esc(pl(storm.stay)) + '" data-href="' + esc(storm.stay.url) + '"><span class="ms">hotel</span><span>' + esc(t("s_stay")) + '</span><span class="ms go">arrow_forward</span></button>'
         : a(storm.stay, "pchip", '<span class="ms">hotel</span><span>' + esc(t("s_stay")) + '</span><span class="ms go">arrow_forward</span>', pl(storm.stay));
       if (storm.rental) h += a(storm.rental, "pchip alt", '<span class="ms">downhill_skiing</span><span>' + esc(t("s_rent", { d: fmtDay(storm.powder_day) })) + "</span><small>" + esc(storm.rental.label) + "</small>", pl(storm.rental));
+      if (storm.gear && !storm.rental) h += a(storm.gear, "pchip alt", '<span class="ms">shopping_bag</span><span>' + esc(t("s_gear")) + "</span><small>" + esc(storm.gear.label) + "</small>", pl(storm.gear));
       h += "</div></div>";
     }
     if (chip) h += a(chip, "pchip", '<span class="ms">' + ICON[chip.category] + "</span><span>" + esc(t(ckey, { r, d })) + '</span><span class="ms go">arrow_forward</span>', pl(chip));
@@ -196,6 +206,8 @@
       if (o.category === "stay" && document.querySelector("details.stays")) return '<button type="button" class="pslot" data-pstays data-pid="' + esc(o.id) + '" data-ppl="' + esc(pl(o)) + '">' + inner + "</button>";
       return a(o, "pslot", inner, pl(o));
     }).join("") + "</div>";
+    const hasAmazon = (chip && chip.network === "amazon") || (storm && storm.gear && !storm.rental && storm.gear.network === "amazon") || row.some((o) => o.network === "amazon");
+    if (hasAmazon) h += '<p class="ptrip-disc">' + esc(t("amz_disc")) + "</p>";
     if (storm) box.classList.add("storm");
     box.innerHTML = h;
     box.classList.remove("pending");
