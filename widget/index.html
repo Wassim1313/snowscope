@@ -272,6 +272,25 @@ body.compact .ft{margin-top:7px;padding-top:6px}
       btn.addEventListener("click", () => render(slug, dates, rec, btn.dataset.u));
     });
     notifyHeight(slug);
+    pingEmbed(slug);
+  }
+
+  let _embedPinged = false;
+  function pingEmbed(slug) {
+    if (_embedPinged) return;
+    _embedPinged = true;
+    try {
+      if (window.top === window.self) return;   // direct open or standalone view, not embedded
+      const ref = document.referrer || "";
+      if (!ref) return;
+      const u = new URL(ref);
+      const h = (u.hostname || "").toLowerCase();
+      if (!h || h === "snowscope.app" || h.endsWith(".snowscope.app") || h === "localhost" || h === "127.0.0.1") return;
+      const payload = JSON.stringify({ resort: slug, host: h, page: ref.slice(0, 400) });
+      const ep = "https://api.snowscope.app/v1/hit/widget";
+      if (navigator.sendBeacon) navigator.sendBeacon(ep, payload);
+      else fetch(ep, { method: "POST", body: payload, mode: "cors", keepalive: true }).catch(() => {});
+    } catch (_) {}
   }
 
   resolveResort(rawSlug).then(found => {
