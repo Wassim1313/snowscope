@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-29",
+ "snow_day0": "2026-11-30",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -63,21 +63,21 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 35,
+    "now_cm": 30,
     "start": {
      "cm": 35,
-     "p20": 35,
+     "p20": 30,
      "p50": 35,
-     "p80": 45,
-     "p_ge50": 0.14,
+     "p80": 40,
+     "p_ge50": 0.1,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 40
+       "snowfall_p50_cm": 5,
+       "p50_cm": 35
       },
       "GFS": {
        "members": 31,
@@ -122,105 +122,6 @@
    "rank": 1
   },
   {
-   "slug": "formigal",
-   "label": "Formigal-Panticosa",
-   "country": "ES",
-   "area": "Aragon",
-   "lat": 42.77445,
-   "lon": -0.40679,
-   "top_m": 2264,
-   "base_m": 1502,
-   "km": 104.0,
-   "lifts": 25,
-   "opens": "2026-11-27",
-   "pass_day_eur": 60.0,
-   "pass_day_walkup": 60.0,
-   "pass_day_multi_eur": 51.67,
-   "pass_multi": {
-    "days": 6,
-    "price": 310.0,
-    "ccy": "EUR",
-    "per_day": 51.67,
-    "estimated": false,
-    "note": "6-day adult pass via aggregator, official Aramon JS booking widget not scrapeable, moderate confidence",
-    "src": "https://www.caranvasports.com/products/formigal-pass-2026-2027-season"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 61.0,
-    "regular": 55.0
-   },
-   "pass_period": "mixed",
-   "pass_note": "2025-26 confirmed rates carried forward as 2026-27 estimate (official 26-27 tariff not yet published); 61 EUR ticket window, ~55 EUR online",
-   "pass_src": "https://www.hoyaragon.es/aragon/cuanto-vale-esquiar-formigal-asi-son-tarifas-forfait-formigal-panticosa-temporada/20251211201500118571.html",
-   "night_eur": 70.0,
-   "food_day_eur": 40.0,
-   "stay_src": "estimate: Formigal/Sallent de Gallego 3-star doubles ~110-150 EUR in high season; menu del dia ~16-20 EUR, slope lunch ~20 EUR",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 30,
-    "start": {
-     "cm": 35,
-     "p20": 30,
-     "p50": 35,
-     "p80": 45,
-     "p_ge50": 0.1,
-     "basis": "ensemble+climatology",
-     "normal_cm": 35,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 10,
-       "p50_cm": 35
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 35
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 310,
-    "hotel_eur": 490,
-    "food_eur": 280,
-    "total_eur": 1080,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 360,
-    "party_total_eur": 1080,
-    "left_eur": -80,
-    "need_eur": 80,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.68,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,080 EUR per person",
-    "~35 cm at the start"
-   ],
-   "score": 77.8,
-   "score_parts": {
-    "MONEY": 56,
-    "SNOW": 100
-   },
-   "rank": 2
-  },
-  {
    "slug": "ax_3_domaines",
    "label": "Ax 3 Domaines",
    "country": "FR",
@@ -261,26 +162,26 @@
     "pass_multi"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 20,
     "start": {
      "cm": 25,
-     "p20": 25,
+     "p20": 20,
      "p50": 25,
-     "p80": 35,
-     "p_ge50": 0.03,
+     "p80": 30,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 4,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 7,
        "p50_cm": 25
       }
      },
@@ -318,7 +219,7 @@
     "MONEY": 100,
     "SNOW": 50
    },
-   "rank": 3
+   "rank": 2
   },
   {
    "slug": "saint_lary",
@@ -360,26 +261,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 20,
     "start": {
      "cm": 25,
-     "p20": 25,
+     "p20": 20,
      "p50": 25,
      "p80": 30,
-     "p_ge50": 0.06,
+     "p_ge50": 0.05,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 10,
-       "p50_cm": 30
+       "snowfall_p50_cm": 4,
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 4,
        "p50_cm": 25
       }
      },
@@ -416,7 +317,205 @@
     "MONEY": 83,
     "SNOW": 50
    },
+   "rank": 3
+  },
+  {
+   "slug": "formigal",
+   "label": "Formigal-Panticosa",
+   "country": "ES",
+   "area": "Aragon",
+   "lat": 42.77445,
+   "lon": -0.40679,
+   "top_m": 2264,
+   "base_m": 1502,
+   "km": 104.0,
+   "lifts": 25,
+   "opens": "2026-11-27",
+   "pass_day_eur": 60.0,
+   "pass_day_walkup": 60.0,
+   "pass_day_multi_eur": 51.67,
+   "pass_multi": {
+    "days": 6,
+    "price": 310.0,
+    "ccy": "EUR",
+    "per_day": 51.67,
+    "estimated": false,
+    "note": "6-day adult pass via aggregator, official Aramon JS booking widget not scrapeable, moderate confidence",
+    "src": "https://www.caranvasports.com/products/formigal-pass-2026-2027-season"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 61.0,
+    "regular": 55.0
+   },
+   "pass_period": "mixed",
+   "pass_note": "2025-26 confirmed rates carried forward as 2026-27 estimate (official 26-27 tariff not yet published); 61 EUR ticket window, ~55 EUR online",
+   "pass_src": "https://www.hoyaragon.es/aragon/cuanto-vale-esquiar-formigal-asi-son-tarifas-forfait-formigal-panticosa-temporada/20251211201500118571.html",
+   "night_eur": 70.0,
+   "food_day_eur": 40.0,
+   "stay_src": "estimate: Formigal/Sallent de Gallego 3-star doubles ~110-150 EUR in high season; menu del dia ~16-20 EUR, slope lunch ~20 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 30,
+    "start": {
+     "cm": 30,
+     "p20": 30,
+     "p50": 30,
+     "p80": 40,
+     "p_ge50": 0.08,
+     "basis": "ensemble+climatology",
+     "normal_cm": 35,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 30
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 8,
+       "p50_cm": 30
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 310,
+    "hotel_eur": 490,
+    "food_eur": 280,
+    "total_eur": 1080,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 360,
+    "party_total_eur": 1080,
+    "left_eur": -80,
+    "need_eur": 80,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.58,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,080 EUR per person",
+    "~30 cm at the start"
+   ],
+   "score": 65.3,
+   "score_parts": {
+    "MONEY": 56,
+    "SNOW": 75
+   },
    "rank": 4
+  },
+  {
+   "slug": "aramon_cerler",
+   "label": "Cerler",
+   "country": "ES",
+   "area": "Aragon",
+   "lat": 42.56028,
+   "lon": 0.55585,
+   "top_m": 2618,
+   "base_m": 1503,
+   "km": 62.0,
+   "lifts": 22,
+   "opens": "2026-11-27",
+   "pass_day_eur": 60.1,
+   "pass_day_walkup": 60.1,
+   "pass_day_multi_eur": 53.33,
+   "pass_multi": {
+    "days": 6,
+    "price": 320.0,
+    "ccy": "EUR",
+    "per_day": 53.33,
+    "estimated": false,
+    "note": "6-day adult pass via aggregator; one source says 2026-27 rate not yet officially published, provisional",
+    "src": "https://www.caranvasports.com"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 61.0,
+    "regular": 55.6
+   },
+   "pass_period": "mixed",
+   "pass_note": "Aramon-group pricing with a similar structure to Formigal; 55.60 EUR is the official technical-sheet base adult day rate, holiday figure estimated",
+   "pass_src": "https://www.infonieve.es/estacion-esqui/cerler/ficha-tecnica/",
+   "night_eur": 65.0,
+   "food_day_eur": 38.0,
+   "stay_src": "estimate: Cerler/Benasque valley 3-star doubles ~100-140 EUR in high season; menu del dia ~16-20 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 25,
+    "start": {
+     "cm": 25,
+     "p20": 25,
+     "p50": 25,
+     "p80": 30,
+     "p_ge50": 0.05,
+     "basis": "ensemble+climatology",
+     "normal_cm": 25,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 1,
+       "p50_cm": 25
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 25
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 320,
+    "hotel_eur": 455,
+    "food_eur": 266,
+    "total_eur": 1041,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 361,
+    "party_total_eur": 1041,
+    "left_eur": -41,
+    "need_eur": 41,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.47,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,041 EUR per person",
+    "~25 cm at the start"
+   ],
+   "score": 56.0,
+   "score_parts": {
+    "MONEY": 62,
+    "SNOW": 50
+   },
+   "rank": 5
   },
   {
    "slug": "font_romeu_pyrenees_2000_font_romeu",
@@ -460,10 +559,10 @@
    "snow": {
     "now_cm": 15,
     "start": {
-     "cm": 20,
+     "cm": 15,
      "p20": 15,
-     "p50": 20,
-     "p80": 30,
+     "p50": 15,
+     "p80": 20,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
@@ -471,13 +570,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 20
+       "snowfall_p50_cm": 2,
+       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 7,
        "p50_cm": 20
       }
      },
@@ -502,118 +601,19 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.47,
+   "value_cm_per_eur": 0.35,
    "pros": [
     "6-day pass 256 EUR",
     "cheap places to stay"
    ],
    "cons": [
     "only 36 km of pistes",
-    "~20 cm at the start"
+    "~15 cm at the start"
    ],
-   "score": 62.4,
+   "score": 49.9,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 25
-   },
-   "rank": 5
-  },
-  {
-   "slug": "aramon_cerler",
-   "label": "Cerler",
-   "country": "ES",
-   "area": "Aragon",
-   "lat": 42.56028,
-   "lon": 0.55585,
-   "top_m": 2618,
-   "base_m": 1503,
-   "km": 62.0,
-   "lifts": 22,
-   "opens": "2026-11-27",
-   "pass_day_eur": 60.1,
-   "pass_day_walkup": 60.1,
-   "pass_day_multi_eur": 53.33,
-   "pass_multi": {
-    "days": 6,
-    "price": 320.0,
-    "ccy": "EUR",
-    "per_day": 53.33,
-    "estimated": false,
-    "note": "6-day adult pass via aggregator; one source says 2026-27 rate not yet officially published, provisional",
-    "src": "https://www.caranvasports.com"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 61.0,
-    "regular": 55.6
-   },
-   "pass_period": "mixed",
-   "pass_note": "Aramon-group pricing with a similar structure to Formigal; 55.60 EUR is the official technical-sheet base adult day rate, holiday figure estimated",
-   "pass_src": "https://www.infonieve.es/estacion-esqui/cerler/ficha-tecnica/",
-   "night_eur": 65.0,
-   "food_day_eur": 38.0,
-   "stay_src": "estimate: Cerler/Benasque valley 3-star doubles ~100-140 EUR in high season; menu del dia ~16-20 EUR",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 20,
-    "start": {
-     "cm": 20,
-     "p20": 20,
-     "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.03,
-     "basis": "ensemble+climatology",
-     "normal_cm": 25,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 20
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 20
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 320,
-    "hotel_eur": 455,
-    "food_eur": 266,
-    "total_eur": 1041,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 361,
-    "party_total_eur": 1041,
-    "left_eur": -41,
-    "need_eur": 41,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.38,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,041 EUR per person",
-    "~20 cm at the start"
-   ],
-   "score": 43.5,
-   "score_parts": {
-    "MONEY": 62,
-    "SNOW": 25
+    "SNOW": 0
    },
    "rank": 6
   },
@@ -670,13 +670,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 9,
+       "snowfall_p50_cm": 3,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 4,
        "p50_cm": 15
       }
      },
@@ -769,13 +769,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 20
+       "snowfall_p50_cm": 2,
+       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 7,
        "p50_cm": 20
       }
      },
@@ -869,13 +869,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 11,
+       "snowfall_p50_cm": 5,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 11,
+       "snowfall_p50_cm": 7,
        "p50_cm": 25
       }
      },
@@ -956,10 +956,10 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 15,
+    "now_cm": 20,
     "start": {
      "cm": 20,
-     "p20": 15,
+     "p20": 20,
      "p50": 20,
      "p80": 30,
      "p_ge50": 0.01,
@@ -969,13 +969,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 4,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 8,
        "p50_cm": 20
       }
      },

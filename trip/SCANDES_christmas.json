@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-29",
+ "snow_day0": "2026-11-30",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -68,8 +68,8 @@
      "cm": 50,
      "p20": 45,
      "p50": 50,
-     "p80": 60,
-     "p_ge50": 0.46,
+     "p80": 55,
+     "p_ge50": 0.4,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
@@ -82,7 +82,7 @@
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 6,
        "p50_cm": 45
       }
      },
@@ -176,13 +176,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 20,
+       "snowfall_p50_cm": 21,
        "p50_cm": 35
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 21,
+       "snowfall_p50_cm": 22,
        "p50_cm": 35
       }
      },
@@ -215,10 +215,10 @@
     "1,139 EUR per person",
     "~35 cm at the start"
    ],
-   "score": 71.9,
+   "score": 74.6,
    "score_parts": {
     "MONEY": 87,
-    "SNOW": 57
+    "SNOW": 62
    },
    "rank": 2
   },
@@ -264,9 +264,9 @@
    "snow": {
     "now_cm": 25,
     "start": {
-     "cm": 30,
+     "cm": 25,
      "p20": 25,
-     "p50": 30,
+     "p50": 25,
      "p80": 30,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -275,13 +275,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 9,
        "p50_cm": 30
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 9,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       }
      },
@@ -306,17 +306,17 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.65,
+   "value_cm_per_eur": 0.54,
    "pros": [
     "98 lifts"
    ],
    "cons": [
-    "~30 cm at the start"
+    "~25 cm at the start"
    ],
-   "score": 71.4,
+   "score": 68.8,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 43
+    "SNOW": 38
    },
    "rank": 3
   },
@@ -373,7 +373,7 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 14,
        "p50_cm": 35
       },
       "GFS": {
@@ -413,10 +413,10 @@
     "only 25 km of pistes",
     "~30 cm at the start"
    ],
-   "score": 63.5,
+   "score": 67.1,
    "score_parts": {
     "MONEY": 84,
-    "SNOW": 43
+    "SNOW": 50
    },
    "rank": 4
   },
@@ -473,14 +473,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 10,
-       "p50_cm": 30
+       "snowfall_p50_cm": 8,
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 25
+       "snowfall_p50_cm": 6,
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -513,10 +513,10 @@
     "only 39 km of pistes",
     "~25 cm at the start"
    ],
-   "score": 61.5,
+   "score": 66.0,
    "score_parts": {
     "MONEY": 95,
-    "SNOW": 29
+    "SNOW": 38
    },
    "rank": 5
   },
@@ -574,13 +574,13 @@
        "members": 51,
        "horizon_days": 14,
        "snowfall_p50_cm": 12,
-       "p50_cm": 20
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 15
+       "snowfall_p50_cm": 8,
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -613,10 +613,10 @@
     "only 35 km of pistes",
     "~20 cm at the start"
    ],
-   "score": 53.2,
+   "score": 58.5,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 14
+    "SNOW": 25
    },
    "rank": 6
   },
@@ -665,21 +665,21 @@
      "cm": 20,
      "p20": 20,
      "p50": 20,
-     "p80": 30,
-     "p_ge50": 0.01,
+     "p80": 25,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 55,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 11,
+       "snowfall_p50_cm": 8,
        "p50_cm": 20
       }
      },
@@ -712,10 +712,10 @@
     "1,191 EUR per person",
     "~20 cm at the start"
    ],
-   "score": 48.7,
+   "score": 54.0,
    "score_parts": {
     "MONEY": 83,
-    "SNOW": 14
+    "SNOW": 25
    },
    "rank": 7
   },
@@ -761,9 +761,9 @@
    "snow": {
     "now_cm": 10,
     "start": {
-     "cm": 15,
+     "cm": 10,
      "p20": 10,
-     "p50": 15,
+     "p50": 10,
      "p80": 20,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -772,13 +772,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 9,
+       "snowfall_p50_cm": 7,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 8,
+       "snowfall_p50_cm": 6,
        "p50_cm": 10
       }
      },
@@ -803,13 +803,13 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.29,
+   "value_cm_per_eur": 0.19,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "only 38 km of pistes",
-    "~15 cm at the start"
+    "~10 cm at the start"
    ],
    "score": 48.4,
    "score_parts": {
@@ -858,12 +858,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 5,
+    "now_cm": 10,
     "start": {
-     "cm": 15,
-     "p20": 10,
-     "p50": 15,
-     "p80": 15,
+     "cm": 20,
+     "p20": 15,
+     "p50": 20,
+     "p80": 25,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 40,
@@ -871,14 +871,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 15
+       "snowfall_p50_cm": 18,
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 10
+       "snowfall_p50_cm": 12,
+       "p50_cm": 15
       }
      },
      "winters": 46
@@ -902,7 +902,7 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.33,
+   "value_cm_per_eur": 0.44,
    "pros": [
     "solid all-rounder"
    ],
@@ -911,10 +911,10 @@
     "nights from 150 EUR per person",
     "only 18 km of pistes"
    ],
-   "score": 25.6,
+   "score": 38.1,
    "score_parts": {
     "MONEY": 51,
-    "SNOW": 0
+    "SNOW": 25
    },
    "rank": 9
   },
@@ -961,7 +961,7 @@
     "now_cm": 10,
     "start": {
      "cm": 15,
-     "p20": 10,
+     "p20": 15,
      "p50": 15,
      "p80": 20,
      "p_ge50": 0.0,
@@ -971,13 +971,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 14,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 15
+       "snowfall_p50_cm": 18,
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 11,
+       "snowfall_p50_cm": 12,
        "p50_cm": 15
       }
      },
@@ -1011,10 +1011,10 @@
     "nights from 250 EUR per person",
     "~15 cm at the start"
    ],
-   "score": 0.0,
+   "score": 6.2,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 0
+    "SNOW": 12
    },
    "rank": 10
   }

@@ -18,11 +18,111 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-29",
+ "snow_day0": "2026-11-30",
  "snow_stale": false,
  "projection": true,
  "travel": null,
  "resorts": [
+  {
+   "slug": "palisades_tahoe_olympic_valley",
+   "label": "Palisades Tahoe",
+   "country": "US",
+   "area": "California",
+   "lat": 39.19342,
+   "lon": -120.24539,
+   "top_m": 2665,
+   "base_m": 1890,
+   "km": 70.0,
+   "lifts": 27,
+   "opens": "2026-11-21",
+   "pass_day_eur": 224.51,
+   "pass_day_walkup": 224.51,
+   "pass_day_multi_eur": 120.7,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 246.0,
+    "regular": 135.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day online advance purchase, dynamic pricing; resort's reported 2026-27 adult day-ticket range is roughly $103-246 depending on date; $246 used as the holiday-window representative, $135 as a mid-range regular midweek estimate; Ikon Pass ecosystem",
+   "pass_src": "https://www.palisadestahoe.com/plan-your-visit/lift-tickets-season-pass",
+   "night_eur": 136.9,
+   "food_day_eur": 68.45,
+   "stay_src": "estimate: Olympic Valley/Tahoe City lodging is mid-tier for this list, similar to Breckenridge/Steamboat for holiday-week doubles/condos; on-mountain lunch ~$20-30",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 100,
+    "start": {
+     "cm": 115,
+     "p20": 110,
+     "p50": 115,
+     "p80": 130,
+     "p_ge50": 1.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 70,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 34,
+       "p50_cm": 120
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 27,
+       "p50_cm": 115
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 724,
+    "hotel_eur": 958,
+    "food_eur": 479,
+    "total_eur": 2161,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 1347,
+    "party_total_eur": 2161,
+    "left_eur": -1161,
+    "need_eur": 1161,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "MID",
+    "snow": "MID"
+   },
+   "value_cm_per_eur": 0.95,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "2,161 EUR per person",
+    "nights from 137 EUR per person",
+    "4-day pass 529 USD"
+   ],
+   "score": 94.0,
+   "score_parts": {
+    "MONEY": 88,
+    "SNOW": 100
+   },
+   "rank": 1
+  },
   {
    "slug": "snowbird",
    "label": "Snowbird",
@@ -65,9 +165,9 @@
    "snow": {
     "now_cm": 85,
     "start": {
-     "cm": 105,
+     "cm": 100,
      "p20": 95,
-     "p50": 105,
+     "p50": 100,
      "p80": 115,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
@@ -76,14 +176,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 23,
-       "p50_cm": 110
+       "snowfall_p50_cm": 24,
+       "p50_cm": 105
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 51,
-       "p50_cm": 105
+       "snowfall_p50_cm": 40,
+       "p50_cm": 100
       }
      },
      "winters": 46
@@ -107,7 +207,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.87,
+   "value_cm_per_eur": 0.83,
    "pros": [
     "97 km of pistes",
     "skiing up to 3340 m"
@@ -117,110 +217,10 @@
     "nights from 128 EUR per person",
     "4-day pass 529 USD"
    ],
-   "score": 96.4,
+   "score": 87.0,
    "score_parts": {
     "MONEY": 93,
-    "SNOW": 100
-   },
-   "rank": 1
-  },
-  {
-   "slug": "palisades_tahoe_olympic_valley",
-   "label": "Palisades Tahoe",
-   "country": "US",
-   "area": "California",
-   "lat": 39.19342,
-   "lon": -120.24539,
-   "top_m": 2665,
-   "base_m": 1890,
-   "km": 70.0,
-   "lifts": 27,
-   "opens": "2026-11-21",
-   "pass_day_eur": 224.51,
-   "pass_day_walkup": 224.51,
-   "pass_day_multi_eur": 120.7,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 246.0,
-    "regular": 135.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day online advance purchase, dynamic pricing; resort's reported 2026-27 adult day-ticket range is roughly $103-246 depending on date; $246 used as the holiday-window representative, $135 as a mid-range regular midweek estimate; Ikon Pass ecosystem",
-   "pass_src": "https://www.palisadestahoe.com/plan-your-visit/lift-tickets-season-pass",
-   "night_eur": 136.9,
-   "food_day_eur": 68.45,
-   "stay_src": "estimate: Olympic Valley/Tahoe City lodging is mid-tier for this list, similar to Breckenridge/Steamboat for holiday-week doubles/condos; on-mountain lunch ~$20-30",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 90,
-    "start": {
-     "cm": 105,
-     "p20": 100,
-     "p50": 105,
-     "p80": 120,
-     "p_ge50": 1.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 70,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 29,
-       "p50_cm": 110
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 45,
-       "p50_cm": 105
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 724,
-    "hotel_eur": 958,
-    "food_eur": 479,
-    "total_eur": 2161,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 1347,
-    "party_total_eur": 2161,
-    "left_eur": -1161,
-    "need_eur": 1161,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "MID",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 0.87,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "2,161 EUR per person",
-    "nights from 137 EUR per person",
-    "4-day pass 529 USD"
-   ],
-   "score": 94.0,
-   "score_parts": {
-    "MONEY": 88,
-    "SNOW": 100
+    "SNOW": 81
    },
    "rank": 2
   },
@@ -264,12 +264,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 80,
+    "now_cm": 75,
     "start": {
-     "cm": 85,
+     "cm": 80,
      "p20": 80,
-     "p50": 85,
-     "p80": 100,
+     "p50": 80,
+     "p80": 95,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 130,
@@ -277,13 +277,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 95
+       "snowfall_p50_cm": 12,
+       "p50_cm": 90
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 9,
        "p50_cm": 80
       }
      },
@@ -308,7 +308,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.7,
+   "value_cm_per_eur": 0.66,
    "pros": [
     "236 km of pistes",
     "skiing up to 3402 m",
@@ -317,12 +317,12 @@
    "cons": [
     "2,161 EUR per person",
     "nights from 137 EUR per person",
-    "~85 cm at the start"
+    "~80 cm at the start"
    ],
-   "score": 79.7,
+   "score": 72.1,
    "score_parts": {
     "MONEY": 88,
-    "SNOW": 71
+    "SNOW": 56
    },
    "rank": 3
   },
@@ -366,12 +366,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 60,
+    "now_cm": 55,
     "start": {
-     "cm": 80,
-     "p20": 70,
-     "p50": 80,
-     "p80": 90,
+     "cm": 75,
+     "p20": 65,
+     "p50": 75,
+     "p80": 85,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
@@ -379,14 +379,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 27,
-       "p50_cm": 80
+       "snowfall_p50_cm": 24,
+       "p50_cm": 75
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 51,
-       "p50_cm": 80
+       "snowfall_p50_cm": 40,
+       "p50_cm": 75
       }
      },
      "winters": 46
@@ -410,7 +410,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.88,
+   "value_cm_per_eur": 0.82,
    "pros": [
     "256 km of pistes",
     "skiing up to 3041 m",
@@ -419,12 +419,12 @@
    "cons": [
     "2,081 EUR per person",
     "nights from 146 EUR per person",
-    "~80 cm at the start"
+    "~75 cm at the start"
    ],
-   "score": 78.1,
+   "score": 71.0,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 64
+    "SNOW": 50
    },
    "rank": 4
   },
@@ -468,27 +468,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 45,
+    "now_cm": 50,
     "start": {
-     "cm": 65,
-     "p20": 55,
-     "p50": 65,
+     "cm": 70,
+     "p20": 60,
+     "p50": 70,
      "p80": 80,
-     "p_ge50": 0.91,
+     "p_ge50": 0.96,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 29,
-       "p50_cm": 65
+       "snowfall_p50_cm": 36,
+       "p50_cm": 70
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 37,
-       "p50_cm": 60
+       "snowfall_p50_cm": 44,
+       "p50_cm": 70
       }
      },
      "winters": 46
@@ -512,7 +512,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.54,
+   "value_cm_per_eur": 0.58,
    "pros": [
     "86 km of pistes",
     "skiing up to 3360 m"
@@ -520,12 +520,12 @@
    "cons": [
     "2,033 EUR per person",
     "nights from 128 EUR per person",
-    "~65 cm at the start"
+    "~70 cm at the start"
    ],
-   "score": 68.6,
+   "score": 69.1,
    "score_parts": {
     "MONEY": 94,
-    "SNOW": 43
+    "SNOW": 44
    },
    "rank": 5
   },
@@ -574,21 +574,21 @@
      "cm": 85,
      "p20": 75,
      "p50": 85,
-     "p80": 90,
-     "p_ge50": 0.99,
+     "p80": 100,
+     "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 125,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 22,
+       "snowfall_p50_cm": 25,
        "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 60,
+       "snowfall_p50_cm": 63,
        "p50_cm": 85
       }
      },
@@ -623,10 +623,10 @@
     "nights from 201 EUR per person",
     "~85 cm at the start"
    ],
-   "score": 66.0,
+   "score": 61.6,
    "score_parts": {
     "MONEY": 61,
-    "SNOW": 71
+    "SNOW": 62
    },
    "rank": 6
   },
@@ -672,24 +672,24 @@
    "snow": {
     "now_cm": 40,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
+     "cm": 50,
+     "p20": 45,
+     "p50": 50,
      "p80": 55,
-     "p_ge50": 0.3,
+     "p_ge50": 0.34,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 55
+       "snowfall_p50_cm": 13,
+       "p50_cm": 50
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 18,
        "p50_cm": 45
       }
      },
@@ -714,7 +714,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.49,
+   "value_cm_per_eur": 0.55,
    "pros": [
     "113 km of pistes",
     "skiing up to 3913 m",
@@ -723,12 +723,12 @@
    "cons": [
     "1,921 EUR per person",
     "nights from 128 EUR per person",
-    "~45 cm at the start"
+    "~50 cm at the start"
    ],
-   "score": 57.1,
+   "score": 59.4,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 14
+    "SNOW": 19
    },
    "rank": 7
   },
@@ -774,24 +774,24 @@
    "snow": {
     "now_cm": 30,
     "start": {
-     "cm": 40,
-     "p20": 35,
-     "p50": 40,
+     "cm": 45,
+     "p20": 40,
+     "p50": 45,
      "p80": 50,
-     "p_ge50": 0.19,
+     "p_ge50": 0.23,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 13,
+       "snowfall_p50_cm": 12,
        "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 24,
+       "snowfall_p50_cm": 26,
        "p50_cm": 40
       }
      },
@@ -816,7 +816,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.44,
+   "value_cm_per_eur": 0.49,
    "pros": [
     "215 km of pistes",
     "skiing up to 3526 m",
@@ -825,12 +825,12 @@
    "cons": [
     "2,081 EUR per person",
     "nights from 146 EUR per person",
-    "~40 cm at the start"
+    "~45 cm at the start"
    ],
-   "score": 49.5,
+   "score": 52.2,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 7
+    "SNOW": 12
    },
    "rank": 8
   },
@@ -874,27 +874,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 20,
     "start": {
      "cm": 35,
      "p20": 30,
      "p50": 35,
-     "p80": 55,
-     "p_ge50": 0.23,
+     "p80": 50,
+     "p_ge50": 0.18,
      "basis": "ensemble+climatology",
      "normal_cm": 110,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 21,
-       "p50_cm": 50
+       "snowfall_p50_cm": 19,
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 23,
-       "p50_cm": 35
+       "snowfall_p50_cm": 26,
+       "p50_cm": 30
       }
      },
      "winters": 46
@@ -975,12 +975,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 80,
+    "now_cm": 75,
     "start": {
-     "cm": 95,
+     "cm": 90,
      "p20": 85,
-     "p50": 95,
-     "p80": 105,
+     "p50": 90,
+     "p80": 100,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
@@ -988,14 +988,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 21,
-       "p50_cm": 100
+       "snowfall_p50_cm": 20,
+       "p50_cm": 95
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 34,
-       "p50_cm": 95
+       "snowfall_p50_cm": 32,
+       "p50_cm": 90
       }
      },
      "winters": 46
@@ -1019,7 +1019,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.65,
+   "value_cm_per_eur": 0.62,
    "pros": [
     "120 km of pistes",
     "skiing up to 3815 m"
@@ -1027,12 +1027,12 @@
    "cons": [
     "3,910 EUR per person",
     "nights from 342 EUR per person",
-    "~95 cm at the start"
+    "~90 cm at the start"
    ],
-   "score": 42.9,
+   "score": 34.4,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 86
+    "SNOW": 69
    },
    "rank": 10
   }

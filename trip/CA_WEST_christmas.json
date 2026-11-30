@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-29",
+ "snow_day0": "2026-11-30",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -63,12 +63,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 105,
+    "now_cm": 115,
     "start": {
-     "cm": 115,
-     "p20": 110,
-     "p50": 115,
-     "p80": 125,
+     "cm": 125,
+     "p20": 120,
+     "p50": 125,
+     "p80": 135,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
@@ -76,14 +76,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 25,
-       "p50_cm": 120
+       "snowfall_p50_cm": 24,
+       "p50_cm": 130
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 20,
-       "p50_cm": 115
+       "snowfall_p50_cm": 18,
+       "p50_cm": 125
       }
      },
      "winters": 46
@@ -105,19 +105,19 @@
     "pass": "MID",
     "hotel": "MID",
     "pistes": "MID",
-    "snow": "MID"
+    "snow": "HIGH"
    },
-   "value_cm_per_eur": 1.78,
+   "value_cm_per_eur": 1.94,
    "pros": [
-    "solid all-rounder"
+    "~125 cm at the start"
    ],
    "cons": [
     "1,239 EUR per person"
    ],
-   "score": 66.1,
+   "score": 69.3,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 32
+    "SNOW": 39
    },
    "rank": 1
   },
@@ -162,12 +162,12 @@
     "pass_multi"
    ],
    "snow": {
-    "now_cm": 90,
+    "now_cm": 100,
     "start": {
-     "cm": 100,
-     "p20": 95,
-     "p50": 100,
-     "p80": 105,
+     "cm": 110,
+     "p20": 105,
+     "p50": 110,
+     "p80": 115,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 35,
@@ -176,13 +176,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 13,
-       "p50_cm": 100
+       "p50_cm": 110
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 21,
-       "p50_cm": 100
+       "snowfall_p50_cm": 17,
+       "p50_cm": 110
       }
      },
      "winters": 46
@@ -206,7 +206,7 @@
     "pistes": "MID",
     "snow": "MID"
    },
-   "value_cm_per_eur": 1.3,
+   "value_cm_per_eur": 1.43,
    "pros": [
     "solid all-rounder"
    ],
@@ -214,111 +214,110 @@
     "1,291 EUR per person",
     "6-day pass 720 CAD"
    ],
-   "score": 58.6,
+   "score": 61.1,
    "score_parts": {
     "MONEY": 90,
-    "SNOW": 27
+    "SNOW": 32
    },
    "rank": 2
   },
   {
-   "slug": "fernie_alpine_resort",
-   "label": "Fernie",
+   "slug": "revelstoke",
+   "label": "Revelstoke",
    "country": "CA",
    "area": "BC",
-   "lat": 49.45626,
-   "lon": -115.10221,
-   "top_m": 2097,
-   "base_m": 1059,
-   "km": 82.0,
-   "lifts": 10,
+   "lat": 50.96308,
+   "lon": -118.119,
+   "top_m": 2224,
+   "base_m": 514,
+   "km": 84.0,
+   "lifts": 7,
    "opens": "2026-12-05",
-   "pass_day_eur": 121.09,
-   "pass_day_walkup": 121.09,
-   "pass_day_multi_eur": 76.88,
+   "pass_day_eur": 140.95,
+   "pass_day_walkup": 140.95,
+   "pass_day_multi_eur": 88.31,
    "pass_multi": {
     "days": 6,
-    "price": 720.0,
+    "price": 827.0,
     "ccy": "CAD",
-    "per_day": 120.0,
-    "estimated": true,
-    "note": "estimate: 0.45 x walk-up holiday day ticket, floored; multi-day product price not publicly listed (booking page returned placeholder values)",
-    "src": "https://skifernie.com/purchase/lift-tickets/"
+    "per_day": 137.83,
+    "estimated": false,
+    "note": "6-Day ticket, peak-season tier (Dec24-Mar14) covering most of holiday window, independent resort",
+    "src": "https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/"
    },
    "pass_day_local": {
     "ccy": "CAD",
-    "holiday": 189.0,
-    "regular": 175.0
+    "holiday": 220.0,
+    "regular": 199.0
    },
    "pass_period": "holiday",
-   "pass_note": "adult 1-day online, dynamic pricing (published range ~175-189 CAD); Resorts of the Canadian Rockies (RCR) property, sister resort to Kimberley",
-   "pass_src": "https://www.onthesnow.com/british-columbia/fernie-alpine/lift-tickets",
-   "night_eur": 70.48,
-   "food_day_eur": 41.65,
-   "stay_src": "estimate: based on booking-site average 3-4 star Fernie hotel rates (~178-223 CAD/night double off-peak per search), scaled up for Christmas-week demand and split per person, plus simple on-mountain and town meals",
+   "pass_note": "adult 1-day online; official tiers are Nov 28-Dec 23 2026 & Mar 15-Apr 11 2027 at 199 CAD vs Dec 24 2026-Mar 14 2027 at 220 CAD, so holiday and mid-Jan regular season both fall in the 220 CAD tier on the resort's own calendar; regular figure here is set slightly lower as an estimate since no separate mid-Jan discount is published, independent resort",
+   "pass_src": "https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/",
+   "night_eur": 73.68,
+   "food_day_eur": 44.85,
+   "stay_src": "estimate: Revelstoke town/base hotel and condo holiday-week rates split per person, plus on-mountain lunch and town meals",
    "estimates": [
     "night_eur",
-    "food_day_eur",
-    "pass_multi"
+    "food_day_eur"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 80,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
-     "p80": 50,
-     "p_ge50": 0.21,
+     "cm": 110,
+     "p20": 100,
+     "p50": 110,
+     "p80": 115,
+     "p_ge50": 1.0,
      "basis": "ensemble+climatology",
-     "normal_cm": 80,
+     "normal_cm": 150,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 27,
-       "p50_cm": 50
+       "snowfall_p50_cm": 54,
+       "p50_cm": 110
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 39,
-       "p50_cm": 45
+       "snowfall_p50_cm": 70,
+       "p50_cm": 110
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 461,
-    "hotel_eur": 493,
-    "food_eur": 292,
-    "total_eur": 1246,
-    "pass_basis": "advance 6-day pass (estimate)",
-    "pass_walkup": 727,
-    "party_total_eur": 1246,
-    "left_eur": -246,
-    "need_eur": 246,
+    "pass_eur": 530,
+    "hotel_eur": 516,
+    "food_eur": 314,
+    "total_eur": 1360,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 846,
+    "party_total_eur": 1360,
+    "left_eur": -360,
+    "need_eur": 360,
     "fits": false
    },
    "tiers": {
     "pass": "HIGH",
     "hotel": "MID",
     "pistes": "MID",
-    "snow": "LOW"
+    "snow": "MID"
    },
-   "value_cm_per_eur": 0.59,
+   "value_cm_per_eur": 1.25,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "1,246 EUR per person",
-    "~45 cm at the start",
-    "6-day pass 720 CAD"
+    "1,360 EUR per person",
+    "6-day pass 827 CAD",
+    "7 lifts, queues on peak days"
    ],
-   "score": 52.9,
+   "score": 54.7,
    "score_parts": {
-    "MONEY": 99,
-    "SNOW": 7
+    "MONEY": 78,
+    "SNOW": 32
    },
    "rank": 3
   },
@@ -362,12 +361,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 250,
+    "now_cm": 200,
     "start": {
-     "cm": 305,
-     "p20": 280,
-     "p50": 305,
-     "p80": 330,
+     "cm": 260,
+     "p20": 235,
+     "p50": 260,
+     "p80": 280,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 250,
@@ -375,14 +374,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 76,
-       "p50_cm": 295
+       "snowfall_p50_cm": 87,
+       "p50_cm": 245
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 140,
-       "p50_cm": 305
+       "snowfall_p50_cm": 162,
+       "p50_cm": 265
       }
      },
      "winters": 46
@@ -406,9 +405,9 @@
     "pistes": "HIGH",
     "snow": "HIGH"
    },
-   "value_cm_per_eur": 3.34,
+   "value_cm_per_eur": 2.84,
    "pros": [
-    "~305 cm at the start",
+    "~260 cm at the start",
     "299 km of pistes",
     "36 lifts"
    ],
@@ -425,102 +424,103 @@
    "rank": 4
   },
   {
-   "slug": "revelstoke",
-   "label": "Revelstoke",
+   "slug": "fernie_alpine_resort",
+   "label": "Fernie",
    "country": "CA",
    "area": "BC",
-   "lat": 50.96308,
-   "lon": -118.119,
-   "top_m": 2224,
-   "base_m": 514,
-   "km": 84.0,
-   "lifts": 7,
+   "lat": 49.45626,
+   "lon": -115.10221,
+   "top_m": 2097,
+   "base_m": 1059,
+   "km": 82.0,
+   "lifts": 10,
    "opens": "2026-12-05",
-   "pass_day_eur": 140.95,
-   "pass_day_walkup": 140.95,
-   "pass_day_multi_eur": 88.31,
+   "pass_day_eur": 121.09,
+   "pass_day_walkup": 121.09,
+   "pass_day_multi_eur": 76.88,
    "pass_multi": {
     "days": 6,
-    "price": 827.0,
+    "price": 720.0,
     "ccy": "CAD",
-    "per_day": 137.83,
-    "estimated": false,
-    "note": "6-Day ticket, peak-season tier (Dec24-Mar14) covering most of holiday window, independent resort",
-    "src": "https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/"
+    "per_day": 120.0,
+    "estimated": true,
+    "note": "estimate: 0.45 x walk-up holiday day ticket, floored; multi-day product price not publicly listed (booking page returned placeholder values)",
+    "src": "https://skifernie.com/purchase/lift-tickets/"
    },
    "pass_day_local": {
     "ccy": "CAD",
-    "holiday": 220.0,
-    "regular": 199.0
+    "holiday": 189.0,
+    "regular": 175.0
    },
    "pass_period": "holiday",
-   "pass_note": "adult 1-day online; official tiers are Nov 28-Dec 23 2026 & Mar 15-Apr 11 2027 at 199 CAD vs Dec 24 2026-Mar 14 2027 at 220 CAD, so holiday and mid-Jan regular season both fall in the 220 CAD tier on the resort's own calendar; regular figure here is set slightly lower as an estimate since no separate mid-Jan discount is published, independent resort",
-   "pass_src": "https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/",
-   "night_eur": 73.68,
-   "food_day_eur": 44.85,
-   "stay_src": "estimate: Revelstoke town/base hotel and condo holiday-week rates split per person, plus on-mountain lunch and town meals",
+   "pass_note": "adult 1-day online, dynamic pricing (published range ~175-189 CAD); Resorts of the Canadian Rockies (RCR) property, sister resort to Kimberley",
+   "pass_src": "https://www.onthesnow.com/british-columbia/fernie-alpine/lift-tickets",
+   "night_eur": 70.48,
+   "food_day_eur": 41.65,
+   "stay_src": "estimate: based on booking-site average 3-4 star Fernie hotel rates (~178-223 CAD/night double off-peak per search), scaled up for Christmas-week demand and split per person, plus simple on-mountain and town meals",
    "estimates": [
     "night_eur",
-    "food_day_eur"
+    "food_day_eur",
+    "pass_multi"
    ],
    "snow": {
-    "now_cm": 55,
+    "now_cm": 25,
     "start": {
-     "cm": 80,
-     "p20": 75,
-     "p50": 80,
-     "p80": 90,
-     "p_ge50": 0.98,
+     "cm": 40,
+     "p20": 35,
+     "p50": 40,
+     "p80": 45,
+     "p_ge50": 0.15,
      "basis": "ensemble+climatology",
-     "normal_cm": 150,
+     "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 52,
-       "p50_cm": 85
+       "snowfall_p50_cm": 29,
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 64,
-       "p50_cm": 80
+       "snowfall_p50_cm": 33,
+       "p50_cm": 40
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 530,
-    "hotel_eur": 516,
-    "food_eur": 314,
-    "total_eur": 1360,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 846,
-    "party_total_eur": 1360,
-    "left_eur": -360,
-    "need_eur": 360,
+    "pass_eur": 461,
+    "hotel_eur": 493,
+    "food_eur": 292,
+    "total_eur": 1246,
+    "pass_basis": "advance 6-day pass (estimate)",
+    "pass_walkup": 727,
+    "party_total_eur": 1246,
+    "left_eur": -246,
+    "need_eur": 246,
     "fits": false
    },
    "tiers": {
     "pass": "HIGH",
     "hotel": "MID",
     "pistes": "MID",
-    "snow": "MID"
+    "snow": "LOW"
    },
-   "value_cm_per_eur": 0.91,
+   "value_cm_per_eur": 0.52,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "1,360 EUR per person",
-    "~80 cm at the start",
-    "6-day pass 827 CAD"
+    "1,246 EUR per person",
+    "~40 cm at the start",
+    "6-day pass 720 CAD"
    ],
-   "score": 48.7,
+   "score": 49.4,
    "score_parts": {
-    "MONEY": 78,
-    "SNOW": 20
+    "MONEY": 99,
+    "SNOW": 0
    },
    "rank": 5
   },
@@ -564,27 +564,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 60,
     "start": {
-     "cm": 40,
-     "p20": 40,
-     "p50": 40,
-     "p80": 50,
-     "p_ge50": 0.19,
+     "cm": 70,
+     "p20": 65,
+     "p50": 70,
+     "p80": 75,
+     "p_ge50": 0.98,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 20,
-       "p50_cm": 45
+       "snowfall_p50_cm": 21,
+       "p50_cm": 70
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 29,
-       "p50_cm": 40
+       "snowfall_p50_cm": 31,
+       "p50_cm": 70
       }
      },
      "winters": 46
@@ -606,21 +606,21 @@
     "pass": "HIGH",
     "hotel": "MID",
     "pistes": "LOW",
-    "snow": "LOW"
+    "snow": "MID"
    },
-   "value_cm_per_eur": 0.39,
+   "value_cm_per_eur": 0.68,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,336 EUR per person",
     "only 46 km of pistes",
-    "~40 cm at the start"
+    "~70 cm at the start"
    ],
-   "score": 43.7,
+   "score": 47.9,
    "score_parts": {
     "MONEY": 82,
-    "SNOW": 5
+    "SNOW": 14
    },
    "rank": 6
   },
@@ -664,27 +664,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 45,
+    "now_cm": 55,
     "start": {
-     "cm": 55,
-     "p20": 55,
-     "p50": 55,
-     "p80": 65,
-     "p_ge50": 0.93,
+     "cm": 65,
+     "p20": 65,
+     "p50": 65,
+     "p80": 75,
+     "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 65,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 21,
-       "p50_cm": 60
+       "snowfall_p50_cm": 22,
+       "p50_cm": 70
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 28,
-       "p50_cm": 55
+       "snowfall_p50_cm": 22,
+       "p50_cm": 65
       }
      },
      "winters": 46
@@ -706,18 +706,18 @@
     "pass": "HIGH",
     "hotel": "MID",
     "pistes": "HIGH",
-    "snow": "LOW"
+    "snow": "MID"
    },
-   "value_cm_per_eur": 0.59,
+   "value_cm_per_eur": 0.69,
    "pros": [
     "156 km of pistes"
    ],
    "cons": [
     "1,437 EUR per person",
-    "~55 cm at the start",
+    "~65 cm at the start",
     "5-day pass 732 CAD"
    ],
-   "score": 37.1,
+   "score": 37.4,
    "score_parts": {
     "MONEY": 63,
     "SNOW": 11
@@ -764,27 +764,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 35,
     "start": {
-     "cm": 30,
-     "p20": 30,
-     "p50": 30,
-     "p80": 35,
-     "p_ge50": 0.01,
+     "cm": 45,
+     "p20": 40,
+     "p50": 45,
+     "p80": 50,
+     "p_ge50": 0.19,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 16,
-       "p50_cm": 35
+       "snowfall_p50_cm": 15,
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 22,
-       "p50_cm": 30
+       "snowfall_p50_cm": 20,
+       "p50_cm": 40
       }
      },
      "winters": 46
@@ -808,15 +808,15 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.5,
+   "value_cm_per_eur": 0.76,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,434 EUR per person",
-    "~30 cm at the start"
+    "~45 cm at the start"
    ],
-   "score": 32.9,
+   "score": 33.1,
    "score_parts": {
     "MONEY": 64,
     "SNOW": 2
@@ -863,13 +863,13 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 35,
     "start": {
-     "cm": 25,
-     "p20": 20,
-     "p50": 25,
-     "p80": 35,
-     "p_ge50": 0.02,
+     "cm": 40,
+     "p20": 40,
+     "p50": 40,
+     "p80": 50,
+     "p_ge50": 0.2,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
@@ -877,13 +877,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 20,
-       "p50_cm": 30
+       "p50_cm": 50
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 25
+       "snowfall_p50_cm": 10,
+       "p50_cm": 40
       }
      },
      "winters": 46
@@ -907,13 +907,13 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.42,
+   "value_cm_per_eur": 0.67,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,545 EUR per person",
-    "~25 cm at the start"
+    "~40 cm at the start"
    ],
    "score": 21.8,
    "score_parts": {
