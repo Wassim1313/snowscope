@@ -30,6 +30,8 @@
     (el || document).querySelectorAll("[data-l]").forEach(function (n) { var v = tr("lang", n.getAttribute("data-l")); if (v) n.textContent = v; });
     (el || document).querySelectorAll("[data-season]").forEach(function (n) { var v = n.getAttribute("data-season"), w = v.split(" ")[0], tw = tr("t", w); if (tw) n.textContent = v.replace(w, tw); });
     (el || document).querySelectorAll("[data-cc]").forEach(function (n) { var v = tr("country", n.getAttribute("data-cc")); if (v) n.textContent = v; });
+    var mo = I.months && (I.months[lang] || I.months.en);
+    if (mo) (el || document).querySelectorAll("[data-md]").forEach(function (n) { var p = n.getAttribute("data-md").split("-"); n.textContent = (+p[1]) + " " + mo[+p[0] - 1]; });
   }
   function setLangAttrs() {
     document.documentElement.lang = lang;
@@ -64,7 +66,7 @@
   // ---------------------------------------------------------------------------------------------- the list
   var form = document.getElementById("filters"), list = document.getElementById("list"), more = document.getElementById("more");
   var PAGE = 40, shown = PAGE, matches = [];
-  var F = ["q", "country", "area", "cat", "emp", "month", "speaks", "housing", "pass", "paid"];
+  var F = ["q", "country", "area", "cat", "emp", "month", "speaks", "train", "sort", "housing", "pass", "paid", "carfree"];
   function val(n) { var el = form.elements[n]; return el ? (el.type === "checkbox" ? (el.checked ? "1" : "") : el.value) : ""; }
   function fill(sel, items, keep) {
     var cur = keep != null ? keep : sel.value;
@@ -102,9 +104,14 @@
       if (s.housing && !(r[8] & 1)) return false;
       if (s.pass && !(r[8] & 2)) return false;
       if (s.paid && !(r[8] & 4)) return false;
+      if (s.train && !(r[13] != null && r[13] <= +s.train)) return false;
+      if (s.carfree && r[14] !== 2) return false;
       if (q.length) { var h = norm(r[1] + " " + r[2] + " " + r[5] + " " + (META.areas[r[3]] || [""])[0]); for (var i = 0; i < q.length; i++) if (h.indexOf(q[i]) < 0) return false; }
       return true;
     });
+    if (s.sort === "train") matches = matches.map(function (r, i) { return [r, i]; }).sort(function (a, b) {
+      var x = a[0][13], y = b[0][13]; if (x == null && y == null) return a[1] - b[1]; if (x == null) return 1; if (y == null) return -1; return x - y || a[1] - b[1];
+    }).map(function (p) { return p[0]; });
     shown = PAGE; draw();
     var u = new URL(location.href), pre = presets();
     F.forEach(function (k) { if (s[k] && s[k] !== pre[k]) u.searchParams.set(k, s[k]); else u.searchParams.delete(k); });
@@ -116,8 +123,14 @@
     if (r[8] & 1) tags.push('<span class="tag good"><span class="ms">bed</span>' + esc(T("housing")) + "</span>");
     if (r[8] & 2) tags.push('<span class="tag good"><span class="ms">downhill_skiing</span>' + esc(T("pass")) + "</span>");
     if (r[11]) tags.push('<span class="tag pay">' + esc(r[11]) + "</span>");
+    if (r[13] != null) tags.push('<span class="tag rail"><span class="ms">train</span>' + esc(dist(r[13], r[4])) + "</span>");
+    if (r[14] === 2) tags.push('<span class="tag good"><span class="ms">directions_bus</span>' + esc(T("carfree")) + "</span>");
     return '<a class="job" href="' + root + "jobs/j/" + r[0] + ".html" + (lang !== "en" ? "?lang=" + lang : "") + '"><span class="t">' + esc(r[1]) + '</span><span class="m">' +
       esc(a[0]) + " · " + esc(r[5]) + " · " + esc(r[2]) + '</span><span class="tags">' + tags.join("") + "</span></a>";
+  }
+  function dist(km, cc) {   // same rule as engine/jobs/access.fmt_dist: miles in the US, km elsewhere
+    if (cc === "US") { var mi = km * 0.621371; return mi < 0.1 ? Math.max(50, Math.round(mi * 5280 / 50) * 50).toLocaleString("en") + " ft" : (mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString("en")) + " mi"; }
+    return km < 1 ? Math.max(50, Math.round(km * 20) * 50) + " m" : (km < 10 ? km.toFixed(1) : Math.round(km).toLocaleString("en")) + " km";
   }
   function draw() {
     list.innerHTML = matches.length ? matches.slice(0, shown).map(card).join("") : '<p class="empty">' + esc(T("none")) + "</p>";
