@@ -303,7 +303,9 @@ body.app .legend{position:fixed;left:auto;right:12px;bottom:84px;z-index:14;max-
 .rich .rq-stats small{display:block;font-size:10.5px;color:var(--ink3);text-transform:uppercase}
 .rich .rq-stats b{font-size:14px;color:var(--ink)}
 .rich .rq-acts{display:flex;flex-wrap:wrap;gap:6px}
-.rich .rq-acts .btn{font-size:12.5px;padding:6px 10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rich .rq-acts .btn{font-size:12.5px;padding:6px 11px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rich .rq-acts .btn.stay{background:var(--gold-tint);color:var(--gold-ink);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.rich .rq-acts .btn.stay:hover{filter:brightness(.97)}
 .rich .rstorm-stay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,rgba(20,99,243,.12),rgba(20,99,243,.04));border:1px solid color-mix(in srgb,var(--accent,#1463f3) 35%,var(--hair));border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .rich .rstorm-stay .rs-t{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);font-weight:620}
 .rich .rstorm-stay .rs-t .ms{color:var(--accent,#1463f3);font-size:19px}

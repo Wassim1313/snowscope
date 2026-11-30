@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
+<meta name="apple-itunes-app" content="app-id=6838321925">
 <title>Free Ski Resort Snow Forecast Widget · SnowScope</title>
 <meta name="description" content="Embed a free, lightweight 5-day snow forecast widget adapted exclusively for your ski station.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -12,6 +13,15 @@
   --bg:#F4F6F9;--surface:#FFFFFF;--surface2:#EEF2F8;--hair:rgba(11,18,32,.09);--outline:#D3DAE3;
   --ink:#0B1220;--ink2:#364152;--ink3:#5A6577;--accent:#1463F3;--accent-ink:#0E4FC4;
   --accent-tint:#E6EFFF;--good:#0B7A53;--good-tint:#E3F5EC;--shadow:0 4px 18px rgba(11,18,32,.07);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A0F17;--surface:#121A25;--surface2:#182231;--hair:rgba(255,255,255,.09);--outline:#2A3749;
+    --ink:#F2F5F9;--ink2:#C5CEDA;--ink3:#8F9BAC;--accent:#5C9DFF;--accent-ink:#93C5FD;
+    --accent-tint:#15284A;--good:#3CC48C;--good-tint:#0F2E22;--shadow:0 6px 22px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -20,24 +30,26 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .top{background:var(--surface);border-bottom:1px solid var(--hair)}
-.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.3px}
 .brand img{width:28px;height:28px;border-radius:7px}
-.badge{display:inline-flex;align-items:center;background:var(--accent-tint);color:var(--accent-ink);
-  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.top-r{display:flex;align-items:center;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--accent-tint);color:var(--accent-ink);
+  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge svg{width:13px;height:13px;flex:none}
 main{padding:26px 0 44px}
-h1{margin:6px 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.6px}
-.lede{margin:0 0 22px;color:var(--ink2);max-width:680px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+h1{margin:6px 0 6px;font-size:clamp(23px,3.6vw,29px);line-height:1.18;letter-spacing:-.6px}
+.lede{margin:0 0 22px;color:var(--ink2);max-width:700px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:20px;align-items:start}
 @media (max-width:780px){.grid{grid-template-columns:1fr}}
 .panel{background:var(--surface);border:1px solid var(--outline);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-.over{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.over{font-size:11px;font-weight:720;letter-spacing:.7px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
 .stage{background:linear-gradient(145deg,#EDF2FA,#F8FAFC);border:1px dashed var(--outline);border-radius:14px;
-  padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px}
-.stage.darkbg{background:linear-gradient(145deg,#0B111C,#162133);border-color:#2A3950}
-.frame-wrap{width:100%;max-width:390px;transition:max-width .18s}
-.frame-wrap.narrow{max-width:290px}
+  padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:316px;transition:background .18s}
+.stage.darkbg{background:linear-gradient(145deg,#090F1A,#162133);border-color:#2A3950}
+.frame-wrap{width:100%;max-width:392px;transition:max-width .18s}
+.frame-wrap.narrow{max-width:286px}
 .frame-wrap iframe{width:100%;border:0;border-radius:14px;display:block;overflow:hidden}
 .credit-preview{margin:5px 6px 0;font-size:11px;text-align:right;color:#64748b}
 .stage.darkbg .credit-preview{color:#94a3b8}
@@ -46,28 +58,29 @@ h1{margin:6px 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.6px}
 .ctrl label{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.4px}
 .seg{display:inline-flex;border:1px solid var(--outline);border-radius:10px;overflow:hidden;background:var(--surface2)}
 .seg button{border:0;background:transparent;color:var(--ink2);font:600 12.5px/1 system-ui,sans-serif;
-  padding:7px 10px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  padding:7px 10px;cursor:pointer;transition:background .12s,color .12s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .code-box{position:relative;margin-top:8px}
-textarea.code{width:100%;min-height:136px;border:1px solid var(--outline);border-radius:12px;
+textarea.code{width:100%;min-height:142px;border:1px solid var(--outline);border-radius:12px;
   background:#0F172A;color:#E2E8F0;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   padding:12px 13px;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:11px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;
   border-radius:10px;border:0;font:650 13.5px/1 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn svg{width:15px;height:15px;flex:none}
 .btn.pri{background:var(--accent);color:#fff}
-.btn.pri:hover{background:var(--accent-ink);text-decoration:none}
+.btn.pri:hover{filter:brightness(1.06);text-decoration:none}
 .btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--outline)}
-.btn.sec:hover{background:#E3EAF4;text-decoration:none}
+.btn.sec:hover{border-color:var(--accent);text-decoration:none}
 .copied{font-size:12.5px;font-weight:650;color:var(--good);background:var(--good-tint);
   padding:5px 10px;border-radius:8px;opacity:0;transition:opacity .18s}
 .copied.show{opacity:1}
 .notes{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2);
   font-size:13px;color:var(--ink2)}
-.notes ul{margin:4px 0 0;padding-left:18px}
-.notes li{margin:3px 0}
+.notes ul{margin:5px 0 0;padding-left:18px}
+.notes li{margin:4px 0}
 .picker{margin-top:22px}
-.search-wrap{position:relative;max-width:440px}
+.search-wrap{position:relative;max-width:460px}
 .search-wrap input{width:100%;height:42px;border-radius:11px;border:1px solid var(--outline);
   background:var(--surface);padding:0 14px;font:14px system-ui,sans-serif;color:var(--ink)}
 .search-wrap input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -83,7 +96,12 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../logo.svg" alt="" width="28" height="28">SnowScope</a>
-  <span class="badge">Free Embeddable Widget</span>
+  <div class="top-r">
+    <span class="badge" id="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/></svg>
+      <span id="badgeTxt">Free Embeddable Widget</span>
+    </span>
+  </div>
 </div></header>
 
 <main class="wrap">
@@ -94,49 +112,49 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
   <div class="grid">
     <section class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-        <div class="over" style="margin:0">Live preview</div>
+        <div class="over" id="lblPreview" style="margin:0">Live preview</div>
         <div class="seg" role="group" aria-label="Preview width" id="w-seg">
-          <button type="button" data-w="standard" aria-pressed="true">Card</button>
-          <button type="button" data-w="narrow" aria-pressed="false">Sidebar</button>
+          <button type="button" data-w="standard" id="btnCard" aria-pressed="true">Card</button>
+          <button type="button" data-w="narrow" id="btnSidebar" aria-pressed="false">Sidebar</button>
         </div>
       </div>
       <div class="stage" id="stage">
         <div class="frame-wrap" id="fwrap">
-          <iframe id="prev" src="about:blank" width="100%" height="286" frameborder="0" loading="lazy" title="5-day snow forecast widget preview"></iframe>
+          <iframe id="prev" src="about:blank" width="100%" height="286" frameborder="0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="5-day snow forecast widget preview"></iframe>
           <p class="credit-preview" id="cprev">Powered by <a href="https://snowscope.app/" target="_blank" rel="noopener" style="color:#1463F3;font-weight:600">SnowScope</a></p>
         </div>
       </div>
     </section>
 
     <section class="panel">
-      <div class="over">Customize &amp; embed</div>
+      <div class="over" id="lblCustom">Customize &amp; embed</div>
       <div class="ctrl-row">
         <div class="ctrl">
-          <label>Theme</label>
+          <label id="lblTheme">Theme</label>
           <div class="seg" data-k="theme">
-            <button type="button" data-v="light" aria-pressed="true">Light</button>
-            <button type="button" data-v="dark" aria-pressed="false">Dark</button>
-            <button type="button" data-v="auto" aria-pressed="false">Auto</button>
+            <button type="button" data-v="light" id="tLight" aria-pressed="true">Light</button>
+            <button type="button" data-v="dark" id="tDark" aria-pressed="false">Dark</button>
+            <button type="button" data-v="auto" id="tAuto" aria-pressed="false">Auto</button>
           </div>
         </div>
         <div class="ctrl">
-          <label>Units</label>
+          <label id="lblUnits">Units</label>
           <div class="seg" data-k="units">
             <button type="button" data-v="cm" aria-pressed="true">cm</button>
             <button type="button" data-v="in" aria-pressed="false">in</button>
           </div>
         </div>
         <div class="ctrl">
-          <label>Layout</label>
+          <label id="lblLayout">Layout</label>
           <div class="seg" data-k="compact">
-            <button type="button" data-v="0" aria-pressed="true">Standard</button>
-            <button type="button" data-v="1" aria-pressed="false">Compact</button>
+            <button type="button" data-v="0" id="lStd" aria-pressed="true">Standard</button>
+            <button type="button" data-v="1" id="lCmp" aria-pressed="false">Compact</button>
           </div>
         </div>
       </div>
       <div class="ctrl-row">
         <div class="ctrl">
-          <label>Language</label>
+          <label id="lblLang">Language</label>
           <div class="seg" data-k="lang">
             <button type="button" data-v="en" aria-pressed="true">EN</button>
             <button type="button" data-v="de" aria-pressed="false">DE</button>
@@ -147,29 +165,32 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
         </div>
       </div>
 
-      <div class="over" style="margin-top:6px;margin-bottom:4px">HTML embed code (copy &amp; paste)</div>
+      <div class="over" id="lblCode" style="margin-top:6px;margin-bottom:4px">HTML embed code (copy &amp; paste)</div>
       <div class="code-box">
         <textarea class="code" id="code" readonly spellcheck="false" aria-label="HTML embed code"></textarea>
       </div>
       <div class="actions">
-        <button class="btn pri" type="button" id="copy">Copy embed code</button>
+        <button class="btn pri" type="button" id="copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyTxt">Copy embed code</span>
+        </button>
         <a class="btn sec" id="resortLink" href="../" target="_blank" rel="noopener">Open full resort page</a>
         <span class="copied" id="copied" role="status">Copied!</span>
       </div>
 
       <div class="notes">
-        <strong>Works everywhere</strong>
+        <strong id="notesH">Works everywhere</strong>
         <ul>
-          <li>Paste into WordPress (Custom HTML block), Wix, Squarespace, Webflow, Shopify, or any HTML page.</li>
-          <li>Zero scripts, zero cookies, zero ads — loads in milliseconds and updates automatically every day.</li>
-          <li>Questions or custom styling? Contact <a href="mailto:contact@snowscope.app">contact@snowscope.app</a>.</li>
+          <li id="notes1">Paste into WordPress (Custom HTML block), Wix, Squarespace, Webflow, Shopify, or any HTML page.</li>
+          <li id="notes2">Zero scripts, zero cookies, zero ads — loads in milliseconds and updates automatically every day.</li>
+          <li id="notes3">Questions or custom styling? Contact <a href="mailto:contact@snowscope.app">contact@snowscope.app</a>.</li>
         </ul>
       </div>
     </section>
   </div>
 
   <section class="panel picker" id="picker">
-    <div class="over">Switch ski station</div>
+    <div class="over" id="lblSwitch">Switch ski station</div>
     <div class="search-wrap">
       <input type="search" id="q" placeholder="Search any ski resort (e.g. Chamonix, Zermatt, Verbier, Vail…)" autocomplete="off">
     </div>
@@ -178,7 +199,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
 
   <footer>
     <span>© 2026 SnowScope · Atlas Labs</span>
-    <span><a href="../">Snow map</a> · <a href="../resorts/">All ski resorts</a> · <a href="mailto:contact@snowscope.app">contact@snowscope.app</a></span>
+    <span><a id="fMap" href="../">Snow map</a> · <a id="fResorts" href="../resorts/">All ski resorts</a> · <a id="fApp" href="../download/">iOS &amp; Android app</a> · <a href="mailto:contact@snowscope.app">contact@snowscope.app</a></span>
   </footer>
 </main>
 
@@ -186,6 +207,103 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
 (function(){
   const SITE = "https://snowscope.app/";
   const qp = new URLSearchParams(location.search);
+  const UI = {
+    en: {
+      badge: "Free Embeddable Widget", eyebrow: "Station snow widget",
+      h1: n => "Free 5-day snow widget for " + n,
+      lede: n => "Adapted exclusively for " + n + ". Lightweight HTML iframe updated automatically every day — completely free, no account, no API key and no ads.",
+      docTitle: n => n + " · Free Snow Forecast Widget · SnowScope",
+      preview: "Live preview", card: "Card", sidebar: "Sidebar",
+      custom: "Customize & embed", theme: "Theme", light: "Light", dark: "Dark", auto: "Auto",
+      units: "Units", layout: "Layout", standard: "Standard", compact: "Compact", language: "Language",
+      codeLbl: "HTML embed code (copy & paste)", copy: "Copy embed code", copied: "Copied!",
+      openResort: "Open full resort page", notesH: "Works everywhere",
+      n1: "Paste into WordPress (Custom HTML block), Wix, Squarespace, Webflow, Shopify, or any HTML page.",
+      n2: "Zero scripts, zero cookies, zero ads — loads in milliseconds and updates automatically every day.",
+      n3: "Questions or custom styling? Contact ",
+      switchH: "Switch ski station", searchPh: "Search any ski resort (e.g. Chamonix, Zermatt, Verbier, Vail…)",
+      fMap: "Snow map", fResorts: "All ski resorts", fApp: "iOS & Android app",
+      iframeTitle: n => "5-day snow forecast for " + n,
+      creditPrefix: "Powered by ", creditAnchor: n => n + " snow forecast · SnowScope"
+    },
+    de: {
+      badge: "Gratis Schnee-Widget", eyebrow: "Schnee-Widget für dein Skigebiet",
+      h1: n => "Kostenloses 5-Tage-Schnee-Widget für " + n,
+      lede: n => "Exklusiv angepasst für " + n + ". Leichtgewichtiges HTML-Iframe, täglich automatisch aktualisiert — dauerhaft kostenlos, ohne Konto, ohne API-Key und ohne Werbung.",
+      docTitle: n => n + " · Kostenloses Schnee-Widget · SnowScope",
+      preview: "Live-Vorschau", card: "Karte", sidebar: "Sidebar",
+      custom: "Anpassen & einbetten", theme: "Design", light: "Hell", dark: "Dunkel", auto: "Auto",
+      units: "Einheiten", layout: "Format", standard: "Standard", compact: "Kompakt", language: "Sprache",
+      codeLbl: "HTML-Einbettungscode (kopieren & einfügen)", copy: "Code kopieren", copied: "Kopiert!",
+      openResort: "Komplette Schneeprognose öffnen", notesH: "Funktioniert überall",
+      n1: "Einfach in WordPress (Individuelles HTML), Wix, Squarespace, Webflow, Shopify oder jede HTML-Seite einfügen.",
+      n2: "Keine Skripte, keine Cookies, keine Werbung — lädt blitzschnell und aktualisiert sich jeden Tag automatisch.",
+      n3: "Fragen oder eigenes Design gewünscht? Schreib an ",
+      switchH: "Skigebiet wechseln", searchPh: "Skigebiet suchen (z. B. Zermatt, Sölden, Ischgl, Kitzbühel…)",
+      fMap: "Schneekarte", fResorts: "Alle Skigebiete", fApp: "iOS- & Android-App",
+      iframeTitle: n => "5-Tage-Schneeprognose für " + n,
+      creditPrefix: "Schneebericht: ", creditAnchor: n => n + " · SnowScope"
+    },
+    fr: {
+      badge: "Widget Neige Gratuit", eyebrow: "Widget neige de la station",
+      h1: n => "Widget neige 5 jours gratuit pour " + n,
+      lede: n => "Adapté exclusivement pour " + n + ". Iframe HTML ultra-léger actualisé automatiquement chaque jour — 100 % gratuit, sans compte, sans clé API et sans publicité.",
+      docTitle: n => n + " · Widget Prévision Neige Gratuit · SnowScope",
+      preview: "Aperçu en direct", card: "Carte", sidebar: "Colonne",
+      custom: "Personnaliser & intégrer", theme: "Thème", light: "Clair", dark: "Sombre", auto: "Auto",
+      units: "Unités", layout: "Format", standard: "Standard", compact: "Compact", language: "Langue",
+      codeLbl: "Code HTML à intégrer (copier-coller)", copy: "Copier le code", copied: "Copié !",
+      openResort: "Ouvrir la page station complète", notesH: "Compatible partout",
+      n1: "À coller dans WordPress (bloc HTML personnalisé), Wix, Squarespace, Webflow, Shopify ou toute page HTML.",
+      n2: "Zéro script, zéro cookie, zéro pub — chargement instantané et mise à jour automatique chaque jour.",
+      n3: "Une question ou un style sur mesure ? Écrivez à ",
+      switchH: "Changer de station", searchPh: "Chercher une station (ex. Chamonix, Val Thorens, Les Arcs…)",
+      fMap: "Carte neige", fResorts: "Toutes les stations", fApp: "App iOS & Android",
+      iframeTitle: n => "Prévision neige 5 jours pour " + n,
+      creditPrefix: "Prévision neige : ", creditAnchor: n => n + " · SnowScope"
+    },
+    it: {
+      badge: "Widget Neve Gratuito", eyebrow: "Widget neve della località",
+      h1: n => "Widget neve 5 giorni gratis per " + n,
+      lede: n => "Adattato esclusivamente per " + n + ". Iframe HTML leggero aggiornato automaticamente ogni giorno — completamente gratuito, senza account, senza chiave API e senza pubblicità.",
+      docTitle: n => n + " · Widget Previsioni Neve Gratis · SnowScope",
+      preview: "Anteprima live", card: "Card", sidebar: "Sidebar",
+      custom: "Personalizza e incorpora", theme: "Tema", light: "Chiaro", dark: "Scuro", auto: "Auto",
+      units: "Unità", layout: "Formato", standard: "Standard", compact: "Compatto", language: "Lingua",
+      codeLbl: "Codice HTML da incorporare (copia e incolla)", copy: "Copia codice", copied: "Copiato!",
+      openResort: "Apri la pagina completa", notesH: "Funziona ovunque",
+      n1: "Incolla in WordPress (blocco HTML personalizzato), Wix, Squarespace, Webflow, Shopify o qualsiasi pagina HTML.",
+      n2: "Zero script, zero cookie, zero pubblicità — carica in millisecondi e si aggiorna da solo ogni giorno.",
+      n3: "Domande o stile personalizzato? Scrivi a ",
+      switchH: "Cambia località sciistica", searchPh: "Cerca una località (es. Cortina, Val Gardena, Bormio, Livigno…)",
+      fMap: "Mappa neve", fResorts: "Tutte le località", fApp: "App iOS e Android",
+      iframeTitle: n => "Previsioni neve 5 giorni per " + n,
+      creditPrefix: "Previsioni neve: ", creditAnchor: n => n + " · SnowScope"
+    },
+    es: {
+      badge: "Widget de Nieve Gratis", eyebrow: "Widget de nieve para tu estación",
+      h1: n => "Widget de nieve 5 días gratis para " + n,
+      lede: n => "Adaptado exclusivamente para " + n + ". Iframe HTML ultraligero actualizado automáticamente cada día — totalmente gratis, sin cuenta, sin clave API y sin anuncios.",
+      docTitle: n => n + " · Widget de Nieve Gratis · SnowScope",
+      preview: "Vista previa", card: "Tarjeta", sidebar: "Barra lateral",
+      custom: "Personalizar e insertar", theme: "Tema", light: "Claro", dark: "Oscuro", auto: "Auto",
+      units: "Unidades", layout: "Formato", standard: "Estándar", compact: "Compacto", language: "Idioma",
+      codeLbl: "Código HTML (copiar y pegar)", copy: "Copiar código", copied: "¡Copiado!",
+      openResort: "Abrir página completa", notesH: "Funciona en cualquier web",
+      n1: "Pega en WordPress (bloque HTML personalizado), Wix, Squarespace, Webflow, Shopify o cualquier página HTML.",
+      n2: "Cero scripts, cero cookies, cero anuncios — carga en milisegundos y se actualiza solo cada día.",
+      n3: "¿Dudas o estilo a medida? Escribe a ",
+      switchH: "Cambiar estación de esquí", searchPh: "Buscar estación (ej. Baqueira, Sierra Nevada, Formigal, Andorra…)",
+      fMap: "Mapa de nieve", fResorts: "Todas las estaciones", fApp: "App iOS y Android",
+      iframeTitle: n => "Previsión de nieve 5 días para " + n,
+      creditPrefix: "Previsión nieve: ", creditAnchor: n => n + " · SnowScope"
+    }
+  };
+
+  const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").slice(0,2).toLowerCase();
+  const qpLang = (qp.get("lang") || "").slice(0,2).toLowerCase();
+  const initLang = UI[qpLang] ? qpLang : (UI[navLang] ? navLang : "en");
+
   const state = {
     slug: (qp.get("resort") || qp.get("s") || qp.get("slug") || "chamonix").trim().toLowerCase(),
     name: "",
@@ -193,7 +311,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
     defaultUnit: "cm",
     theme: ["light","dark","auto"].includes((qp.get("theme")||"").toLowerCase()) ? qp.get("theme").toLowerCase() : "light",
     units: ["cm","in"].includes((qp.get("units")||"").toLowerCase()) ? qp.get("units").toLowerCase() : "",
-    lang: ["en","de","fr","it","es"].includes((qp.get("lang")||"").slice(0,2).toLowerCase()) ? qp.get("lang").slice(0,2).toLowerCase() : "en",
+    lang: initLang,
     compact: (qp.get("compact") === "1" || qp.get("compact") === "true") ? "1" : "0"
   };
 
@@ -230,6 +348,46 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
     return (relative ? "./index.html?" : SITE + "widget/?") + p.toString();
   }
 
+  function applyLangCopy(displayName) {
+    const L = UI[state.lang] || UI.en;
+    document.documentElement.lang = state.lang;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set("badgeTxt", L.badge);
+    set("eyebrow", L.eyebrow);
+    set("heading", L.h1(displayName));
+    set("lede", L.lede(displayName));
+    document.title = L.docTitle(displayName);
+    set("lblPreview", L.preview);
+    set("btnCard", L.card);
+    set("btnSidebar", L.sidebar);
+    set("lblCustom", L.custom);
+    set("lblTheme", L.theme);
+    set("tLight", L.light);
+    set("tDark", L.dark);
+    set("tAuto", L.auto);
+    set("lblUnits", L.units);
+    set("lblLayout", L.layout);
+    set("lStd", L.standard);
+    set("lCmp", L.compact);
+    set("lblLang", L.language);
+    set("lblCode", L.codeLbl);
+    set("copyTxt", L.copy);
+    set("copied", L.copied);
+    set("resortLink", L.openResort);
+    set("notesH", L.notesH);
+    set("notes1", L.n1);
+    set("notes2", L.n2);
+    const n3 = document.getElementById("notes3");
+    if (n3) n3.innerHTML = esc(L.n3) + '<a href="mailto:contact@snowscope.app">contact@snowscope.app</a>.';
+    set("lblSwitch", L.switchH);
+    const q = document.getElementById("q");
+    if (q) q.placeholder = L.searchPh;
+    set("fMap", L.fMap);
+    set("fResorts", L.fResorts);
+    set("fApp", L.fApp);
+    return L;
+  }
+
   function updateUI() {
     document.querySelectorAll(".seg[data-k]").forEach(seg => {
       const k = seg.dataset.k;
@@ -246,22 +404,20 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
 
     const resortUrl = SITE + (state.path || ("resorts/" + state.slug + ".html"));
     const displayName = state.name || state.slug;
-    document.getElementById("heading").textContent = "Free 5-day snow widget for " + displayName;
-    document.getElementById("lede").textContent =
-      "Adapted exclusively for " + displayName + ". Lightweight HTML iframe updated automatically every day — completely free, no account, no API key and no ads.";
-    document.title = displayName + " · Free Snow Forecast Widget · SnowScope";
+    const L = applyLangCopy(displayName);
 
     const rlink = document.getElementById("resortLink");
     rlink.href = resortUrl;
     const creditColor = state.theme === "dark" ? "#94a3b8" : "#64748b";
-    const linkColor = state.theme === "dark" ? "#5C9DFF" : "#1463F3";
+    const linkColor = state.theme === "dark" ? "#60A5FA" : "#1463F3";
+    const anchor = L.creditAnchor(displayName);
     document.getElementById("cprev").innerHTML =
-      'Powered by <a href="' + esc(resortUrl) + '" target="_blank" rel="noopener" style="color:' + linkColor + ';font-weight:600">SnowScope</a>';
+      esc(L.creditPrefix) + '<a href="' + esc(resortUrl) + '" target="_blank" rel="noopener" style="color:' + linkColor + ';font-weight:600">' + esc(anchor) + '</a>';
 
     const snippet =
       '<div class="snowscope-widget" style="max-width:400px;font-family:system-ui,-apple-system,sans-serif">\n' +
-      '  <iframe src="' + buildSrc(false) + '" width="100%" height="' + h + '" frameborder="0" loading="lazy" title="5-day snow forecast for ' + esc(displayName) + '" style="border:0;border-radius:14px;display:block;overflow:hidden"></iframe>\n' +
-      '  <p style="margin:5px 6px 0;font-size:11px;text-align:right;color:' + creditColor + '">Powered by <a href="' + resortUrl + '" target="_blank" rel="noopener" style="color:' + linkColor + ';text-decoration:none;font-weight:600">SnowScope</a></p>\n' +
+      '  <iframe src="' + buildSrc(false) + '" width="100%" height="' + h + '" frameborder="0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="' + esc(L.iframeTitle(displayName)) + '" style="border:0;border-radius:14px;display:block;overflow:hidden"></iframe>\n' +
+      '  <p style="margin:5px 6px 0;font-size:11px;text-align:right;color:' + creditColor + '">' + esc(L.creditPrefix) + '<a href="' + resortUrl + '" target="_blank" rel="noopener" style="color:' + linkColor + ';text-decoration:none;font-weight:600">' + esc(anchor) + '</a></p>\n' +
       '</div>';
     document.getElementById("code").value = snippet;
   }
@@ -283,6 +439,8 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
     }
     const u = new URL(location.href);
     u.searchParams.set("resort", state.slug);
+    if (state.lang !== "en") u.searchParams.set("lang", state.lang);
+    else u.searchParams.delete("lang");
     history.replaceState(null, "", u.toString());
     updateUI();
   }
@@ -291,6 +449,12 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-si
     btn.addEventListener("click", () => {
       const k = btn.parentElement.dataset.k;
       state[k] = btn.dataset.v;
+      if (k === "lang") {
+        const u = new URL(location.href);
+        if (state.lang !== "en") u.searchParams.set("lang", state.lang);
+        else u.searchParams.delete("lang");
+        history.replaceState(null, "", u.toString());
+      }
       updateUI();
     });
   });

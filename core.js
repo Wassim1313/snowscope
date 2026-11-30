@@ -84,11 +84,42 @@
   // (docs/RAILWAY.md §5): those paths use S.apiPc when the site's main API is another host.
   const PC_ONLY = /^\/v1\/(me\b|billing\/|studio\/(?!demos)|hit\b|account|users\/|devices|ref\/|challenge|community|obs\/|profiles?\b|feed\b|location|rules)/;
   function base(path) { return S.apiPc && PC_ONLY.test(path) ? S.apiPc : S.api; }
-  function appUrl() {
-    const a = (S.cfg && S.cfg.app) || {};
-    if (a.play_live && a.play_package) return "https://play.google.com/store/apps/details?id=" + encodeURIComponent(a.play_package);
-    const u = a.get_app_url || "download/";
-    return /^https?:/.test(u) ? u : ROOT + u;
+  // ------------------------------------------------------------------ app store links (iPhone App Store + Google Play)
+  // iPhone / iPad -> App Store, Android -> Google Play, desktop -> the download page (both badges + QR). iPadOS
+  // Safari says "Macintosh": a touch screen tells it apart from a Mac.
+  function platform() {
+    const ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) return "android";
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1)) return "ios";
+    return "desktop";
+  }
+  const appCfg = () => (S.cfg && S.cfg.app) || {};
+  const playLive = () => { const a = appCfg(); return !!(a.play_live && a.play_package); };
+  const iosLive = () => { const a = appCfg(); return !!(a.ios_live && /^\d{6,12}$/.test(String(a.ios_id || ""))); };
+  /** App Store listing; ct = Apple campaign (App Store Connect -> App Analytics -> Campaigns), pt = provider token. */
+  function appStoreUrl(campaign) {
+    if (!iosLive()) return "";
+    const a = appCfg(), ct = String(campaign || "web").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40) || "web";
+    return "https://apps.apple.com/app/id" + a.ios_id + "?" + (a.ios_pt ? "pt=" + encodeURIComponent(a.ios_pt) + "&" : "") + "ct=" + ct + "&mt=8";
+  }
+  /** Google Play listing; with a campaign: utm_* for the listing stats (follow.js adds the install referrer). */
+  function playStoreUrl(campaign, medium) {
+    if (!playLive()) return "";
+    const u = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(appCfg().play_package);
+    return campaign ? u + "&utm_source=snowscope.app&utm_medium=" + encodeURIComponent(medium || "web") + "&utm_campaign=" + encodeURIComponent(campaign) : u;
+  }
+  function downloadUrl(campaign) {
+    const u = appCfg().get_app_url || "download/";
+    const baseU = /^https?:/.test(u) ? u : ROOT + u;
+    if (!campaign) return baseU;
+    return baseU + (baseU.includes("?") ? "&" : "?") + "c=" + encodeURIComponent(String(campaign).replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40));
+  }
+  /** "Get the app" for this device: the store of this phone, the both-stores page on a computer. */
+  function appUrl(campaign, medium) {
+    const p = platform();
+    if (p === "ios") return appStoreUrl(campaign) || downloadUrl(campaign);
+    if (p === "android") return playStoreUrl(campaign, medium) || downloadUrl(campaign);
+    return iosLive() || !playLive() ? downloadUrl(campaign) : playStoreUrl(campaign, medium);
   }
 
   // ------------------------------------------------------------------ API (Pro data; the free page never needs it)
@@ -159,13 +190,16 @@
       return '<a class="housead pro" href="' + ROOT + 'pricing/"><span class="hl">Sponsored</span><span class="ic"><span class="ms f">workspace_premium</span></span>' +
         "<span><b>SnowScope Pro</b><small>Every peak named, 3D videos, no ads · monthly or season</small></span></a>";
     }
-    const a = (S.cfg && S.cfg.app) || {};
-    const play = a.play_live && a.play_package ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(a.play_package) +
-      "&utm_source=snowscope.app&utm_medium=house_ad&utm_campaign=" + encodeURIComponent(kind) : appUrl();
-    hit("/ad/slot/" + kind + "/house_app", "ads", "ha|" + kind);
-    return '<a class="housead app" data-house="app" href="' + esc(play) + '"' + (/^https:/.test(play) ? ' target="_blank" rel="noopener"' : "") +
-      '><span class="hl">Sponsored</span><span class="ic"><span class="ms f">downhill_skiing</span></span>' +
-      "<span><b>SnowScope for Android</b><small>Powder alerts and offline trip packs · free on Google Play</small></span></a>";
+    if (inApp()) return "";                           // never an install prompt inside the iPhone / Android apps
+    const p = platform(), ios = p === "ios" && iosLive(), droid = p === "android" && playLive();
+    const url = appUrl("house_" + kind.replace(/[^a-z0-9_]/g, ""), "house_ad");
+    hit("/ad/slot/" + kind + "/house_app" + (ios ? "_ios" : droid ? "" : "_desk"), "ads", "ha|" + kind);
+    const [b, sm] = ios ? ["SnowScope for iPhone", "Powder alerts every morning · free on the App Store"]
+      : droid || !iosLive() ? ["SnowScope for Android", "Powder alerts and offline trip packs · free on Google Play"]
+      : ["SnowScope app", "Powder alerts on your phone · free on iPhone and Android"];
+    return '<a class="housead app" data-house="app" href="' + esc(url) + '"' + (/^https:/.test(url) ? ' target="_blank" rel="noopener"' : "") +
+      '><span class="hl">Sponsored</span><span class="ic"><span class="ms f">' + (ios ? "phone_iphone" : "downhill_skiing") + "</span></span>" +
+      "<span><b>" + b + "</b><small>" + sm + "</small></span></a>";
   }
   const Ads = {
     loaded: false,
@@ -593,6 +627,8 @@
   const tiersMode = () => String((S.cfg && S.cfg.tiers_mode) || "freemium");
   const proSplit = () => tiersMode() === "pro";
   const isNative = () => !!document.documentElement.dataset.native;
+  /** Inside one of the apps: the iOS shell (html[data-native]) or an Android app web view (html.app, ?app=1). */
+  const inApp = () => isNative() || document.documentElement.classList.contains("app");
   const nativePro = () => { try { return isNative() && localStorage.getItem("ss_native_pro") === "1"; } catch { return false; } };
   const isPro = () => !!S.pro || nativePro();
   const FREE_BACK = 2, FREE_AHEAD = 2;
@@ -638,7 +674,7 @@
     const acts = live
       ? '<button type="button" class="btn ski big full" data-plan="pro_yearly"><span class="ms f">workspace_premium</span>' + esc(PT("Get the season pass")) + "</button>" +
         '<button type="button" class="btn ghost big full" style="margin-top:8px" data-plan="pro_monthly">' + esc(PT("Monthly")) + "</button>"
-      : '<a class="btn ski big full" data-plan="app" href="' + esc(appUrl()) + '"><span class="ms f">downhill_skiing</span>' + esc(PT("Get Pro in the app")) + "</a>";
+      : '<a class="btn ski big full" data-plan="app" href="' + esc(appUrl("pro_" + src)) + '"><span class="ms f">downhill_skiing</span>' + esc(PT("Get Pro in the app")) + "</a>";
     const scoped = !!(S.pro && S.scope);
     let clicked = false;
     const m = modal(head('<span class="pro"><span class="ms f">workspace_premium</span>PRO</span>') +
@@ -719,11 +755,13 @@
     const m = modal(head('<span class="pro"><span class="ms f">lock</span>PRO</span>') +
       '<p style="font-size:17px;font-weight:620;margin:6px 0 4px">' + esc(what || "This is a Pro feature") + "</p>" +
       (scoped ? '<p style="margin:0 0 10px"><b>Your Pro covers the High Atlas. Get Pro everywhere</b> (Alps, Pyrenees, North America…) with the monthly plan or the season pass.</p>' : "") +
-      (!webPro() ? '<p style="color:var(--ink2);margin:0 0 14px">Everything on the website is free. SnowScope Pro names every peak around you in the Android app, creates 3D videos and removes the ads, here and in the app: €4.99 a month or €29.99 for the whole season (1 year).</p>' : "") +
+      (!webPro() ? '<p style="color:var(--ink2);margin:0 0 14px">' + (platform() === "ios"
+        ? "Everything on the website is free. In the iPhone app, SnowScope Pro adds every forecast day, the full powder ranking, unlimited powder alerts and no ads."
+        : "Everything on the website is free. SnowScope Pro names every peak around you in the Android app, creates 3D videos and removes the ads, here and in the app: €4.99 a month or €29.99 for the whole season (1 year).") + "</p>" : "") +
       (!webPro() ? "" : '<p style="color:var(--ink2);margin:0 0 14px">SnowScope Pro adds the sharper snow map, 15 days instead of 5, new snow, wind, freezing level, satellite snow and the 7-day resort forecast, without ads. Get it in the Android app, then sign in here with the same account.</p>') +
       (window.SSPay && SSPay.enabled() ? '<button class="btn ski big full" data-buy-pro><span class="ms f">workspace_premium</span>Get Pro</button>' +
-        '<a class="btn ghost big full" style="margin-top:8px" href="' + esc(appUrl()) + '"><span class="ms f">downhill_skiing</span>Get the Android app</a>'
-        : '<a class="btn ski big full" href="' + esc(appUrl()) + '"><span class="ms f">downhill_skiing</span>Get Pro in the Android app</a>') +
+        '<a class="btn ghost big full" style="margin-top:8px" href="' + esc(appUrl("upsell")) + '"><span class="ms f">downhill_skiing</span>Get the app</a>'
+        : '<a class="btn ski big full" href="' + esc(appUrl("upsell")) + '"><span class="ms f">downhill_skiing</span>Get Pro in the app</a>') +
       (fbEnabled() && !S.user ? '<button class="btn ghost big full" style="margin-top:8px" data-signin>Already Pro? Sign in</button>' : "") +
       (S.user && S.state === "no_account" ? '<p class="msg">Open the app once and sign in with this account, then come back.</p>' : "") +
       (S.user && S.state === "api_down" ? '<p class="msg">Pro data is updating, try again in a minute.</p>' : ""));
@@ -779,7 +817,7 @@
       h = '<a class="avatar" href="' + ROOT + 'account.html" title="Your account" aria-label="Your account">' + esc(n[0].toUpperCase()) + "</a>";
       if (S.pro) h = '<span class="pro hide-s"><span class="ms f">workspace_premium</span>PRO</span>' + h;
     } else if (fbEnabled()) h = '<button class="btn ghost" data-signin>Sign in</button>';
-    h += '<a class="btn ink hide-s" href="' + esc(appUrl()) + '">Get the app</a>';
+    if (!inApp()) h += '<a class="btn ink hide-s" data-app-link="header" href="' + esc(appUrl("header")) + '">Get the app</a>';
     // ski trip planner (owner 2026-11-19): a clear button on every page, before the account buttons
     if (!/planner\.html$/.test(location.pathname)) h = '<a class="btn plantrip" href="' + ROOT + 'planner.html" aria-label="Plan ski trip" title="Plan ski trip"><span class="ms f">downhill_skiing</span><span class="t">Plan ski trip</span><span class="ts">Plan</span></a>' + h;
     box.innerHTML = h;
@@ -1016,6 +1054,14 @@
     const a = e.target.closest("[data-pcchoices]");
     if (a) { e.preventDefault(); partnerChoices(); }
   });
+  document.addEventListener("click", (e) => {            // track web-to-app CTA clicks (App Store vs Google Play vs desktop download)
+    const a = e.target.closest && e.target.closest("[data-app-link]");
+    if (a) {
+      const p = platform(), camp = String(a.dataset.appLink || "web").replace(/[^a-z0-9_]/gi, "").slice(0, 32) || "web";
+      track("app_click", { platform: p, placement: camp });
+      hit("/r/" + (p === "ios" ? "appstore" : p === "android" ? "play" : "download") + "/cta_" + camp, "web");
+    }
+  }, true);
   document.addEventListener("click", (e) => {            // which Stay22 placement works (no personal data)
     const a = e.target.closest('a[href*="stay22.com"]');
     if (a) {
@@ -1047,7 +1093,11 @@
     setupFind();
     // web payments (Paddle overlay checkout, paddle.js): only when the owner config has a client-side token
     if ((webPro() || webSell()) && S.cfg.paddle && S.cfg.paddle.client_token) loadScript(ROOT + "paddle.js").catch(() => {});
-    document.querySelectorAll("[data-app-link]").forEach((a) => { a.href = appUrl(); });
+    document.querySelectorAll("[data-app-link]").forEach((a) => {
+      if (inApp()) { a.hidden = true; return; }
+      const camp = a.dataset.appLink || "web";
+      a.href = appUrl(camp, "cta");
+    });
     // a visitor who was Pro last time: wait (max 4 s) for the sign-in check before any ad loads
     const c = store.get("ss_ent");
     if (c && c.noAds) S.noAds = true;
@@ -1112,6 +1162,6 @@
     } catch { /* promo only */ }
   }
 
-  window.SS = { base, webPro, webSell, proHere, proIn, tiersMode, proSplit, isPro, locked, dayLocked, adUnlock, proSell, proNudge, isNative, U, S, stayConsent, stayConsentWatch, start, api, refreshMe, ensureAuth, staysHidden, track, pageView, hit, isHuman: () => HUMAN, partnerChoices, partnerGranted: () => PC.granted(), partnerSet: (y, via) => PC.set(y, via), getJSON, esc, appUrl, upsell, signInModal, modal, head, Auth, Ads, stayBlock, stayLink, stayCur, nextWeekend,
+  window.SS = { base, webPro, webSell, proHere, proIn, tiersMode, proSplit, isPro, locked, dayLocked, adUnlock, proSell, proNudge, isNative, inApp, platform, appStoreUrl, playStoreUrl, iosLive, playLive, downloadUrl, U, S, stayConsent, stayConsentWatch, start, api, refreshMe, ensureAuth, staysHidden, track, pageView, hit, isHuman: () => HUMAN, partnerChoices, partnerGranted: () => PC.granted(), partnerSet: (y, via) => PC.set(y, via), getJSON, esc, appUrl, upsell, signInModal, modal, head, Auth, Ads, stayBlock, stayLink, stayCur, nextWeekend,
                 resorts, mapLib, transformRequest, onChange: (f) => S.listeners.push(f), store, ROOT, IAB, refHost };
 })();

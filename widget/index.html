@@ -7,85 +7,114 @@
 <title>SnowScope · 5-day snow forecast widget</title>
 <style>
 :root{
-  --bg:#FFFFFF;--bg2:#F4F7FB;--bg3:#EBF1FA;--hair:rgba(11,18,32,.09);--outline:#DCE3EE;
-  --ink:#0B1220;--ink2:#364152;--ink3:#64748B;--accent:#1463F3;--accent-ink:#0E4FC4;
-  --accent-tint:#EAF2FF;--bar:#1463F3;--bar-bg:#E2E8F0;--shadow:0 1px 3px rgba(11,18,32,.07);
+  --bg:#FFFFFF;--bg2:#F4F7FB;--hair:rgba(11,18,32,.08);--outline:#D8E2EE;
+  --ink:#0B1220;--ink2:#334155;--ink3:#64748B;
+  --accent:#1463F3;--accent-ink:#0E4FC4;--accent-tint:#EAF2FF;
+  --depth-bg:#EFF6FF;--depth-bd:#BFDBFE;--depth-ink:#1D4ED8;
+  --fresh-bg:#ECFEFF;--fresh-bd:#A5F3FC;--fresh-ink:#0E7490;
+  --pow-bg:#FEF3C7;--pow-bd:#FCD34D;--pow-ink:#92400E;
+  --bar1:#0EA5E9;--bar2:#1463F3;--bar-pow1:#10B981;--bar-pow2:#0284C7;--bar-bg:#E2E8F0;
+  --shadow:0 2px 8px rgba(11,18,32,.06);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#111927;--bg2:#182334;--bg3:#1E2C42;--hair:rgba(255,255,255,.10);--outline:#29374E;
-  --ink:#F2F5F9;--ink2:#C5CEDA;--ink3:#8F9BAC;--accent:#5C9DFF;--accent-ink:#8DBBFF;
-  --accent-tint:#172B4D;--bar:#5C9DFF;--bar-bg:#243247;--shadow:0 1px 3px rgba(0,0,0,.35);
+  --bg:#0F172A;--bg2:#182338;--hair:rgba(255,255,255,.09);--outline:#27354D;
+  --ink:#F1F5F9;--ink2:#CBD5E1;--ink3:#8B9BB2;
+  --accent:#60A5FA;--accent-ink:#93C5FD;--accent-tint:#172B4D;
+  --depth-bg:#14233F;--depth-bd:#1E3A6B;--depth-ink:#93C5FD;
+  --fresh-bg:#0D2C3A;--fresh-bd:#155E75;--fresh-ink:#67E8F9;
+  --pow-bg:#3B2908;--pow-bd:#92400E;--pow-ink:#FCD34D;
+  --bar1:#38BDF8;--bar2:#3B82F6;--bar-pow1:#34D399;--bar-pow2:#38BDF8;--bar-bg:#24334C;
+  --shadow:0 2px 10px rgba(0,0,0,.38);
   color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
   :root[data-theme="auto"]{
-    --bg:#111927;--bg2:#182334;--bg3:#1E2C42;--hair:rgba(255,255,255,.10);--outline:#29374E;
-    --ink:#F2F5F9;--ink2:#C5CEDA;--ink3:#8F9BAC;--accent:#5C9DFF;--accent-ink:#8DBBFF;
-    --accent-tint:#172B4D;--bar:#5C9DFF;--bar-bg:#243247;--shadow:0 1px 3px rgba(0,0,0,.35);
+    --bg:#0F172A;--bg2:#182338;--hair:rgba(255,255,255,.09);--outline:#27354D;
+    --ink:#F1F5F9;--ink2:#CBD5E1;--ink3:#8B9BB2;
+    --accent:#60A5FA;--accent-ink:#93C5FD;--accent-tint:#172B4D;
+    --depth-bg:#14233F;--depth-bd:#1E3A6B;--depth-ink:#93C5FD;
+    --fresh-bg:#0D2C3A;--fresh-bd:#155E75;--fresh-ink:#67E8F9;
+    --pow-bg:#3B2908;--pow-bd:#92400E;--pow-ink:#FCD34D;
+    --bar1:#38BDF8;--bar2:#3B82F6;--bar-pow1:#34D399;--bar-pow2:#38BDF8;--bar-bg:#24334C;
+    --shadow:0 2px 10px rgba(0,0,0,.38);
     color-scheme:dark;
   }
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:transparent;color:var(--ink);
-  font:13.5px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font:13.5px/1.32 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit;text-decoration:none}
 .card{background:var(--bg);border:1px solid var(--outline);border-radius:14px;
-  padding:12px 13px 10px;box-shadow:var(--shadow);width:100%;max-width:100%}
+  padding:11px 12px 9px;box-shadow:var(--shadow);width:100%;max-width:100%}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .hd-l{min-width:0;flex:1}
-.title{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.25px;color:var(--ink);
+.title-row{display:flex;align-items:center;gap:6px;min-width:0}
+.title{display:block;font-size:15px;font-weight:760;letter-spacing:-.25px;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title:hover{color:var(--accent)}
-.sub{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pow{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:750;
+  letter-spacing:.25px;text-transform:uppercase;padding:2px 6px;border-radius:999px;
+  background:var(--pow-bg);color:var(--pow-ink);border:1px solid var(--pow-bd);line-height:1.15}
+.pow svg{width:10px;height:10px;flex:none}
+.sub{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .utog{display:inline-flex;border:1px solid var(--outline);border-radius:8px;overflow:hidden;flex:none;background:var(--bg2)}
-.utog button{border:0;background:transparent;color:var(--ink3);font:600 11px/1 system-ui,sans-serif;
+.utog button{border:0;background:transparent;color:var(--ink3);font:650 11px/1 system-ui,sans-serif;
   padding:5px 7px;cursor:pointer;transition:background .12s,color .12s}
 .utog button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 9px}
-.kpi{background:var(--bg2);border-radius:10px;padding:7px 10px;min-width:0}
-.kpi.hl{background:var(--accent-tint)}
-.kpi-l{font-size:10.5px;font-weight:650;letter-spacing:.3px;text-transform:uppercase;color:var(--ink3);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi.hl .kpi-l{color:var(--accent-ink)}
-.kpi-v{font-size:19px;font-weight:760;letter-spacing:-.4px;color:var(--ink);margin-top:1px;line-height:1.15}
-.kpi.hl .kpi-v{color:var(--accent-ink)}
-.kpi-s{font-size:11px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:4px}
-.day{background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:6px 4px 6px;
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 8px}
+.kpi{background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:6px 9px 7px;min-width:0}
+.kpi.depth{background:var(--depth-bg);border-color:var(--depth-bd)}
+.kpi.fresh{background:var(--fresh-bg);border-color:var(--fresh-bd)}
+.kpi-l{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.35px;
+  text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-l svg{width:12px;height:12px;flex:none;opacity:.9}
+.kpi.depth .kpi-l{color:var(--depth-ink)}
+.kpi.fresh .kpi-l{color:var(--fresh-ink)}
+.kpi-v{font-size:18.5px;font-weight:780;letter-spacing:-.4px;color:var(--ink);margin-top:2px;line-height:1.12}
+.kpi.depth .kpi-v{color:var(--depth-ink)}
+.kpi.fresh .kpi-v{color:var(--fresh-ink)}
+.kpi-s{font-size:10.5px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:3px}
+.day{background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:5px 3px 6px;
   text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
-.day.now{background:var(--accent-tint);border-color:color-mix(in srgb,var(--accent) 26%,transparent)}
-.dw{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.15;white-space:nowrap}
+.day.now{background:var(--accent-tint);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+.day.big{border-color:color-mix(in srgb,var(--fresh-ink) 30%,transparent)}
+.dw{font-size:10.5px;font-weight:720;color:var(--ink2);line-height:1.15;white-space:nowrap}
 .day.now .dw{color:var(--accent-ink)}
 .dd{font-size:10px;color:var(--ink3);line-height:1.15;margin-top:1px}
-.barw{height:24px;width:100%;display:flex;align-items:flex-end;justify-content:center;margin:5px 0 4px}
+.barw{height:22px;width:100%;display:flex;align-items:flex-end;justify-content:center;margin:4px 0 4px}
 .bar{width:14px;border-radius:4px 4px 2px 2px;background:var(--bar-bg);min-height:3px;transition:height .2s}
-.bar.on{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 74%,#09265C))}
-.nw{font-size:11.5px;font-weight:720;color:var(--accent-ink);line-height:1.15;white-space:nowrap}
+.bar.on{background:linear-gradient(180deg,var(--bar1),var(--bar2))}
+.bar.powbar{background:linear-gradient(180deg,var(--bar-pow1),var(--bar-pow2))}
+.nw{font-size:11px;font-weight:740;color:var(--fresh-ink);line-height:1.15;white-space:nowrap}
 .nw.z{color:var(--ink3);font-weight:500}
-.dp{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.15;white-space:nowrap}
-.ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;
+.dp{font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.15;white-space:nowrap}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;
   padding-top:7px;border-top:1px solid var(--hair);font-size:11px;color:var(--ink3)}
-.brand{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:5px;font-weight:620;color:var(--ink2);white-space:nowrap;min-width:0;overflow:hidden}
+.brand span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .brand:hover{color:var(--accent)}
 .brand svg{width:15px;height:15px;flex:none;border-radius:3px}
-.more{font-weight:650;color:var(--accent-ink);white-space:nowrap}
+.more{display:inline-flex;align-items:center;gap:3px;font-weight:680;color:var(--accent-ink);white-space:nowrap;flex:none}
 .more:hover{text-decoration:underline}
+.more svg{width:11px;height:11px;flex:none}
 .msg{padding:22px 12px;text-align:center;color:var(--ink3);font-size:13px}
 .msg a{color:var(--accent);font-weight:600}
-body.compact .card{padding:10px 11px 9px}
+body.compact .card{padding:9px 10px 8px}
 body.compact .kpis{display:none}
-body.compact .strip{margin-top:8px}
-body.compact .barw{height:18px;margin:4px 0 3px}
-body.compact .ft{margin-top:7px;padding-top:6px}
+body.compact .strip{margin-top:7px}
+body.compact .barw{height:17px;margin:3px 0 3px}
+body.compact .ft{margin-top:6px;padding-top:6px}
 @media (max-width:300px){
-  .card{padding:10px 9px 9px}
+  .card{padding:9px 8px 8px}
   .strip{gap:3px}
   .day{padding:5px 2px}
-  .nw,.dp{font-size:10.5px}
-  .kpi-v{font-size:17px}
+  .nw,.dp{font-size:10px}
+  .kpi-v{font-size:16.5px}
   .ft{font-size:10.5px;gap:4px}
+  .pow{display:none}
 }
 </style>
 </head>
@@ -109,35 +138,35 @@ body.compact .ft{margin-top:7px;padding-top:6px}
     en: {
       days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
       today: "Today", depth: "Snow depth", fresh5: "5-day new snow",
-      base: "Base", upper: "Upper slopes", fc5: "5-day forecast",
+      base: "Base", upper: "Upper slopes", fc5: "5-day forecast", powder: "Powder",
       dry: "Dry spell", powered: "Powered by SnowScope", full: "Full forecast",
       notFound: "Resort not found.", browse: "Choose a resort"
     },
     fr: {
       days: ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],
       today: "Auj.", depth: "Neige au sol", fresh5: "Neige fraîche 5 j",
-      base: "Bas", upper: "Sommet", fc5: "Prévision 5 jours",
-      dry: "Temps sec", powered: "Propulsé par SnowScope", full: "Prévision complète",
+      base: "Bas", upper: "Sommet", fc5: "Prévision 5 jours", powder: "Poudreuse",
+      dry: "Temps sec", powered: "SnowScope", full: "Prévision complète",
       notFound: "Station introuvable.", browse: "Choisir une station"
     },
     de: {
       days: ["So","Mo","Di","Mi","Do","Fr","Sa"],
       today: "Heute", depth: "Schneehöhe", fresh5: "Neuschnee 5 Tage",
-      base: "Tal", upper: "Berg", fc5: "5-Tage-Prognose",
+      base: "Tal", upper: "Berg", fc5: "5-Tage-Prognose", powder: "Powder",
       dry: "Trocken", powered: "Powered by SnowScope", full: "Alle Details",
       notFound: "Skigebiet nicht gefunden.", browse: "Skigebiet wählen"
     },
     it: {
       days: ["Dom","Lun","Mar","Mer","Gio","Ven","Sab"],
       today: "Oggi", depth: "Neve al suolo", fresh5: "Neve fresca 5 gg",
-      base: "Valle", upper: "Monte", fc5: "Previsione 5 giorni",
+      base: "Valle", upper: "Monte", fc5: "Previsione 5 giorni", powder: "Powder",
       dry: "Asciutto", powered: "Powered by SnowScope", full: "Previsione completa",
       notFound: "Località non trovata.", browse: "Scegli una località"
     },
     es: {
       days: ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],
       today: "Hoy", depth: "Espesor nieve", fresh5: "Nieve nueva 5 d",
-      base: "Base", upper: "Cota alta", fc5: "Previsión 5 días",
+      base: "Base", upper: "Cota alta", fc5: "Previsión 5 días", powder: "Polvo",
       dry: "Sin nevadas", powered: "Con datos de SnowScope", full: "Previsión completa",
       notFound: "Estación no encontrada.", browse: "Elegir estación"
     }
@@ -148,6 +177,9 @@ body.compact .ft{margin-top:7px;padding-top:6px}
   const T = I18N[lang];
 
   const LOGO = '<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#09265C"/><stop offset="1" stop-color="#165CC4"/></linearGradient><clipPath id="sc"><rect width="108" height="108" rx="24"/></clipPath></defs><g clip-path="url(#sc)"><rect width="108" height="108" fill="url(#sg)"/><path fill="#fff" fill-opacity=".18" d="M0,78 L26,50 L40,62 L60,34 L80,56 L92,46 L108,62 L108,108 L0,108 Z"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M8,74 L26,50 L40,62 L60,34 L80,56 L92,46 L100,54"/><path fill="#fff" d="M60,34 L52,45 L57,43 L60,47 L64,43 L68,45 Z"/></g></svg>';
+  const IC_MTN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6.5-11 4.5 7 2.5-3.5L21 19H3z"/><path d="M7.6 11.2L9.5 13l2.2-1.6"/></svg>';
+  const IC_SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M10 4l2 2 2-2M10 20l2-2 2 2"/></svg>';
+  const IC_ARR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>';
 
   function shardId(slug) {
     let h = 2166136261;
@@ -178,11 +210,18 @@ body.compact .ft{margin-top:7px;padding-top:6px}
     return conv(t || b) + " " + u;
   }
 
+  let _curSlug = rawSlug;
   function notifyHeight(slug) {
     try {
       const h = document.getElementById("w").getBoundingClientRect().height;
-      window.parent && window.parent.postMessage({type: "snowscope-widget-height", slug: slug, height: Math.ceil(h)}, "*");
+      if (h > 40 && window.parent && window.parent !== window) {
+        window.parent.postMessage({type: "snowscope-widget-height", slug: slug || _curSlug, height: Math.ceil(h)}, "*");
+      }
     } catch (_) {}
+  }
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => notifyHeight(_curSlug)).observe(document.getElementById("w"));
   }
 
   async function loadShard(slug) {
@@ -204,13 +243,16 @@ body.compact .ft{margin-top:7px;padding-top:6px}
   }
 
   function render(slug, dates, rec, unit) {
+    _curSlug = slug;
     const days = (rec.d || []).slice(0, 5);
     const d0 = days[0] || [null, null];
     const dep0 = d0[0];
     const dispVal = cm => (cm === null || cm === undefined) ? null : (unit === "in" ? Math.round(cm / 2.54) : Math.round(cm));
     const dispNew = days.map(x => dispVal(x ? x[1] : null));
+    const sum5Cm = days.reduce((acc, x) => acc + ((x && x[1] && x[1] > 0) ? x[1] : 0), 0);
     const sum5Disp = dispNew.reduce((acc, v) => acc + (v && v > 0 ? v : 0), 0);
     const maxNew = Math.max(unit === "in" ? 8 : 20, ...dispNew.map(v => v || 0));
+    const isPowder = sum5Cm >= 15;
 
     const where = [rec.g, rec.c].filter(Boolean).join(", ");
     const elev = fmtElev(rec.b, rec.t, unit);
@@ -233,13 +275,14 @@ body.compact .ft{margin-top:7px;padding-top:6px}
       const dow = idx === 0 ? T.today : T.days[dt.getUTCDay()];
       const dom = dt.getUTCDate();
       const pair = days[idx] || [null, null];
-      const dep = pair[0], nv = dispNew[idx];
+      const dep = pair[0], cmNew = pair[1] || 0, nv = dispNew[idx];
       const hasNew = nv !== null && nv > 0;
-      const pct = hasNew ? Math.max(18, Math.min(100, Math.round((nv / maxNew) * 100))) : 12;
-      return '<div class="day' + (idx === 0 ? " now" : "") + '">' +
+      const bigDay = cmNew >= 10;
+      const pct = hasNew ? Math.max(20, Math.min(100, Math.round((nv / maxNew) * 100))) : 12;
+      return '<div class="day' + (idx === 0 ? " now" : "") + (bigDay ? " big" : "") + '">' +
         '<div class="dw">' + esc(dow) + '</div>' +
         '<div class="dd">' + dom + '</div>' +
-        '<div class="barw"><div class="bar' + (hasNew ? " on" : "") + '" style="height:' + pct + '%"></div></div>' +
+        '<div class="barw"><div class="bar' + (bigDay ? " powbar" : hasNew ? " on" : "") + '" style="height:' + pct + '%"></div></div>' +
         '<div class="nw' + (hasNew ? "" : " z") + '">' + esc(hasNew ? ("+" + nv + " " + unit) : "—") + '</div>' +
         '<div class="dp">' + esc(fmtSnow(dep, unit, false)) + '</div>' +
       '</div>';
@@ -250,7 +293,10 @@ body.compact .ft{margin-top:7px;padding-top:6px}
     box.innerHTML =
       '<div class="hd">' +
         '<div class="hd-l">' +
-          '<a class="title" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(rec.n) + '</a>' +
+          '<div class="title-row">' +
+            '<a class="title" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(rec.n) + '</a>' +
+            (isPowder ? '<span class="pow">' + IC_SNOW + esc(T.powder) + '</span>' : '') +
+          '</div>' +
           (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') +
         '</div>' +
         '<div class="utog" role="group" aria-label="Units">' +
@@ -259,13 +305,13 @@ body.compact .ft{margin-top:7px;padding-top:6px}
         '</div>' +
       '</div>' +
       '<div class="kpis">' +
-        '<div class="kpi"><div class="kpi-l">' + esc(T.depth) + '</div><div class="kpi-v">' + esc(fmtSnow(dep0, unit, false)) + '</div><div class="kpi-s">' + esc(baseSub) + '</div></div>' +
-        '<div class="kpi' + (sum5Disp > 0 ? " hl" : "") + '"><div class="kpi-l">' + esc(T.fresh5) + '</div><div class="kpi-v">' + esc(freshVal) + '</div><div class="kpi-s">' + esc(freshSub) + '</div></div>' +
+        '<div class="kpi depth"><div class="kpi-l">' + IC_MTN + '<span>' + esc(T.depth) + '</span></div><div class="kpi-v">' + esc(fmtSnow(dep0, unit, false)) + '</div><div class="kpi-s">' + esc(baseSub) + '</div></div>' +
+        '<div class="kpi' + (sum5Disp > 0 ? " fresh" : "") + '"><div class="kpi-l">' + IC_SNOW + '<span>' + esc(T.fresh5) + '</span></div><div class="kpi-v">' + esc(freshVal) + '</div><div class="kpi-s">' + esc(freshSub) + '</div></div>' +
       '</div>' +
       '<div class="strip">' + cols + '</div>' +
       '<div class="ft">' +
         '<a class="brand" href="' + esc(href) + '" target="_blank" rel="noopener">' + LOGO + '<span>' + esc(hideCredit ? T.fc5 : T.powered) + '</span></a>' +
-        '<a class="more" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(T.full) + ' ↗</a>' +
+        '<a class="more" href="' + esc(href) + '" target="_blank" rel="noopener"><span>' + esc(T.full) + '</span>' + IC_ARR + '</a>' +
       '</div>';
 
     box.querySelectorAll(".utog button").forEach(btn => {
@@ -281,15 +327,18 @@ body.compact .ft{margin-top:7px;padding-top:6px}
     _embedPinged = true;
     try {
       if (window.top === window.self) return;   // direct open or standalone view, not embedded
-      const ref = document.referrer || "";
+      let ref = document.referrer || "";
+      if (!ref && location.ancestorOrigins && location.ancestorOrigins.length) {
+        ref = location.ancestorOrigins[location.ancestorOrigins.length - 1] || location.ancestorOrigins[0] || "";
+      }
       if (!ref) return;
       const u = new URL(ref);
       const h = (u.hostname || "").toLowerCase();
       if (!h || h === "snowscope.app" || h.endsWith(".snowscope.app") || h === "localhost" || h === "127.0.0.1") return;
       const payload = JSON.stringify({ resort: slug, host: h, page: ref.slice(0, 400) });
       const ep = "https://api.snowscope.app/v1/hit/widget";
-      if (navigator.sendBeacon) navigator.sendBeacon(ep, payload);
-      else fetch(ep, { method: "POST", body: payload, mode: "cors", keepalive: true }).catch(() => {});
+      if (navigator.sendBeacon) navigator.sendBeacon(ep, new Blob([payload], { type: "text/plain" }));
+      else fetch(ep, { method: "POST", body: payload, headers: { "Content-Type": "text/plain" }, mode: "cors", keepalive: true }).catch(() => {});
     } catch (_) {}
   }
 

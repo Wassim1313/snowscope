@@ -8,9 +8,10 @@
 <meta name="robots" content="noindex, follow">
 <meta name="description" content="Live snow depth, new snow and powder score from SnowScope.">
 <meta property="og:title" content="Snow report on SnowScope">
-<meta property="og:description" content="Snow depth, new snow and powder score: get SnowScope for Android.">
+<meta property="og:description" content="Snow depth, new snow and powder score: get SnowScope for Android and iPhone.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#165CC4">
+<meta name="apple-itunes-app" content="app-id=6838321925">
 <link rel="icon" href="../static/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +46,8 @@ h1{font-size:28px;line-height:1.15;margin:6px 0 4px;font-weight:800;letter-spaci
 .get .hint{margin:0 0 12px;color:var(--mute);font-size:13px}
 .badge{display:inline-block}
 .badge img{height:58px;width:auto}
+#appstore img{height:40px;margin:9px 0}
+.qr #qrcode{display:inline-block;background:#fff;padding:10px;border-radius:10px;line-height:0}
 .qr{display:none;margin:14px auto 0}
 .qr svg{width:180px;height:180px}
 .qr p{margin:8px 0 0;color:var(--mute);font-size:13px}
@@ -81,8 +84,9 @@ footer a{color:var(--mute)}
       <a class="cta" id="join" href="#" data-t="join">Join the test on Google Play</a>
       <a class="cta alt" id="apk" href="#" data-t="apk">Download the Android app (APK)</a>
     </div>
-    <div class="qr" id="qr"><div id="qrcode"></div><p data-t="scan">Scan with your Android phone</p></div>
-    <p class="ios" id="ios" data-t="ios">The iPhone version is coming soon.</p>
+    <div class="qr" id="qr"><div id="qrcode"></div><p data-t="scan">Scan with your phone</p></div>
+    <a class="badge" id="appstore" href="https://apps.apple.com/app/id6838321925" style="display:none"><img alt="Download on the App Store"
+       src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us"></a>
   </div>
   <footer>SnowScope by Atlas Labs · <a href="../">Snow map</a> · <a href="../privacy/">Privacy</a></footer>
 </main>
@@ -93,15 +97,16 @@ footer a{color:var(--mute)}
  * listing): Android then shows the testers' opt-in link + the direct APK. Flip to true when the listing is public:
  * Android then goes straight to the Play listing with the install referrer (or opens the app when it is installed).
  */
-var PLAY_PUBLIC = false;
+var PLAY_PUBLIC = true;
 var SSLanding = (function () {
-  var PKG = 'ma.atlaslabs.snowscope';
+  var PKG = 'snowruler.app';   // Play listing of SnowScope since 2026-11-01 (docs/LAUNCH_SWITCHES.md)
   var C = {
     PKG: PKG,
     PLAY: 'https://play.google.com/store/apps/details?id=' + PKG,
     MARKET: 'market://details?id=' + PKG,
     TESTING: 'https://play.google.com/apps/testing/' + PKG,
-    APK: 'https://wassim1313.github.io/snowscope/download/'
+    APK: 'https://snowscope.app/download/',
+    APPSTORE: 'https://apps.apple.com/app/id6838321925'
   };
   function clean(v, re) { v = (v || '').trim(); return re.test(v) ? v : ''; }
   function get(search, k) {
@@ -147,7 +152,7 @@ var SSLanding = (function () {
   }
   /**
    * What the page does: {platform, auto: [first navigation, delayed store navigation | null], store (the "get" button),
-   * test (show opt-in + APK), qr (desktop/iOS: the page's own link for an Android phone), ios (coming-soon note)}.
+   * test (show opt-in + APK), qr (desktop: the page's own link, a phone scan lands on its own store), ios (App Store)}.
    */
   function plan(search, ua, href, playPublic) {
     var p = parse(search);
@@ -160,6 +165,11 @@ var SSLanding = (function () {
       if (!p.noapp) out.auto = out.open;
       // in-app browsers (Instagram, Telegram...) ignore intent://: go to the Play app if the page is still showing
       if (playPublic) out.later = marketUrl(p);
+    } else if (os === 'ios') {
+      // iPhone (owner 2026-11-26: one QR for both phones): straight to the App Store listing, the page keeps the badge
+      out.store = C.APPSTORE + '?ct=' + encodeURIComponent((p.card + '_' + p.medium).slice(0, 40));
+      out.open = out.store;
+      if (!p.noapp) out.auto = out.store;
     } else {
       out.open = out.store;
       var h = String(href || '').split('#')[0];
@@ -179,31 +189,31 @@ if (typeof module !== 'undefined') module.exports = {SSLanding: SSLanding, PLAY_
     en: {depth: 'Snow depth', new: 'New snow', score: 'Powder score', open: 'Open in SnowScope', get: 'Get SnowScope',
          hint: 'Free snow forecasts, live snow depth and powder alerts.', join: 'Join the test on Google Play',
          apk: 'Download the Android app (APK)', testhint: 'SnowScope is in testing on Google Play: join the test, or install the app directly.',
-         scan: 'Scan with your Android phone', ios: 'The iPhone version is coming soon.', today: 'Today',
+         scan: 'Scan with your phone', ios: 'Get it on the App Store', today: 'Today',
          off: 'Live numbers unavailable right now: open the app for the latest snow.',
          generic: 'Snow, powder and the best resorts this weekend', title: 'snow on SnowScope', badge: 'en'},
     fr: {depth: 'Neige au sol', new: 'Neige fraîche', score: 'Indice poudreuse', open: 'Ouvrir dans SnowScope', get: 'Télécharger SnowScope',
          hint: 'Prévisions neige gratuites, hauteur de neige en direct et alertes poudreuse.', join: 'Rejoindre le test sur Google Play',
          apk: "Télécharger l'app Android (APK)", testhint: "SnowScope est en test sur Google Play : rejoignez le test ou installez l'app directement.",
-         scan: 'Scannez avec votre téléphone Android', ios: "La version iPhone arrive bientôt.", today: "Aujourd'hui",
+         scan: 'Scannez avec votre téléphone', ios: "Disponible sur l'App Store", today: "Aujourd'hui",
          off: "Données en direct indisponibles : ouvrez l'app pour la neige la plus récente.",
          generic: 'Neige, poudreuse et les meilleures stations ce week-end', title: 'neige sur SnowScope', badge: 'fr'},
     de: {depth: 'Schneehöhe', new: 'Neuschnee', score: 'Pulverwert', open: 'In SnowScope öffnen', get: 'SnowScope holen',
          hint: 'Kostenlose Schneeprognosen, Live-Schneehöhen und Pulveralarme.', join: 'Beim Test auf Google Play mitmachen',
          apk: 'Android-App herunterladen (APK)', testhint: 'SnowScope ist bei Google Play im Test: mach beim Test mit oder installiere die App direkt.',
-         scan: 'Mit deinem Android-Handy scannen', ios: 'Die iPhone-Version kommt bald.', today: 'Heute',
+         scan: 'Mit dem Handy scannen', ios: 'Im App Store laden', today: 'Heute',
          off: 'Live-Werte gerade nicht verfügbar: öffne die App für den aktuellen Schnee.',
          generic: 'Schnee, Pulver und die besten Skigebiete am Wochenende', title: 'Schnee auf SnowScope', badge: 'de'},
     it: {depth: 'Neve al suolo', new: 'Neve fresca', score: 'Indice neve fresca', open: 'Apri in SnowScope', get: 'Scarica SnowScope',
          hint: 'Previsioni neve gratuite, altezza neve in tempo reale e avvisi powder.', join: 'Partecipa al test su Google Play',
          apk: "Scarica l'app Android (APK)", testhint: "SnowScope è in test su Google Play: partecipa al test o installa l'app direttamente.",
-         scan: 'Inquadra con il tuo telefono Android', ios: 'La versione per iPhone arriva presto.', today: 'Oggi',
+         scan: 'Inquadra con il telefono', ios: "Scarica dall'App Store", today: 'Oggi',
          off: "Dati in tempo reale non disponibili: apri l'app per la neve più recente.",
          generic: 'Neve, powder e le migliori stazioni nel weekend', title: 'neve su SnowScope', badge: 'it'},
     es: {depth: 'Espesor de nieve', new: 'Nieve nueva', score: 'Índice de nieve polvo', open: 'Abrir en SnowScope', get: 'Descarga SnowScope',
          hint: 'Previsiones de nieve gratis, espesor de nieve en directo y alertas de nieve polvo.', join: 'Únete a la prueba en Google Play',
          apk: 'Descarga la app de Android (APK)', testhint: 'SnowScope está en pruebas en Google Play: únete a la prueba o instala la app directamente.',
-         scan: 'Escanea con tu móvil Android', ios: 'La versión para iPhone llegará pronto.', today: 'Hoy',
+         scan: 'Escanea con tu móvil', ios: 'Descárgala en el App Store', today: 'Hoy',
          off: 'Datos en directo no disponibles ahora: abre la app para ver la nieve más reciente.',
          generic: 'Nieve, nieve polvo y las mejores estaciones este fin de semana', title: 'nieve en SnowScope', badge: 'es'}
   };
@@ -228,13 +238,14 @@ if (typeof module !== 'undefined') module.exports = {SSLanding: SSLanding, PLAY_
     $('hint').textContent = L.testhint;
   }
   if (P.platform !== 'android') $('open').style.display = 'none';
-  if (P.ios) $('ios').style.display = 'block';
+  if (P.ios) { $('play').style.display = 'none'; $('appstore').href = P.store; }
+  if (P.platform !== 'android') $('appstore').style.display = 'inline-block';
   if (P.qr) {
     try {
       var qr = qrcode(0, 'M');
       qr.addData(P.qr);
       qr.make();
-      $('qrcode').innerHTML = qr.createSvgTag({cellSize: 4, margin: 4, scalable: true});
+      $('qrcode').innerHTML = qr.createSvgTag({cellSize: 4, margin: 0, scalable: true});
       $('qr').style.display = 'block';
     } catch (e) { /* QR library unavailable: the links still work */ }
   }

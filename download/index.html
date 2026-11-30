@@ -3,23 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get SnowScope on Google Play · SnowScope</title>
-<meta name="description" content="SnowScope for Android: snow depth for 2,000+ ski resorts, powder alerts, snow line, 3D map and peak finder. Free on Google Play.">
+<title>Get the SnowScope app for iPhone and Android · SnowScope</title>
+<meta name="description" content="SnowScope for iPhone and Android: snow depth for 2,000+ ski resorts, powder alerts, the snow line and the 3D snow map. Free on the App Store and Google Play.">
 <link rel="canonical" href="https://snowscope.app/download/">
 <link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-512.png">
-<meta property="og:title" content="SnowScope: Snow & Powder — on Google Play">
+<meta name="apple-itunes-app" content="app-id=6838321925">
+<meta property="og:title" content="SnowScope: Snow & Powder — on iPhone and Android">
 <meta property="og:description" content="Snow depth for every resort, powder alerts and the 3D snow map. Free.">
 <meta property="og:image" content="https://snowscope.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&display=swap">
+<!-- Source: web/share/download.html, copied to the Pages repo download/index.html by tools/build_pages.py.
+     iPhone -> App Store, Android -> Google Play (straight away, ?stay keeps the page), computer -> both badges + QR. -->
 <style>
 :root{--bg:#F4F6F9;--card:#FFFFFF;--ink:#0B1220;--ink2:#475569;--accent:#1463F3;--line:#D3DAE3}
 @media (prefers-color-scheme:dark){:root{--bg:#0A0F17;--card:#121A25;--ink:#F2F5F9;--ink2:#A6B1C2;--accent:#5C9DFF;--line:#2A3749}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;padding:32px 26px;text-align:center}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:480px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 12px 32px rgba(11,18,32,.08)}
 .c img.i{width:84px;height:84px;border-radius:20px}h1{font-size:26px;margin:16px 0 6px}p{color:var(--ink2);line-height:1.5;margin:0 0 22px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;font-size:17px}
-.btn svg{width:22px;height:22px}.s{margin-top:18px;font-size:14px}.s a{color:var(--accent)}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-width:200px;justify-content:center;background:#000;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;border:1px solid #6b7280;text-align:start;line-height:1.1;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.btn svg{width:26px;height:26px;flex:none}.btn small{display:block;font-size:11px;font-weight:500;opacity:.9}.btn b{display:block;font-size:19px;font-weight:650;letter-spacing:-.01em}
+.qr{display:none;margin:22px auto 0;flex-direction:column;align-items:center;gap:6px}.qr img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--line)}.qr span{font-size:13px;color:var(--ink2)}
+@media (hover:hover) and (min-width:700px){.qr{display:flex}}
+.s{margin-top:18px;font-size:14px}.s a{color:var(--accent);font-weight:600}
 [dir=rtl] .btn{flex-direction:row-reverse}
 </style>
 </head>
@@ -27,24 +35,39 @@
 <main class="c">
 <img class="i" src="../icon-512.png" alt="SnowScope" width="84" height="84">
 <h1 id="h">SnowScope on your phone</h1>
-<p id="t">Snow depth for 2,000+ ski resorts, powder alerts, the snow line and the 3D snow map. Free on Google Play.</p>
-<a class="btn" id="b" href="https://play.google.com/store/apps/details?id=snowruler.app&amp;utm_source=snowscope.app&amp;utm_medium=download_page">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.2v18a1.5 1.5 0 0 0 .6 1.2l10.1-10.2L3.6 1.8Zm11.5 11.6 2.6 2.6-11.8 6.8 9.2-9.4Zm3.9-4.1 3 1.7a1.2 1.2 0 0 1 0 2.1l-3.1 1.8-2.9-2.8 3-2.8ZM5.9 1.2l11.8 6.8-2.6 2.6L5.9 1.2Z"/></svg>
-<span id="bt">Get it on Google Play</span></a>
+<p id="t">Snow depth for 2,000+ ski resorts, powder alerts, the snow line and the 3D snow map. Free on iPhone and Android.</p>
+<div class="stores">
+<a class="btn" id="ios" href="https://apps.apple.com/app/id6838321925?ct=download_page&amp;mt=8" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+<span><small id="io">Download on the</small><b>App Store</b></span></a>
+<a class="btn" id="b" href="https://play.google.com/store/apps/details?id=snowruler.app&amp;utm_source=snowscope.app&amp;utm_medium=download_page" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13 12l-9.4 9.8c-.4-.3-.6-.8-.6-1.4V3.6c0-.6.2-1.1.6-1.4z"/><path fill="#00F076" d="M16.4 8.7 13 12 3.6 2.2c.3-.2.9-.2 1.4.1z"/><path fill="#FF3A44" d="M16.4 15.3 5 21.7c-.5.3-1.1.3-1.4.1L13 12z"/><path fill="#FFD500" d="M20.7 10.6c.9.5.9 1.4 0 1.9l-4.3 2.8L13 12l3.4-3.3z"/></svg>
+<span><small id="go">Get it on</small><b>Google Play</b></span></a>
+</div>
+<div class="qr"><img src="../qr/app.svg" alt="" width="150" height="150"><span id="sc">Scan with your phone</span></div>
 <div class="s"><a id="w" href="../">Or open the snow map on the web →</a></div>
 </main>
 <script>
 (function(){
-var L={fr:["SnowScope sur votre téléphone","La neige de plus de 2 000 stations, les alertes poudreuse, la limite pluie-neige et la carte 3D. Gratuit sur Google Play.","Disponible sur Google Play","Ou ouvrir la carte de neige sur le web →"],
-de:["SnowScope auf dem Handy","Schneehöhen für über 2.000 Skigebiete, Pulverschnee-Alarme, Schneefallgrenze und die 3D-Schneekarte. Kostenlos bei Google Play.","Jetzt bei Google Play","Oder die Schneekarte im Web öffnen →"],
-it:["SnowScope sul telefono","Altezza neve per oltre 2.000 località, allerte powder, quota neve e mappa 3D. Gratis su Google Play.","Disponibile su Google Play","Oppure apri la mappa neve sul web →"],
-es:["SnowScope en tu móvil","Espesor de nieve de más de 2.000 estaciones, alertas de nieve polvo, cota de nieve y mapa 3D. Gratis en Google Play.","Disponible en Google Play","O abre el mapa de nieve en la web →"],
-ar:["SnowScope فالتيليفون ديالك","العلو ديال التلج فأكثر من 2000 محطة، التنبيهات، الحد ديال التلج والخريطة 3D. فابور ف Google Play.","حمّلو من Google Play","ولا حل الخريطة ديال التلج فالويب ←"]};
+var L={fr:["SnowScope sur votre téléphone","La neige de plus de 2 000 stations, les alertes poudreuse, la limite pluie-neige et la carte 3D. Gratuit sur iPhone et Android.","Télécharger dans l'","Disponible sur","Scannez avec votre téléphone","Ou ouvrir la carte de neige sur le web →"],
+de:["SnowScope auf dem Handy","Schneehöhen für über 2.000 Skigebiete, Pulverschnee-Alarme, Schneefallgrenze und die 3D-Schneekarte. Kostenlos für iPhone und Android.","Laden im","Jetzt bei","Mit dem Handy scannen","Oder die Schneekarte im Web öffnen →"],
+it:["SnowScope sul telefono","Altezza neve per oltre 2.000 località, allerte powder, quota neve e mappa 3D. Gratis su iPhone e Android.","Scarica su","Disponibile su","Inquadra con il telefono","Oppure apri la mappa neve sul web →"],
+es:["SnowScope en tu móvil","Espesor de nieve de más de 2.000 estaciones, alertas de nieve polvo, cota de nieve y mapa 3D. Gratis en iPhone y Android.","Descárgalo en el","Disponible en","Escanea con tu móvil","O abre el mapa de nieve en la web →"],
+ar:["SnowScope فالتيليفون ديالك","العلو ديال التلج فأكثر من 2000 محطة، التنبيهات، الحد ديال التلج والخريطة 3D. فابور ف آيفون وأندرويد.","حمّلو من","حمّلو من","سكاني بالتليفون ديالك","ولا حل الخريطة ديال التلج فالويب ←"]};
+var $=function(i){return document.getElementById(i);};
 var q=new URLSearchParams(location.search),lg=(q.get("lang")||navigator.language||"en").slice(0,2).toLowerCase(),x=L[lg];
 if(x){document.documentElement.lang=lg;if(lg==="ar")document.documentElement.dir="rtl";
-document.getElementById("h").textContent=x[0];document.getElementById("t").textContent=x[1];document.getElementById("bt").textContent=x[2];document.getElementById("w").textContent=x[3];
-document.getElementById("w").href="../?lang="+lg;}
-if(/Android/i.test(navigator.userAgent)&&!q.has("stay"))location.replace(document.getElementById("b").href);
+$("h").textContent=x[0];$("t").textContent=x[1];$("io").textContent=x[2];$("go").textContent=x[3];$("sc").textContent=x[4];$("w").textContent=x[5];
+$("w").href="../?lang="+lg;}
+var camp=String(q.get("utm_campaign")||q.get("c")||"").replace(/[^A-Za-z0-9_\-]/g,"").slice(0,40);
+if(camp){
+  $("ios").href="https://apps.apple.com/app/id6838321925?ct="+encodeURIComponent(camp)+"&mt=8";
+  $("b").href="https://play.google.com/store/apps/details?id=snowruler.app&utm_source=snowscope.app&utm_medium=download_page&utm_campaign="+encodeURIComponent(camp);
+}
+var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1),droid=/Android/i.test(ua);
+if(ios)$("b").style.display="none";
+if(droid)$("ios").style.display="none";
+if(!q.has("stay")){if(droid)location.replace($("b").href);else if(ios)location.replace($("ios").href);}
 })();
 </script>
 </body>

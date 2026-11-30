@@ -85,7 +85,9 @@
   const us = () => { try { return !!(W.SS && SS.U && SS.U.us && SS.U.us()); } catch { return false; } };
   const hit = (p) => { try { if (W.SS && SS.hit) SS.hit(p, "web"); } catch { /* ignore */ } };
   const ANDROID = /Android/i.test(navigator.userAgent || "");
-  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Macintosh/.test(navigator.userAgent || "") && (navigator.maxTouchPoints || 0) > 1);
+  // inside the iPhone app (html[data-native]) or an Android app web view (html.app): never an install prompt
+  const IN_APP = () => !!D.documentElement.dataset.native || D.documentElement.classList.contains("app");
   const IAB = !!(W.SS && SS.IAB);
   const IOS_URL = "https://apps.apple.com/app/id6838321925";
   const STANDALONE = (() => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } })();
@@ -148,6 +150,16 @@
     return "https://play.google.com/store/apps/details?id=" + encodeURIComponent(a.play_package) + "&referrer=" + encodeURIComponent(ref);
   }
   function playClick(slug, campaign) { hit("/r/play/" + source()); hit("/follow/play/" + (campaign || "web_banner")); return playUrl(slug, campaign); }
+  const appCfg = () => (W.SS && SS.S && SS.S.cfg && SS.S.cfg.app) || {};
+  const iosLive = () => { const a = appCfg(); return !!(a.ios_live && /^\d{6,12}$/.test(String(a.ios_id || ""))); };
+  const playLive = () => { const a = appCfg(); return !!(a.play_live && a.play_package); };
+  function appStoreUrl(slug, campaign) {
+    const c = (campaign || "web_banner") + (slug ? "_" + slug : "");
+    if (W.SS && SS.appStoreUrl) { const u = SS.appStoreUrl(c); if (u) return u; }
+    const a = appCfg(), base = a.ios_url || IOS_URL;
+    return base + "?ct=" + encodeURIComponent(c.replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40) || "web") + "&mt=8";
+  }
+  function appStoreClick(slug, campaign) { hit("/r/appstore/" + source()); hit("/follow/appstore/" + (campaign || "web_banner")); return appStoreUrl(slug, campaign); }
 
   // ---------------------------------------------------------------- styles (shared by the map pages and the blog)
   const CSS = `
@@ -273,10 +285,10 @@
     const after = (s, how) => {
       markFollowed(s._key, how);
       if (s.resorts[0] && !isFav(s.resorts[0])) toggleFav(s.resorts[0], s._label, region);
-      if (ANDROID && !STANDALONE) {
+      if ((ANDROID ? playLive() : IOS && iosLive()) && !STANDALONE && !IN_APP()) {
         const box = el.querySelector("[data-after]");
-        box.innerHTML = '<a class="fw-app" href="#" data-play><span class="ms f" aria-hidden="true">android</span>' + esc(t("app_line")) + "</a>";
-        box.querySelector("[data-play]").onclick = (e) => { e.preventDefault(); location.href = playClick(s.resorts[0], "web_follow"); };
+        box.innerHTML = '<a class="fw-app" href="#" data-play><span class="ms f" aria-hidden="true">' + (IOS ? "phone_iphone" : "android") + "</span>" + esc(t("app_line")) + "</a>";
+        box.querySelector("[data-play]").onclick = (e) => { e.preventDefault(); location.href = IOS ? appStoreClick(s.resorts[0], "web_follow") : playClick(s.resorts[0], "web_follow"); };
       }
       paintAlerts();
     };
@@ -326,38 +338,49 @@
   // desktop both badges + the QR.
   function appCard(o) {
     o = o || {};
-    const a = (W.SS && SS.S && SS.S.cfg && SS.S.cfg.app) || {};
-    if (!(a.play_live && a.play_package)) return "";
-    const ios = a.ios_url || IOS_URL;
-    const slug = o.slug || "", url = playUrl(slug, "web_card");
+    if (IN_APP()) return "";
+    const hasPlay = playLive(), hasIos = iosLive();
+    if (!hasPlay && !hasIos) return "";
+    const slug = o.slug || "", url = playUrl(slug, "web_card"), iurl = appStoreUrl(slug, "web_card");
     const qr = ROOT + "qr/" + (slug ? encodeURIComponent(slug) : "app") + ".svg";
+    const playB = !IOS && hasPlay ? '<a class="fw-badge" href="' + esc(url) + '" data-fw-play="web_card" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13 12l-9.4 9.8c-.4-.3-.6-.8-.6-1.4V3.6c0-.6.2-1.1.6-1.4z"/><path fill="#00F076" d="M16.4 8.7 13 12 3.6 2.2c.3-.2.9-.2 1.4.1z"/><path fill="#FF3A44" d="M16.4 15.3 5 21.7c-.5.3-1.1.3-1.4.1L13 12z"/><path fill="#FFD500" d="M20.7 10.6c.9.5.9 1.4 0 1.9l-4.3 2.8L13 12l3.4-3.3z"/></svg><span><small>' + esc(t("app_on")) + "</small>Google Play</span></a>" : "";
+    const iosB = !ANDROID && hasIos ? '<a class="fw-badge" href="' + esc(iurl) + '" data-fw-ios="web_card" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.3zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>' +
+      "<span><small>" + esc(t("app_ios")) + "</small>App Store</span></a>" : "";
+    if (!playB && !iosB) return "";
     return '<aside class="fw-app" data-fw-app' + (o.via ? ' data-fw-via="' + esc(o.via) + '"' : "") + '><img class="fw-app-ic" src="' + esc(ROOT + "icon-192.png") + '" alt="" width="56" height="56">' +
       '<div class="fw-app-tx"><b>' + esc(t("app_h")) + "</b><small>" + esc(t("app_push")) + "</small>" +
-      '<span class="fw-badges">' + (IOS ? "" : '<a class="fw-badge" href="' + esc(url) + '" data-fw-play="web_card" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13 12l-9.4 9.8c-.4-.3-.6-.8-.6-1.4V3.6c0-.6.2-1.1.6-1.4z"/><path fill="#00F076" d="M16.4 8.7 13 12 3.6 2.2c.3-.2.9-.2 1.4.1z"/><path fill="#FF3A44" d="M16.4 15.3 5 21.7c-.5.3-1.1.3-1.4.1L13 12z"/><path fill="#FFD500" d="M20.7 10.6c.9.5.9 1.4 0 1.9l-4.3 2.8L13 12l3.4-3.3z"/></svg><span><small>' + esc(t("app_on")) + "</small>Google Play</span></a>") +
-      (ANDROID ? "" : '<a class="fw-badge" href="' + esc(ios + "?ct=web_card" + (slug ? "_" + slug : "").slice(0, 31)) + '" data-fw-ios="web_card" rel="noopener">' +
-        '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4.3zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>' +
-        "<span><small>" + esc(t("app_ios")) + "</small>App Store</span></a>") + "</span></div>" +
+      '<span class="fw-badges">' + iosB + playB + "</span></div>" +
       (ANDROID || IOS ? "" : '<div class="fw-app-qr"><img src="' + esc(qr) + '" data-fb="' + esc(ROOT + "qr/app.svg") + '" alt="" width="92" height="92" loading="lazy" data-fw-qr><small>' + esc(t("app_scan")) + "</small></div>") + "</aside>";
   }
   function blogCard() {
-    if (D.body.classList.contains("app") || D.querySelector(".fw-app")) return;
+    if (D.body.classList.contains("app") || IN_APP() || D.querySelector(".fw-app")) return;
     const b = D.querySelector('.fw-big[data-fw-alert][data-fw-via="blog"]');
-    if (!b) return;
-    const h = appCard({ slug: b.dataset.fwSlug || "", name: b.dataset.fwName || "", via: "blog" });
-    if (h) { style(); b.insertAdjacentHTML("afterend", h); }
+    if (b) {
+      const h = appCard({ slug: b.dataset.fwSlug || "", name: b.dataset.fwName || "", via: "blog" });
+      if (h) { style(); b.insertAdjacentHTML("afterend", h); }
+      return;
+    }
+    // Newer blog posts use .quickans instead of .fw-big: show the dual-badge + QR card on desktop before .fw-cta
+    // (on phones, keep .fw-app absent so the sticky top install banner + Smart App Banner stay active)
+    if (ANDROID || IOS) return;
+    const cta = D.querySelector(".fw-cta");
+    if (!cta) return;
+    const btn = cta.querySelector("[data-fw-alert]");
+    const h = appCard({ slug: (btn && btn.dataset.fwSlug) || "", name: (btn && btn.dataset.fwName) || "", via: "blog" });
+    if (h) { style(); cta.insertAdjacentHTML("beforebegin", h); }
   }
   D.addEventListener("error", (e) => {              // a resort without its QR file: fall back to the generic one
     const i = e.target;
     if (i && i.matches && i.matches("img[data-fw-qr]") && i.dataset.fb && i.getAttribute("src") !== i.dataset.fb) i.src = i.dataset.fb;
   }, true);
 
-  // ---------------------------------------------------------------- phone install banner
+  // ---------------------------------------------------------------- phone install banner (iPhone + Android)
   function banner() {
-    if (!ANDROID || STANDALONE) return;
+    if (!(ANDROID || IOS) || STANDALONE || IN_APP()) return;
     const x = LS.get("ss_banner_x");
     if (typeof x === "number" && Date.now() - x < 7 * 864e5) return;
-    const a = (W.SS && SS.S && SS.S.cfg && SS.S.cfg.app) || {};
-    if (!(a.play_live && a.play_package)) return;
+    if (IOS ? !iosLive() : !playLive()) return;
     const c = context(), btn = D.querySelector("[data-fw-alert][data-fw-slug]");
     const slug = c.slug || (btn && btn.dataset.fwSlug) || (favs()[0] || {}).s || "";
     const show = async () => {
@@ -368,10 +391,10 @@
       const b = D.createElement("div");
       b.className = "fw-banner"; b.setAttribute("role", "complementary");
       b.innerHTML = '<img src="' + esc(ROOT + "icon-512.png") + '" alt=""><b>' + esc(name ? t("banner", { p: name }) : t("banner0")) + '</b><a href="#" data-go>' + esc(t("install")) + '</a><button aria-label="' + esc(t("close")) + '" data-x>×</button>';
-      b.querySelector("[data-go]").onclick = (e) => { e.preventDefault(); location.href = playClick(slug, "web_banner"); };
+      b.querySelector("[data-go]").onclick = (e) => { e.preventDefault(); location.href = IOS ? appStoreClick(slug, "web_banner") : playClick(slug, "web_banner"); };
       b.querySelector("[data-x]").onclick = () => { LS.set("ss_banner_x", Date.now()); b.remove(); hit("/follow/banner/close"); };
       D.body.appendChild(b);
-      hit("/follow/banner/show");
+      hit("/follow/banner/show" + (IOS ? "_ios" : ""));
     };
     setTimeout(show, 6000);
   }
@@ -442,6 +465,8 @@
   D.addEventListener("click", (e) => {
     const pl = e.target.closest && e.target.closest("[data-fw-play]");
     if (pl) { hit("/r/play/" + source()); hit("/follow/play/" + (pl.dataset.fwPlay || "web_card")); return; }   // link follows
+    const as = e.target.closest && e.target.closest("[data-fw-ios], [data-fw-appstore]");
+    if (as) { hit("/r/appstore/" + source()); hit("/follow/appstore/" + (as.dataset.fwIos || as.dataset.fwAppstore || "web_card")); return; }
     const f = e.target.closest && e.target.closest("[data-fw-fav]");
     if (f) {
       e.preventDefault();
@@ -472,7 +497,7 @@
     const l = D.createElement("link"); l.rel = "manifest"; l.href = ROOT + "manifest.webmanifest"; D.head.appendChild(l);
   }
 
-  W.Follow = { open, favs, isFav, toggleFav, yourRow, playUrl, playClick, appCard, source, paintFavs, paintAlerts, style, t, proGate, proSheet };
+  W.Follow = { open, favs, isFav, toggleFav, yourRow, playUrl, playClick, appStoreUrl, appStoreClick, appCard, source, paintFavs, paintAlerts, style, t, proGate, proSheet };
   const boot = () => { style(); manifest(); paintFavs(); paintAlerts(); cfgReady().then(() => { blogCard(); banner(); bar(); }); W.addEventListener("load", sw); if (D.readyState === "complete") sw(); };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })();

@@ -1905,7 +1905,9 @@
       esc(I18N.tu("Powder alert for {a}", x.short || x.name)) + "</b><small>" + esc(I18N.t("Free: a message when fresh snow is coming, and the forecast every morning.")) + "</small></span></button></div>";
   }
   function appCard() {
-    return '<a class="teaser" href="' + esc(SS.appUrl()) + '" style="margin-top:18px"><span class="ic" style="background:linear-gradient(160deg,#3B8BFF,#1463F3)"><span class="ms f">android</span></span><span><b>Every slope, every day</b><small>The sharpest snow map, powder alerts and Peak finder in the app.</small></span></a>';
+    if (SS.inApp && SS.inApp()) return "";
+    const ios = SS.platform && SS.platform() === "ios";        // Peak finder is in the Android app only
+    return '<a class="teaser" href="' + esc(SS.appUrl("teaser")) + '" style="margin-top:18px"><span class="ic" style="background:linear-gradient(160deg,#3B8BFF,#1463F3)"><span class="ms f">' + (ios ? "phone_iphone" : "smartphone") + '</span></span><span><b>Every slope, every day</b><small>' + (ios ? "The sharpest snow map and powder alerts in the app." : "The sharpest snow map, powder alerts and Peak finder in the app.") + "</small></span></a>";
   }
   // ------------------------------------------------------------------ recommender (Where to ski / Powder near you)
   const RADII = [50, 100, 200, 400, 0];
@@ -2128,8 +2130,9 @@
       '<div class="sect">3D videos</div>' +
       '<a class="teaser" href="' + BASE + 'studio.html"><span class="ic" style="background:linear-gradient(160deg,#6E59F2,#4330C9)"><span class="ms f">movie</span></span><span><b>Create a 3D video</b><small>A flyover of any summit or ski circuit with today\'s snow.</small></span></a>' +
       '<div class="sect">Only in the app</div>' +
+      (SS.platform && SS.platform() === "ios" ? "" :                // Peak finder + Ski days: Android app only (iOS 1.0)
       teaser("landscape", "linear-gradient(160deg,#F2662B,#C9381A)", "Peak finder", "Point your camera at the mountains to name every summit.") +
-      teaser("timeline", "linear-gradient(160deg,#3B8BFF,#1463F3)", "Ski days", "Record your day: distance, runs, vertical.") +
+      teaser("timeline", "linear-gradient(160deg,#3B8BFF,#1463F3)", "Ski days", "Record your day: distance, runs, vertical.")) +
       teaser("notifications", "linear-gradient(160deg,#3B8BFF,#1463F3)", "Powder alerts", "A message when fresh snow is coming.") + footer();
   }
   $("pbody").addEventListener("click", (e) => {
