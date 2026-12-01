@@ -1565,33 +1565,33 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 26150,
-"snow_km2_today": 18420,
-"snow_km2_yesterday": 20020,
-"snow_km2_7_days_ago": 1680,
-"new_cm_24h_max": 1,
-"new_cm_72h_max": 35,
-"area_km2_5cm_new_72h": 17800,
+"snow_km2_today": 18730,
+"snow_km2_yesterday": 20150,
+"snow_km2_7_days_ago": 1720,
+"new_cm_24h_max": 2,
+"new_cm_72h_max": 37,
+"area_km2_5cm_new_72h": 18100,
 "next_3_days_max_cm": 0,
-"next_7_days_max_cm": 6,
+"next_7_days_max_cm": 7,
 "snowiest_day": "2026-12-06",
-"snowiest_day_cm": 4,
+"snowiest_day_cm": 6,
 "first_snow_day": "2026-12-05",
 "hotspots": [
 {
 "name": "Mount Olympus",
-"new_cm_72h": 66,
+"new_cm_72h": 72,
 "lat": 39.815,
 "lon": 22.721
 },
 {
 "name": "Mount Parnassus",
-"new_cm_72h": 44,
-"lat": 38.821,
+"new_cm_72h": 47,
+"lat": 38.825,
 "lon": 22.296
 },
 {
 "name": "the Vermio mountains",
-"new_cm_72h": 39,
+"new_cm_72h": 43,
 "lat": 40.405,
 "lon": 22.108
 }
@@ -1601,67 +1601,67 @@
 "from_m": 500,
 "to_m": 1000,
 "mean_depth_cm": 3,
-"snow_cover_pct": 54
+"snow_cover_pct": 55
 },
 {
 "from_m": 1000,
 "to_m": 1500,
-"mean_depth_cm": 10,
-"snow_cover_pct": 91
+"mean_depth_cm": 11,
+"snow_cover_pct": 93
 },
 {
 "from_m": 1500,
 "to_m": 2000,
-"mean_depth_cm": 16,
+"mean_depth_cm": 17,
 "snow_cover_pct": 99
 },
 {
 "from_m": 2000,
 "to_m": 2500,
-"mean_depth_cm": 27,
+"mean_depth_cm": 29,
 "snow_cover_pct": 100
 }
 ],
 "snow_line_m": 700,
-"white_share_pct": 70,
+"white_share_pct": 72,
 "resorts": [
 {
 "name": "Elatohori",
 "slug": "elatohori",
-"depth_cm": 40,
-"new_cm_72h": 43,
+"depth_cm": 43,
+"new_cm_72h": 48,
 "next_3_days_cm": 0,
 "top_m": 1913
 },
 {
-"name": "Kaimaktsalan",
-"slug": "kaimaktsalan",
-"depth_cm": 38,
-"new_cm_72h": 24,
-"next_3_days_cm": 0,
-"top_m": 2470
-},
-{
-"name": "Χιονοδρομικό Κέντρο 3-5 Πηγάδια",
-"slug": "3_5_3_5_pigadia",
-"depth_cm": 35,
-"new_cm_72h": 34,
-"next_3_days_cm": 0,
-"top_m": 1977
-},
-{
 "name": "Χιονοδρομικό Κέντρο Πηλίου Αγριό",
 "slug": "pelion_agriolefkes_ski_centre",
-"depth_cm": 32,
-"new_cm_72h": 47,
+"depth_cm": 39,
+"new_cm_72h": 56,
 "next_3_days_cm": 0,
 "top_m": 1450
 },
 {
+"name": "Χιονοδρομικό Κέντρο 3-5 Πηγάδια",
+"slug": "3_5_3_5_pigadia",
+"depth_cm": 39,
+"new_cm_72h": 38,
+"next_3_days_cm": 0,
+"top_m": 1977
+},
+{
+"name": "Kaimaktsalan",
+"slug": "kaimaktsalan",
+"depth_cm": 39,
+"new_cm_72h": 26,
+"next_3_days_cm": 0,
+"top_m": 2470
+},
+{
 "name": "Χιονοδρομικό Κέντρο Καρπενησίου",
 "slug": "karpenisi_ski_center",
-"depth_cm": 26,
-"new_cm_72h": 35,
+"depth_cm": 25,
+"new_cm_72h": 34,
 "next_3_days_cm": 0,
 "top_m": 2041
 }
@@ -1669,9 +1669,18 @@
 "n_resorts": 12,
 "n_resorts_with_snow": 12,
 "resort_next_until": "2026-12-04",
-"week2": null,
-"change_vs_yesterday_km2": -1600,
-"change_vs_7_days_km2": 16740
+"week2": {
+"week1_max_cm": 4,
+"week2_max_cm": 26,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -1420,
+"change_vs_7_days_km2": 17010
 }
 }
 }

@@ -1263,34 +1263,34 @@
 "modelled_km2": 7040,
 "snow_km2_today": 7040,
 "snow_km2_yesterday": 7040,
-"snow_km2_7_days_ago": 1120,
+"snow_km2_7_days_ago": 1100,
 "new_cm_24h_max": 0,
-"new_cm_72h_max": 10,
-"area_km2_5cm_new_72h": 6360,
+"new_cm_72h_max": 8,
+"area_km2_5cm_new_72h": 4630,
 "next_3_days_max_cm": 0,
-"next_7_days_max_cm": 1,
-"snowiest_day": "2026-12-06",
+"next_7_days_max_cm": 3,
+"snowiest_day": "2026-12-05",
 "snowiest_day_cm": 1,
-"first_snow_day": "2026-12-06",
+"first_snow_day": "2026-12-05",
 "hotspots": [
 {
 "name": "the Accursed Mountains",
-"new_cm_72h": 11,
+"new_cm_72h": 9,
 "lat": 42.835,
 "lon": 20.364
 },
 {
 "name": "the Šar Mountains",
-"new_cm_72h": 11,
-"lat": 42.187,
-"lon": 21.075
+"new_cm_72h": 9,
+"lat": 42.209,
+"lon": 21.124
 }
 ],
 "bands": [
 {
 "from_m": 500,
 "to_m": 1000,
-"mean_depth_cm": 8,
+"mean_depth_cm": 7,
 "snow_cover_pct": 100
 },
 {
@@ -1319,7 +1319,7 @@
 "name": "Brezovica",
 "slug": "ski_center_brezovica",
 "depth_cm": 38,
-"new_cm_72h": 11,
+"new_cm_72h": 9,
 "next_3_days_cm": 0,
 "top_m": 2261
 }
@@ -1327,9 +1327,18 @@
 "n_resorts": 1,
 "n_resorts_with_snow": 1,
 "resort_next_until": "2026-12-04",
-"week2": null,
+"week2": {
+"week1_max_cm": 2,
+"week2_max_cm": 20,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
 "change_vs_yesterday_km2": 0,
-"change_vs_7_days_km2": 5920
+"change_vs_7_days_km2": 5940
 }
 }
 }

@@ -1567,12 +1567,12 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 15890,
-"snow_km2_today": 15510,
-"snow_km2_yesterday": 15570,
-"snow_km2_7_days_ago": 1730,
+"snow_km2_today": 15540,
+"snow_km2_yesterday": 15640,
+"snow_km2_7_days_ago": 1740,
 "new_cm_24h_max": 0,
 "new_cm_72h_max": 20,
-"area_km2_5cm_new_72h": 14540,
+"area_km2_5cm_new_72h": 15190,
 "next_3_days_max_cm": 0,
 "next_7_days_max_cm": 0,
 "snowiest_day": null,
@@ -1581,9 +1581,9 @@
 "hotspots": [
 {
 "name": "Pelister",
-"new_cm_72h": 25,
-"lat": 41.17,
-"lon": 22.217
+"new_cm_72h": 26,
+"lat": 40.927,
+"lon": 21.78
 }
 ],
 "bands": [
@@ -1591,7 +1591,7 @@
 "from_m": 500,
 "to_m": 1000,
 "mean_depth_cm": 7,
-"snow_cover_pct": 95
+"snow_cover_pct": 96
 },
 {
 "from_m": 1000,
@@ -1626,18 +1626,26 @@
 {
 "name": "Mavrovo",
 "slug": "mavrovo",
-"depth_cm": 21,
-"new_cm_72h": 5,
+"depth_cm": 22,
+"new_cm_72h": 7,
 "next_3_days_cm": 0,
 "top_m": 1875
 },
 {
 "name": "Pelister",
 "slug": "pelister",
-"depth_cm": 18,
-"new_cm_72h": 13,
+"depth_cm": 20,
+"new_cm_72h": 16,
 "next_3_days_cm": 0,
 "top_m": 1772
+},
+{
+"name": "Nizepole",
+"slug": "nizepole",
+"depth_cm": 17,
+"new_cm_72h": 17,
+"next_3_days_cm": 0,
+"top_m": 1443
 },
 {
 "name": "Ски Центар Михајово",
@@ -1646,22 +1654,23 @@
 "new_cm_72h": 19,
 "next_3_days_cm": 0,
 "top_m": 1349
-},
-{
-"name": "Nizepole",
-"slug": "nizepole",
-"depth_cm": 15,
-"new_cm_72h": 14,
-"next_3_days_cm": 0,
-"top_m": 1443
 }
 ],
 "n_resorts": 8,
 "n_resorts_with_snow": 8,
 "resort_next_until": "2026-12-04",
-"week2": null,
-"change_vs_yesterday_km2": -60,
-"change_vs_7_days_km2": 13780
+"week2": {
+"week1_max_cm": 1,
+"week2_max_cm": 20,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -100,
+"change_vs_7_days_km2": 13800
 }
 }
 }

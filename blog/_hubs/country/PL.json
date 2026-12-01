@@ -1703,16 +1703,16 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 11060,
-"snow_km2_today": 11060,
-"snow_km2_yesterday": 11060,
-"snow_km2_7_days_ago": 10590,
+"snow_km2_today": 11040,
+"snow_km2_yesterday": 11040,
+"snow_km2_7_days_ago": 10710,
 "new_cm_24h_max": 0,
 "new_cm_72h_max": 0,
 "area_km2_5cm_new_72h": 0,
 "next_3_days_max_cm": 1,
-"next_7_days_max_cm": 2,
-"snowiest_day": "2026-12-04",
-"snowiest_day_cm": 1,
+"next_7_days_max_cm": 7,
+"snowiest_day": "2026-12-05",
+"snowiest_day_cm": 4,
 "first_snow_day": "2026-12-04",
 "hotspots": [],
 "bands": [
@@ -1739,14 +1739,6 @@
 "white_share_pct": 100,
 "resorts": [
 {
-"name": "Kasprowy Wierch",
-"slug": "kasprowy_wierch",
-"depth_cm": 34,
-"new_cm_72h": 0,
-"next_3_days_cm": 0,
-"top_m": 1958
-},
-{
 "name": "Karpacz",
 "slug": "karpacz_ski_arena",
 "depth_cm": 32,
@@ -1755,9 +1747,17 @@
 "top_m": 1350
 },
 {
+"name": "Kasprowy Wierch",
+"slug": "kasprowy_wierch",
+"depth_cm": 32,
+"new_cm_72h": 0,
+"next_3_days_cm": 0,
+"top_m": 1958
+},
+{
 "name": "Szrenica",
 "slug": "szrenica_ski_arena",
-"depth_cm": 24,
+"depth_cm": 25,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 1306
@@ -1765,26 +1765,35 @@
 {
 "name": "Czorsztyn-Ski Kluszkowce",
 "slug": "czorsztyn_ski_kluszkowce",
-"depth_cm": 23,
+"depth_cm": 24,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 760
 },
 {
-"name": "Beskid Sport Arena",
-"slug": "beskid_sport_arena",
+"name": "Hajduk",
+"slug": "hajduk",
 "depth_cm": 22,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
-"top_m": 835
+"top_m": null
 }
 ],
 "n_resorts": 115,
 "n_resorts_with_snow": 104,
 "resort_next_until": "2026-12-04",
-"week2": null,
+"week2": {
+"week1_max_cm": 3,
+"week2_max_cm": 19,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
 "change_vs_yesterday_km2": 0,
-"change_vs_7_days_km2": 470
+"change_vs_7_days_km2": 330
 }
 }
 }

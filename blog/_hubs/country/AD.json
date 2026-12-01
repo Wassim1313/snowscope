@@ -1467,16 +1467,16 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 440,
-"snow_km2_today": 260,
-"snow_km2_yesterday": 280,
-"snow_km2_7_days_ago": 170,
+"snow_km2_today": 220,
+"snow_km2_yesterday": 240,
+"snow_km2_7_days_ago": 120,
 "new_cm_24h_max": 0,
 "new_cm_72h_max": 1,
 "area_km2_5cm_new_72h": 0,
 "next_3_days_max_cm": 1,
-"next_7_days_max_cm": 3,
+"next_7_days_max_cm": 5,
 "snowiest_day": "2026-12-05",
-"snowiest_day_cm": 2,
+"snowiest_day_cm": 4,
 "first_snow_day": "2026-12-03",
 "hotspots": [],
 "bands": [
@@ -1484,61 +1484,61 @@
 "from_m": 1000,
 "to_m": 1500,
 "mean_depth_cm": 0,
-"snow_cover_pct": 11
+"snow_cover_pct": 10
 },
 {
 "from_m": 1500,
 "to_m": 2000,
 "mean_depth_cm": 1,
-"snow_cover_pct": 34
+"snow_cover_pct": 25
 },
 {
 "from_m": 2000,
 "to_m": 2500,
-"mean_depth_cm": 4,
-"snow_cover_pct": 80
+"mean_depth_cm": 3,
+"snow_cover_pct": 66
 },
 {
 "from_m": 2500,
 "to_m": 5000,
-"mean_depth_cm": 7,
-"snow_cover_pct": 96
+"mean_depth_cm": 5,
+"snow_cover_pct": 92
 }
 ],
-"snow_line_m": 1900,
-"white_share_pct": 59,
+"snow_line_m": 2000,
+"white_share_pct": 50,
 "resorts": [
-{
-"name": "Canaro",
-"slug": "canaro",
-"depth_cm": 17,
-"new_cm_72h": 2,
-"next_3_days_cm": 1,
-"top_m": 2500
-},
-{
-"name": "Pal-Arinsal",
-"slug": "pal_arinsal",
-"depth_cm": 15,
-"new_cm_72h": 2,
-"next_3_days_cm": 1,
-"top_m": 2494
-},
 {
 "name": "Ordino-Arcalis",
 "slug": "ordino_arcalis",
-"depth_cm": 13,
-"new_cm_72h": 3,
+"depth_cm": 23,
+"new_cm_72h": 1,
 "next_3_days_cm": 1,
 "top_m": 2626
 },
 {
+"name": "Canaro",
+"slug": "canaro",
+"depth_cm": 19,
+"new_cm_72h": 1,
+"next_3_days_cm": 1,
+"top_m": 2500
+},
+{
 "name": "GrandValira",
 "slug": "grandvalira",
-"depth_cm": 12,
-"new_cm_72h": 2,
+"depth_cm": 19,
+"new_cm_72h": 1,
 "next_3_days_cm": 1,
 "top_m": 2619
+},
+{
+"name": "Pal-Arinsal",
+"slug": "pal_arinsal",
+"depth_cm": 13,
+"new_cm_72h": 1,
+"next_3_days_cm": 1,
+"top_m": 2494
 }
 ],
 "n_resorts": 4,
@@ -1555,7 +1555,7 @@
 "to_day": 14
 },
 "change_vs_yesterday_km2": -20,
-"change_vs_7_days_km2": 90
+"change_vs_7_days_km2": 100
 }
 }
 }

@@ -1792,51 +1792,51 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 7340,
-"snow_km2_today": 6730,
-"snow_km2_yesterday": 6770,
-"snow_km2_7_days_ago": 2290,
+"snow_km2_today": 6630,
+"snow_km2_yesterday": 6650,
+"snow_km2_7_days_ago": 3790,
 "new_cm_24h_max": 0,
-"new_cm_72h_max": 1,
+"new_cm_72h_max": 0,
 "area_km2_5cm_new_72h": 0,
 "next_3_days_max_cm": 0,
-"next_7_days_max_cm": 0,
-"snowiest_day": null,
-"snowiest_day_cm": 0,
-"first_snow_day": null,
+"next_7_days_max_cm": 1,
+"snowiest_day": "2026-12-08",
+"snowiest_day_cm": 1,
+"first_snow_day": "2026-12-08",
 "hotspots": [],
 "bands": [
 {
 "from_m": 500,
 "to_m": 1000,
 "mean_depth_cm": 6,
-"snow_cover_pct": 88
+"snow_cover_pct": 87
 },
 {
 "from_m": 1000,
 "to_m": 1500,
 "mean_depth_cm": 11,
-"snow_cover_pct": 99
+"snow_cover_pct": 97
 },
 {
 "from_m": 1500,
 "to_m": 2000,
-"mean_depth_cm": 22,
+"mean_depth_cm": 23,
 "snow_cover_pct": 99
 },
 {
 "from_m": 2000,
 "to_m": 2500,
-"mean_depth_cm": 34,
+"mean_depth_cm": 35,
 "snow_cover_pct": 100
 }
 ],
 "snow_line_m": 600,
-"white_share_pct": 92,
+"white_share_pct": 90,
 "resorts": [
 {
 "name": "Sella Nevea",
 "slug": "sella_nevea_kanin_sella_nevea_canin_kanin_sella_",
-"depth_cm": 47,
+"depth_cm": 52,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 2137
@@ -1844,15 +1844,23 @@
 {
 "name": "Kranjska Gora",
 "slug": "kranjska_gora",
-"depth_cm": 37,
+"depth_cm": 47,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 1568
 },
 {
+"name": "Vogel",
+"slug": "vogel",
+"depth_cm": 42,
+"new_cm_72h": 0,
+"next_3_days_cm": 0,
+"top_m": 1731
+},
+{
 "name": "Krvavec",
 "slug": "krvavec",
-"depth_cm": 33,
+"depth_cm": 32,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 1963
@@ -1860,18 +1868,10 @@
 {
 "name": "Pokljuka",
 "slug": "pokljuka",
-"depth_cm": 30,
+"depth_cm": 28,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 1564
-},
-{
-"name": "Velika planina",
-"slug": "velika_planina",
-"depth_cm": 30,
-"new_cm_72h": 0,
-"next_3_days_cm": 0,
-"top_m": 1664
 }
 ],
 "n_resorts": 27,
@@ -1887,8 +1887,8 @@
 "from_day": 8,
 "to_day": 14
 },
-"change_vs_yesterday_km2": -40,
-"change_vs_7_days_km2": 4440
+"change_vs_yesterday_km2": -20,
+"change_vs_7_days_km2": 2840
 }
 }
 }

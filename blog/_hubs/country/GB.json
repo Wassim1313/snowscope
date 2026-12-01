@@ -1696,34 +1696,34 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 37520,
-"snow_km2_today": 450,
-"snow_km2_yesterday": 2270,
-"snow_km2_7_days_ago": 10840,
-"new_cm_24h_max": 0,
-"new_cm_72h_max": 5,
-"area_km2_5cm_new_72h": 40,
-"next_3_days_max_cm": 0,
+"snow_km2_today": 300,
+"snow_km2_yesterday": 1870,
+"snow_km2_7_days_ago": 11730,
+"new_cm_24h_max": 1,
+"new_cm_72h_max": 4,
+"area_km2_5cm_new_72h": 110,
+"next_3_days_max_cm": 1,
 "next_7_days_max_cm": 1,
-"snowiest_day": "2026-12-06",
+"snowiest_day": "2026-12-02",
 "snowiest_day_cm": 1,
-"first_snow_day": "2026-12-06",
+"first_snow_day": "2026-12-02",
 "hotspots": [
 {
 "name": "the Northwest Highlands",
-"new_cm_72h": 12,
+"new_cm_72h": 13,
 "lat": 57.221,
-"lon": -5.29
+"lon": -5.282
 },
 {
 "name": "Lochaber (Ben Nevis)",
-"new_cm_72h": 11,
+"new_cm_72h": 10,
 "lat": 56.803,
 "lon": -5.016
 },
 {
 "name": "the Cuillin of Skye",
-"new_cm_72h": 6,
-"lat": 57.226,
+"new_cm_72h": 8,
+"lat": 57.212,
 "lon": -6.234
 }
 ],
@@ -1738,13 +1738,13 @@
 "from_m": 500,
 "to_m": 1000,
 "mean_depth_cm": 0,
-"snow_cover_pct": 4
+"snow_cover_pct": 2
 },
 {
 "from_m": 1000,
 "to_m": 1500,
-"mean_depth_cm": 2,
-"snow_cover_pct": 47
+"mean_depth_cm": 1,
+"snow_cover_pct": 44
 }
 ],
 "snow_line_m": null,
@@ -1753,34 +1753,43 @@
 {
 "name": "Nevis Range",
 "slug": "nevis_range",
-"depth_cm": 19,
-"new_cm_72h": 11,
+"depth_cm": 14,
+"new_cm_72h": 10,
 "next_3_days_cm": 1,
 "top_m": 1190
 },
 {
-"name": "Glencoe",
-"slug": "glencoe_mountain_resort",
-"depth_cm": 7,
-"new_cm_72h": 6,
-"next_3_days_cm": 0,
-"top_m": 1079
-},
-{
 "name": "Glenshee",
 "slug": "glenshee_ski_center",
-"depth_cm": 7,
+"depth_cm": 5,
 "new_cm_72h": 1,
 "next_3_days_cm": 0,
 "top_m": 1028
+},
+{
+"name": "Glencoe",
+"slug": "glencoe_mountain_resort",
+"depth_cm": 4,
+"new_cm_72h": 6,
+"next_3_days_cm": 0,
+"top_m": 1079
 }
 ],
 "n_resorts": 30,
 "n_resorts_with_snow": 3,
 "resort_next_until": "2026-12-04",
-"week2": null,
-"change_vs_yesterday_km2": -1820,
-"change_vs_7_days_km2": -10390
+"week2": {
+"week1_max_cm": 1,
+"week2_max_cm": 1,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -1570,
+"change_vs_7_days_km2": -11430
 }
 }
 }

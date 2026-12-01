@@ -1819,66 +1819,66 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 31250,
-"snow_km2_today": 31250,
-"snow_km2_yesterday": 31250,
-"snow_km2_7_days_ago": 8300,
+"snow_km2_today": 31220,
+"snow_km2_yesterday": 31240,
+"snow_km2_7_days_ago": 8310,
 "new_cm_24h_max": 0,
-"new_cm_72h_max": 24,
-"area_km2_5cm_new_72h": 30860,
+"new_cm_72h_max": 20,
+"area_km2_5cm_new_72h": 30640,
 "next_3_days_max_cm": 0,
-"next_7_days_max_cm": 7,
+"next_7_days_max_cm": 10,
 "snowiest_day": "2026-12-06",
-"snowiest_day_cm": 4,
+"snowiest_day_cm": 5,
 "first_snow_day": "2026-12-05",
 "hotspots": [
 {
-"name": "the Balkan Mountains",
-"new_cm_72h": 29,
-"lat": 42.736,
-"lon": 24.975
+"name": "the Rhodopes",
+"new_cm_72h": 22,
+"lat": 41.975,
+"lon": 24.635
 },
 {
-"name": "the Rhodopes",
-"new_cm_72h": 26,
-"lat": 41.93,
-"lon": 24.908
+"name": "the Balkan Mountains",
+"new_cm_72h": 21,
+"lat": 42.731,
+"lon": 24.969
 },
 {
 "name": "the Pirin Mountains",
-"new_cm_72h": 26,
-"lat": 41.777,
-"lon": 23.396
+"new_cm_72h": 19,
+"lat": 41.728,
+"lon": 23.499
 }
 ],
 "bands": [
 {
 "from_m": 500,
 "to_m": 1000,
-"mean_depth_cm": 13,
+"mean_depth_cm": 11,
 "snow_cover_pct": 100
 },
 {
 "from_m": 1000,
 "to_m": 1500,
-"mean_depth_cm": 17,
+"mean_depth_cm": 15,
 "snow_cover_pct": 100
 },
 {
 "from_m": 1500,
 "to_m": 2000,
-"mean_depth_cm": 21,
+"mean_depth_cm": 20,
 "snow_cover_pct": 100
 },
 {
 "from_m": 2000,
 "to_m": 2500,
-"mean_depth_cm": 29,
+"mean_depth_cm": 26,
 "snow_cover_pct": 100
 },
 {
 "from_m": 2500,
 "to_m": 5000,
-"mean_depth_cm": 41,
+"mean_depth_cm": 38,
 "snow_cover_pct": 100
 }
 ],
@@ -1888,34 +1888,26 @@
 {
 "name": "Bansko",
 "slug": "bansko",
-"depth_cm": 44,
-"new_cm_72h": 24,
+"depth_cm": 41,
+"new_cm_72h": 18,
 "next_3_days_cm": 0,
 "top_m": 2516
-},
-{
-"name": "Borovets",
-"slug": "borovets",
-"depth_cm": 35,
-"new_cm_72h": 20,
-"next_3_days_cm": 0,
-"top_m": 2538
 },
 {
 "name": "Kartala",
 "slug": "kartala",
 "depth_cm": 35,
-"new_cm_72h": 19,
+"new_cm_72h": 15,
 "next_3_days_cm": 0,
 "top_m": 2245
 },
 {
-"name": "Dobrinishte",
-"slug": "dobrinishte",
-"depth_cm": 34,
-"new_cm_72h": 23,
+"name": "Borovets",
+"slug": "borovets",
+"depth_cm": 33,
+"new_cm_72h": 15,
 "next_3_days_cm": 0,
-"top_m": 2226
+"top_m": 2538
 },
 {
 "name": "Чепеларе",
@@ -1924,14 +1916,31 @@
 "new_cm_72h": 20,
 "next_3_days_cm": 0,
 "top_m": 1872
+},
+{
+"name": "Pamporovo",
+"slug": "pamporovo",
+"depth_cm": 30,
+"new_cm_72h": 19,
+"next_3_days_cm": 0,
+"top_m": 1931
 }
 ],
 "n_resorts": 11,
 "n_resorts_with_snow": 11,
 "resort_next_until": "2026-12-04",
-"week2": null,
-"change_vs_yesterday_km2": 0,
-"change_vs_7_days_km2": 22950
+"week2": {
+"week1_max_cm": 6,
+"week2_max_cm": 21,
+"week2_days": [
+"2026-12-09",
+"2026-12-15"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -20,
+"change_vs_7_days_km2": 22910
 }
 }
 }

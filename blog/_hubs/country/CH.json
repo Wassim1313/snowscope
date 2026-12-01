@@ -1875,9 +1875,9 @@
 "date": "2026-12-01",
 "quiet": false,
 "modelled_km2": 31030,
-"snow_km2_today": 21480,
-"snow_km2_yesterday": 21900,
-"snow_km2_7_days_ago": 22060,
+"snow_km2_today": 21680,
+"snow_km2_yesterday": 21800,
+"snow_km2_7_days_ago": 22000,
 "new_cm_24h_max": 0,
 "new_cm_72h_max": 2,
 "area_km2_5cm_new_72h": 0,
@@ -1889,56 +1889,72 @@
 "hotspots": [
 {
 "name": "central Switzerland",
-"new_cm_72h": 3,
-"lat": 47.062,
-"lon": 8.818
+"new_cm_72h": 4,
+"lat": 46.837,
+"lon": 8.843
 },
 {
 "name": "the Bernese Oberland",
-"new_cm_72h": 3,
-"lat": 46.657,
-"lon": 8.144
+"new_cm_72h": 4,
+"lat": 46.576,
+"lon": 8.001
 }
 ],
 "bands": [
 {
 "from_m": 500,
 "to_m": 1000,
-"mean_depth_cm": 0,
-"snow_cover_pct": 13
+"mean_depth_cm": 1,
+"snow_cover_pct": 15
 },
 {
 "from_m": 1000,
 "to_m": 1500,
 "mean_depth_cm": 6,
-"snow_cover_pct": 72
+"snow_cover_pct": 73
 },
 {
 "from_m": 1500,
 "to_m": 2000,
-"mean_depth_cm": 15,
-"snow_cover_pct": 99
+"mean_depth_cm": 16,
+"snow_cover_pct": 100
 },
 {
 "from_m": 2000,
 "to_m": 2500,
-"mean_depth_cm": 19,
+"mean_depth_cm": 22,
 "snow_cover_pct": 100
 },
 {
 "from_m": 2500,
 "to_m": 5000,
-"mean_depth_cm": 30,
+"mean_depth_cm": 31,
 "snow_cover_pct": 100
 }
 ],
 "snow_line_m": 1100,
-"white_share_pct": 69,
+"white_share_pct": 70,
 "resorts": [
+{
+"name": "Les Marecottes",
+"slug": "les_marecottes",
+"depth_cm": 92,
+"new_cm_72h": 0,
+"next_3_days_cm": 0,
+"top_m": 2195
+},
+{
+"name": "Anzère",
+"slug": "anzere",
+"depth_cm": 72,
+"new_cm_72h": 0,
+"next_3_days_cm": 0,
+"top_m": 2411
+},
 {
 "name": "Crans-Montana",
 "slug": "crans_montana",
-"depth_cm": 173,
+"depth_cm": 70,
 "new_cm_72h": 1,
 "next_3_days_cm": 0,
 "top_m": 2872
@@ -1946,38 +1962,22 @@
 {
 "name": "Glacier 3000",
 "slug": "glacier_3000",
-"depth_cm": 168,
+"depth_cm": 70,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 2931
 },
 {
-"name": "Les Marecottes",
-"slug": "les_marecottes",
-"depth_cm": 165,
-"new_cm_72h": 0,
-"next_3_days_cm": 0,
-"top_m": 2195
-},
-{
 "name": "Ovronnaz",
 "slug": "ovronnaz",
-"depth_cm": 151,
+"depth_cm": 66,
 "new_cm_72h": 0,
 "next_3_days_cm": 0,
 "top_m": 2456
-},
-{
-"name": "Saint-Luc",
-"slug": "saint_luc_chandolin",
-"depth_cm": 136,
-"new_cm_72h": 2,
-"next_3_days_cm": 0,
-"top_m": 2973
 }
 ],
 "n_resorts": 279,
-"n_resorts_with_snow": 269,
+"n_resorts_with_snow": 267,
 "resort_next_until": "2026-12-04",
 "week2": {
 "week1_max_cm": 0,
@@ -1989,8 +1989,8 @@
 "from_day": 8,
 "to_day": 14
 },
-"change_vs_yesterday_km2": -420,
-"change_vs_7_days_km2": -580
+"change_vs_yesterday_km2": -120,
+"change_vs_7_days_km2": -320
 }
 }
 }
