@@ -555,6 +555,16 @@ em.nw{font-style:normal;font-weight:650;color:var(--accent-ink);font-size:12.5px
 .pv .line.light{color:var(--ink3)}.spark{display:block;width:100%;height:44px;margin-top:6px}.spark .lbl{font-size:10px;fill:var(--ink3)}
 .hovercard .maplibregl-popup-content{pointer-events:none;padding:10px 12px}
 .stntop{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:var(--r-md);padding:10px 12px;margin:0 0 8px}
+.smxbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#94A3B8;margin:6px 0 5px}
+.smxbar .nat{background:#1D4ED8;height:100%}.smxbar .art{background:#E11D48;height:100%}
+.smxnums{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600}
+.smxnums .nat{color:#1D4ED8}.smxnums .art{color:#E11D48}.smxnums .unk{color:#64748B}
+.smxcard{background:var(--surface2);border-radius:var(--r-md);padding:10px 12px;margin:0 0 10px}
+.smxcard .smxhd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink2)}
+.smxcard .smxconf{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--surface3);color:var(--ink2);text-transform:none;letter-spacing:0}
+.smxcard .smxmeta{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.35}
+:root[data-theme="dark"] .smxnums .nat{color:#60A5FA}:root[data-theme="dark"] .smxnums .art{color:#FB7185}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .smxnums .nat{color:#60A5FA}:root:not([data-theme="light"]) .smxnums .art{color:#FB7185}}
 .stntop b{display:block;font-size:15px;font-weight:620}.stntop small{color:var(--ink3);font-size:12px}.stntop .val{text-align:right;cursor:pointer}.stntop .val b{display:inline;font-size:22px;font-weight:600}
 .stntop .val b small{font-size:12px;color:var(--ink3);margin-left:2px}.stntop .over{margin:0 0 2px}
 .stnbox .mini,#stnbox .mini{margin:0 0 6px}#stnbox .mini button .ms{font-size:16px;vertical-align:-3px;margin-right:4px}

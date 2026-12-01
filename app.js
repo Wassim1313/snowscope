@@ -52,7 +52,7 @@
   const AVAL_NAME = { 1: "Low", 2: "Moderate", 3: "Considerable", 4: "High", 5: "Very high" };
   const NAMES = { ALPS: "Alps", PYRENEES: "Pyrenees", US_WEST: "US West", US_NE: "US Northeast", ATLAS: "Atlas (Morocco)", SCANDES: "Scandinavia", CA_WEST: "Canada West",
     BRITISH: "UK & Ireland", IBERIA: "Spain & Portugal", CANTABRIA: "Cantabrian Mountains", APENNINES: "Apennines",
-    BALKANS: "Balkans", CARPATHIANS: "Carpathians", CENTRAL_EU: "Central Europe", RUSSIA: "Russia", JAPAN: "Japan", ANDES: "Andes", CHINA: "China" };
+    BALKANS: "Balkans", CARPATHIANS: "Carpathians", CENTRAL_EU: "Central Europe", RUSSIA: "Russia", JAPAN: "Japan", ANDES: "Andes", CHINA: "China", KOREA: "South Korea" };
   // free, no-key basemaps (owner 2026-11-02: no Mapbox): OpenFreeMap vector styles + AWS Terrain Tiles (terrarium) for
   // relief and 3D. No satellite basemap (no free source that allows a site with ads).
   const STYLES = { outdoors: ["Outdoors", "https://tiles.openfreemap.org/styles/liberty"], light: ["Light", "https://tiles.openfreemap.org/styles/positron"] };
@@ -61,7 +61,7 @@
   const ensureDem = () => { if (!map.getSource("dem")) map.addSource("dem", DEM); };
   const get = (k, d) => { const v = store.get(k); return v == null ? d : v; };
 
-  const st = { day: null, main: "depth", nw: 1, over: { pistes: !!get("ss_pistes", 0), aval: false, pins: true, stays: !!get("ss_stays", 1), stn: !!get("ss_stn", 1), s30: !!get("ss_s30", 1) }, monly: !!get("ss_monly", 0), s30: undefined, s30fail: false, s30loaded: false, covered: false, scale: get("ss_scale", 100),
+  const st = { day: null, main: "depth", nw: 1, over: { pistes: !!get("ss_pistes", 0), aval: false, pins: true, stays: !!get("ss_stays", 1), stn: !!get("ss_stn", 1), snowmix: !!get("ss_snowmix", 0), s30: !!get("ss_s30", 1) }, monly: !!get("ss_monly", 0), s30: undefined, s30fail: false, s30loaded: false, covered: false, scale: get("ss_scale", 100),
     sharp: !!get("ss_sharp", false), style: get("ss_style", "outdoors"), terrain: !!get("ss_terrain", false), tab: "map", slug: null,
     region: null, pro: false, proIdx: null, proDates: null, gen: 0, fields: {}, pistes: { idx: null, loaded: new Set(), feats: [] },
     aval: null, radar: undefined, sheet: "peek", pushed: false, ski: { region: null, country: "", when: "today", radius: get("ss_radius", 200), min: 0, fresh: false, q: "" },
@@ -113,7 +113,7 @@
     addOverlaySources();
     renderMain();
     applyOverlays(true);
-    drawPins(); drawStays(); drawBest(); drawStations();
+    drawPins(); drawStays(); drawBest(); drawStations(); drawSnowMix();
   }
 
   // ------------------------------------------------------------------ regions
@@ -126,7 +126,7 @@
     US_WEST: [-125, 33, -104, 49], CA_WEST: [-128, 49, -113, 54.5], US_NE: [-75.5, 42.5, -70.5, 45.5], SCANDES: [5, 58.5, 31, 70.5],
     BRITISH: [-8.5, 51.5, -1.5, 58.7], IBERIA: [-8, 37, -0.5, 41.5], CANTABRIA: [-7.5, 42.2, -3, 43.3],
     APENNINES: [8.5, 37.5, 16.5, 44], BALKANS: [15.5, 40, 25, 44.5], CARPATHIANS: [18, 45, 26.5, 49.8],
-    CENTRAL_EU: [2, 45, 16, 51.5], RUSSIA: [30, 42, 61, 69], JAPAN: [135, 34.5, 145.5, 45.5], ANDES: [-75, -45, -65, -30], CHINA: [113.5, 39.5, 129.5, 46.5] };
+    CENTRAL_EU: [2, 45, 16, 51.5], RUSSIA: [30, 42, 61, 69], JAPAN: [135, 34.5, 145.5, 45.5], ANDES: [-75, -45, -65, -30], CHINA: [113.5, 39.5, 129.5, 46.5], KOREA: [126.5, 35.0, 129.5, 38.5] };
   const hasRegion = (c) => DATA.regions.some((r) => r.code === c);
   function nearestRange(lat, lon) {
     let best = null, bd = Infinity;
@@ -144,6 +144,7 @@
     const l0 = langs[0] || "", cc = (/[-_]([A-Za-z]{2})$/.exec(l0) || [])[1], lang = l0.slice(0, 2).toLowerCase();
     const byTz = /^Africa\/(Casablanca|El_Aaiun|Algiers|Tunis)$/.test(tz) ? "ATLAS"
       : /^(Asia\/Tokyo|Japan)$/.test(tz) ? (hasRegion("JAPAN") ? "JAPAN" : null)
+      : /^(Asia\/Seoul|ROK)$/.test(tz) ? (hasRegion("KOREA") ? "KOREA" : null)
       : /^(Asia\/(Shanghai|Urumqi|Harbin|Chongqing|Chungking|Kashgar)|PRC)$/.test(tz) ? (hasRegion("CHINA") ? "CHINA" : null)
       : /^America\/(Santiago|Punta_Arenas|La_Paz|Lima|Argentina\/.*)$|^Chile\//.test(tz) ? (hasRegion("ANDES") ? "ANDES" : null)
       : /^Europe\/(Madrid|Andorra|Lisbon)$/.test(tz) ? "PYRENEES"
@@ -160,7 +161,7 @@
       SE: "SCANDES", NO: "SCANDES", FI: "SCANDES", DK: "SCANDES", IS: "SCANDES", GB: "BRITISH", IE: "BRITISH",
       PL: "CARPATHIANS", SK: "CARPATHIANS", RO: "CARPATHIANS", UA: "CARPATHIANS", HU: "CARPATHIANS", CZ: "CENTRAL_EU",
       BG: "BALKANS", RS: "BALKANS", BA: "BALKANS", ME: "BALKANS", MK: "BALKANS", AL: "BALKANS", GR: "BALKANS",
-      HR: "BALKANS", XK: "BALKANS", RU: "RUSSIA", BY: "RUSSIA", KZ: "RUSSIA", JP: "JAPAN", CL: "ANDES", AR: "ANDES", BO: "ANDES", PE: "ANDES", CN: "CHINA" }[(cc || "").toUpperCase()];
+      HR: "BALKANS", XK: "BALKANS", RU: "RUSSIA", BY: "RUSSIA", KZ: "RUSSIA", JP: "JAPAN", CL: "ANDES", AR: "ANDES", BO: "ANDES", PE: "ANDES", CN: "CHINA", KR: "KOREA" }[(cc || "").toUpperCase()];
     const byLang = { ar: "ATLAS", es: "PYRENEES", ca: "PYRENEES", eu: "PYRENEES", fr: "ALPS", de: "ALPS", it: "ALPS", sl: "ALPS",
       sv: "SCANDES", nb: "SCANDES", no: "SCANDES", nn: "SCANDES", fi: "SCANDES", da: "SCANDES", pl: "CARPATHIANS",
       sk: "CARPATHIANS", ro: "CARPATHIANS", uk: "CARPATHIANS", hu: "CARPATHIANS", cs: "CENTRAL_EU", bg: "BALKANS",
@@ -469,6 +470,12 @@
     // v2: Clear / Sharp only in the layers sheet
     if (h) h += "</div>";
     if (st.over.stn && st.stations && st.stations.rows.length) h += (h ? '<div style="height:7px"></div>' : "") + '<div class="stnleg"><i class="stnring"></i><span>' + esc(I18N.t("Measured at a station")) + " (" + U.du() + ")</span></div>";
+    if (st.over.snowmix) h += (h ? '<div style="height:7px"></div>' : "") + "<b>" + esc(I18N.t("Real vs artificial snow")) + '</b><div class="sw">' +
+      '<span><i style="background:#1D4ED8"></i>80–100% ' + esc(I18N.t("Natural")) + "</span>" +
+      '<span><i style="background:#0EA5E9"></i>50–79%</span>' +
+      '<span><i style="background:#F59E0B"></i>20–49%</span>' +
+      '<span><i style="background:#E11D48"></i>0–19% ' + esc(I18N.t("Artificial")) + "</span>" +
+      '<span><i style="background:#94A3B8"></i>' + esc(I18N.t("No data")) + "</span></div>";
     if (st.over.aval) h += (h ? '<div style="height:7px"></div>' : "") + '<b>Avalanche danger</b><div class="sw">' + [1, 2, 3, 4, 5].map((k) => '<span><i style="background:' + AVAL[k] + '"></i>' + k + "</span>").join("") + "</div>";
     L.innerHTML = h; L.hidden = !h;
     if (map) chip30();
@@ -853,6 +860,26 @@
     map.on("click", "stn_cl", (e) => { const f = e.features && e.features[0]; if (!f) return; st.stayClick = Date.now(); map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(map.getZoom() + 2.5, 10), duration: 700 }); });
     map.on("mouseenter", "stn_cl", () => { map.getCanvas().style.cursor = "pointer"; });
     map.on("mouseleave", "stn_cl", () => { map.getCanvas().style.cursor = ""; });
+    // real vs artificial snow % layer (free, static snow/snow_mix.json; unknown resorts = GREY #94A3B8)
+    map.addSource("smx", { type: "geojson", data: fc });
+    const mvis = { visibility: st.over.snowmix ? "visible" : "none" };
+    map.addLayer({ id: "smx_unk", type: "circle", source: "smx", minzoom: 3, maxzoom: 7.5, filter: ["==", ["get", "k"], 0],
+      layout: mvis, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.5, 7, 4.5], "circle-color": "#94A3B8", "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.2, "circle-opacity": 0.85 } });
+    map.addLayer({ id: "smx_dot", type: "circle", source: "smx", minzoom: 3, maxzoom: 6.5, filter: ["==", ["get", "k"], 1],
+      layout: mvis, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 3.5, 6.5, 6.5],
+        "circle-color": ["step", ["get", "np"], "#E11D48", 20, "#F59E0B", 50, "#0EA5E9", 80, "#1D4ED8"],
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "smx_badge", type: "symbol", source: "smx", minzoom: 6.5,
+      layout: { ...mvis, "icon-image": ["get", "ic"], "icon-anchor": "center", "icon-padding": 3,
+        "symbol-sort-key": ["case", ["==", ["get", "k"], 1], ["get", "ord"], 10000],
+        "text-field": ["step", ["zoom"], "", 9, ["get", "n"]], "text-size": 11, "text-font": ["Noto Sans Bold"],
+        "text-anchor": "top", "text-offset": [0, 1.15], "text-optional": true, "text-max-width": 9 },
+      paint: { "text-color": ["case", ["==", ["get", "k"], 1], "#0B1220", "#64748B"], "text-halo-color": "#ffffff", "text-halo-width": 1.4 } });
+    for (const id of ["smx_badge", "smx_dot", "smx_unk"]) {
+      map.on("click", id, (e) => { const f = e.features && e.features[0]; if (!f) return; st.stayClick = Date.now(); smxCard(f.properties.i, false); });
+      map.on("mouseenter", id, (e) => { map.getCanvas().style.cursor = "pointer"; const f = e.features && e.features[0]; if (f && matchMedia("(hover:hover)").matches && !popupPinned) smxCard(f.properties.i, true); });
+      map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; if (popup && popupHover) { popup.remove(); popup = null; } });
+    }
     map.addSource("stays", { type: "geojson", data: fc });
     // stay chip (owner 2026-11-03): one HTML chip under the resort nearest the view centre (drawStays) -> stayChipClick
     // resort pins: a value chip ("42 cm" with the depth colour as a dot) on a pointer, sized by the resort's size (km of
@@ -1027,6 +1054,115 @@
     popup = new LIB.Popup({ closeButton: !hover, closeOnClick: !hover, maxWidth: "280px", offset: 16, className: hover ? "hovercard" : "" }).setLngLat([r[1], r[0]]).setHTML(stnCardHtml(i)).addTo(map);
     popup.on("close", () => { popupPinned = false; popupHover = false; });
     if (!st.stnHist) loadHist().then(() => { const e = $("stnSpark"); if (e && popup) e.innerHTML = sparkline(i); });
+  }
+  // ------------------------------------------------------------------ real vs artificial snow % layer
+  // snow/snow_mix.json rows: [slug, name, lat, lon, nat_pct|null, art_pct|null, conf(h/m/l/u), nat_cm, art_cm, rep_cm, srcs, open]
+  const SMX_LAYERS = ["smx_unk", "smx_dot", "smx_badge"];
+  const SMX_IMGS = new Set();
+  let smxLoad = null, smxBySlug = null;
+  const smxCol = (p) => (p == null ? "#94A3B8" : p >= 80 ? "#1D4ED8" : p >= 50 ? "#0EA5E9" : p >= 20 ? "#F59E0B" : "#E11D48");
+  function loadSnowMix() {
+    if (!smxLoad) smxLoad = SS.getJSON(BASE + "snow/snow_mix.json?v=" + DATA.digest)
+      .catch(() => (SS.S.api ? SS.getJSON(SS.S.api.replace(/\/$/, "") + "/v1/snow-mix").catch(() => ({ rows: [] })) : { rows: [] }))
+      .then((j) => {
+        st.snowMix = j || { rows: [] };
+        smxBySlug = {};
+        (st.snowMix.rows || []).forEach((r, i) => { smxBySlug[r[0]] = [r, i]; });
+        if ($("legend")) drawLegend();
+        return st.snowMix;
+      });
+    return smxLoad;
+  }
+  function smxBadgeImage(natPct) {
+    const id = natPct == null ? "smx_u" : "smx_" + natPct;
+    if (!map || (SMX_IMGS.has(id) && map.hasImage(id))) return id;
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    const txt = natPct == null ? "?" : natPct + "%";
+    const W = natPct == null ? 44 : 74, H = 40;
+    c.width = W; c.height = H;
+    g.fillStyle = "#ffffff"; roundRect(g, 1, 1, W - 2, H - 2, H / 2); g.fill();
+    g.fillStyle = smxCol(natPct); roundRect(g, 4, 4, W - 8, H - 8, (H - 8) / 2); g.fill();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = natPct != null && natPct >= 20 && natPct < 50 ? "#0B1220" : "#ffffff";
+    g.font = "700 20px Inter, system-ui, sans-serif";
+    g.fillText(txt, W / 2, H / 2 + 1);
+    map.addImage(id, g.getImageData(0, 0, W, H), { pixelRatio: 2 });
+    SMX_IMGS.add(id);
+    return id;
+  }
+  async function drawSnowMix() {
+    if (!ready || !map.getSource("smx")) return;
+    if (!st.over.snowmix) {
+      for (const id of SMX_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none");
+      return;
+    }
+    const j = await loadSnowMix();
+    smxBadgeImage(null);
+    const ordMap = { h: 1, m: 2, l: 3, u: 9 };
+    const feats = (j.rows || []).map((r, i) => {
+      const known = r[4] != null;
+      const ic = smxBadgeImage(r[4]);
+      return { type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] },
+        properties: { i, s: r[0], n: r[1], k: known ? 1 : 0, np: known ? r[4] : -1, ic, ord: (ordMap[r[6]] || 9) * 1000 + i } };
+    });
+    map.getSource("smx").setData({ type: "FeatureCollection", features: feats });
+    for (const id of SMX_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
+  }
+  function smxCardHtml(r, meta) {
+    const known = r[4] != null;
+    const srcMap = (meta && meta.sources) || {};
+    const srcs = (r[10] || []).map((k) => (srcMap[k] && srcMap[k].name) || k);
+    const confLbl = r[6] === "h" ? "High" : r[6] === "m" ? "Medium" : r[6] === "l" ? "Estimated" : "Unknown";
+    if (!known) {
+      return '<div class="pv"><span class="k"><span class="ms">ac_unit</span>' + esc(I18N.t("Real vs artificial snow")) + "</span>" +
+        '<div class="stnname" style="margin:4px 0">' + esc(r[1]) + "</div>" +
+        '<div class="smxbar"></div><div class="smxnums"><span class="unk">' + esc(I18N.t("Unknown (no data)")) + "</span></div>" +
+        '<p class="stnnote">' + esc(I18N.t("No live report or verified snow data available for this resort yet.")) + "</p>" +
+        '<button class="near linkbtn" data-open="' + esc(r[0]) + '">' + esc(I18N.t("Open resort")) + " →</button></div>";
+    }
+    const depths = [];
+    if (r[7] != null) depths.push(esc(I18N.t("Natural")) + ": <b>" + U.depth(Math.round(r[7])) + "</b>");
+    if (r[8] != null) depths.push(esc(I18N.t("Artificial")) + ": <b>" + U.depth(Math.round(r[8])) + "</b>");
+    if (r[9] != null) depths.push("Base: <b>" + U.depth(Math.round(r[9])) + "</b>");
+    return '<div class="pv"><span class="k"><span class="ms">ac_unit</span>' + esc(I18N.t("Real vs artificial snow")) + " · " + esc(confLbl) + "</span>" +
+      '<div class="stnname" style="margin:4px 0">' + esc(r[1]) + "</div>" +
+      '<div class="smxbar"><span class="nat" style="width:' + r[4] + '%"></span><span class="art" style="width:' + r[5] + '%"></span></div>' +
+      '<div class="smxnums"><span class="nat">' + r[4] + "% " + esc(I18N.t("Natural")) + '</span><span class="art">' + r[5] + "% " + esc(I18N.t("Artificial")) + "</span></div>" +
+      (depths.length ? '<div class="line" style="margin-top:6px">' + depths.join(" · ") + "</div>" : "") +
+      (srcs.length ? '<p class="stnnote">' + esc(srcs.join(" · ")) + (meta && meta.date ? " · " + esc(meta.date) : "") + "</p>" : "") +
+      '<button class="near linkbtn" data-open="' + esc(r[0]) + '">' + esc(I18N.t("Open resort")) + " →</button></div>";
+  }
+  function smxCard(i, hover) {
+    const r = st.snowMix && st.snowMix.rows && st.snowMix.rows[i]; if (!r) return;
+    if (popup) popup.remove();
+    popupHover = !!hover; popupPinned = !hover;
+    popup = new LIB.Popup({ closeButton: !hover, closeOnClick: !hover, maxWidth: "290px", offset: 16, className: hover ? "hovercard" : "" })
+      .setLngLat([r[3], r[2]]).setHTML(smxCardHtml(r, st.snowMix)).addTo(map);
+    popup.on("close", () => { popupPinned = false; popupHover = false; });
+    const b = popup.getElement() && popup.getElement().querySelector("[data-open]");
+    if (b) b.onclick = () => { if (popup) popup.remove(); openResort(b.dataset.open); };
+  }
+  function resortMixCard(slug) {
+    loadSnowMix().then((j) => {
+      const el = $("rMix");
+      if (!el || st.slug !== slug) return;
+      const hit = smxBySlug && smxBySlug[slug];
+      if (!hit) { el.innerHTML = ""; return; }
+      const r = hit[0], known = r[4] != null;
+      const srcMap = (j && j.sources) || {};
+      const srcs = (r[10] || []).map((k) => (srcMap[k] && srcMap[k].name) || k);
+      const confLbl = r[6] === "h" ? "Live + stations" : r[6] === "m" ? "Verified" : r[6] === "l" ? "Modelled" : I18N.t("No data");
+      if (!known) {
+        el.innerHTML = '<div class="smxcard"><div class="smxhd"><span>' + esc(I18N.t("Real vs artificial snow")) + '</span><span class="smxconf">' + esc(confLbl) + '</span></div>' +
+          '<div class="smxbar"></div><div class="smxnums"><span class="unk">' + esc(I18N.t("Unknown (no data)")) + "</span></div></div>";
+        return;
+      }
+      el.innerHTML = '<div class="smxcard"><div class="smxhd"><span>' + esc(I18N.t("Real vs artificial snow")) + '</span><span class="smxconf">' + esc(confLbl) + "</span></div>" +
+        '<div class="smxbar"><span class="nat" style="width:' + r[4] + '%"></span><span class="art" style="width:' + r[5] + '%"></span></div>' +
+        '<div class="smxnums"><span class="nat">' + r[4] + "% " + esc(I18N.t("Natural")) + (r[7] != null ? " (" + U.depth(Math.round(r[7])) + ")" : "") +
+        '</span><span class="art">' + r[5] + "% " + esc(I18N.t("Artificial")) + (r[8] != null ? " (" + U.depth(Math.round(r[8])) + ")" : "") + "</span></div>" +
+        (srcs.length ? '<div class="smxmeta">' + esc(srcs.join(" · ")) + (j && j.date ? " · " + esc(j.date) : "") + "</div>" : "") + "</div>";
+    });
   }
   // the stations in view as a table in the panel (desktop) / bottom sheet (phone): deepest first, a row flies there
   function stationsHtml(hideEmpty) {
@@ -1648,7 +1784,7 @@
     const rows = [["wind", "Wind", "Around midday", "air", true, true], ["freeze", "Freezing level", U.us() ? "Where 32 °F sits" : "Where 0 °C sits", "device_thermostat", true, true],
       ["rain", "Rain", "How much rain falls, per day or 48 h", "water_drop", true, true], ["phase", "Snow or rain", "How much of it falls as snow", "thermostat", true, true],
       ["radar", "Rain & snow radar", "Right now", "radar", false, true],
-      ...(s30Enabled() ? [["s30", "Sharp 30 m", "The sharpest snow picture, where available", "grid_on"]] : []), ["stn", "Measured snow (stations)", "Snow depth measured at one point by official stations", "sensors"], ["pins", "Resorts", "Name and snow on each resort", "location_on"], ["stays", "Places to stay", "A stay chip on the resort in view · Partner", "hotel"], ["pistes", "Pistes & lifts", "Coloured by difficulty", "downhill_skiing"]];
+      ...(s30Enabled() ? [["s30", "Sharp 30 m", "The sharpest snow picture, where available", "grid_on"]] : []), ["snowmix", "Real vs artificial snow", "% natural vs machine-made snow (grey = no data)", "ac_unit"], ["stn", "Measured snow (stations)", "Snow depth measured at one point by official stations", "sensors"], ["pins", "Resorts", "Name and snow on each resort", "location_on"], ["stays", "Places to stay", "A stay chip on the resort in view · Partner", "hotel"], ["pistes", "Pistes & lifts", "Coloured by difficulty", "downhill_skiing"]];
     const row = ([id, name, sub, icon, pro, main]) => {
       const on = main ? st.main === id : !!st.over[id];
       const dis = id === "radar" && st.radar === false;
@@ -1683,6 +1819,7 @@
         else if (id === "terrain") { st.terrain = !st.terrain; store.set("ss_terrain", st.terrain); applyTerrain(); }
         else { st.over[id] = !st.over[id]; if (id === "pistes") store.set("ss_pistes", st.over.pistes ? 1 : 0); if (id === "pins") drawPins(); else if (id === "stays") { store.set("ss_stays", st.over.stays ? 1 : 0); drawStays(); }
           else if (id === "stn") { store.set("ss_stn", st.over.stn ? 1 : 0); drawStations(); if (!st.slug && st.tab === "map") renderPanel(); }
+          else if (id === "snowmix") { store.set("ss_snowmix", st.over.snowmix ? 1 : 0); drawSnowMix(); }
           else if (id === "s30") { store.set("ss_s30", st.over.s30 ? 1 : 0); refreshS30(); } else applyOverlays(); drawLegend(); }
         m.el.querySelectorAll("[data-over]").forEach((b) => { const x = b.dataset.over; b.setAttribute("aria-checked", [...FIELD_MODES, "radar"].includes(x) ? st.main === x : x === "terrain" ? st.terrain : !!st.over[x]); });
         m.el.querySelectorAll("[data-main]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.main === st.main));
@@ -2370,7 +2507,7 @@
       (today.dep == null ? "–" : U.depth(today.dep >= 1 ? today.dep : 0)) + "</span></div>" + head +
       '<div class="card pthero"><div class="over">' + esc(I18N.t("Snow today")) + '</div><div class="pthn"><b class="n">' + (today.dep == null ? "–" : today.dep >= 1 ? cmS(today.dep) : cmS(0)) + "</b>" +
       '<span class="ptside">' + (today.nw >= 1 ? '<span class="ptnew">+' + cmS(today.nw) + " <small>" + esc(I18N.t("in 24 hours")) + "</small></span>" : '<span class="ptnew none">' + esc(I18N.t("No new snow in 24 h")) + "</span>") + "</span></div>" +
-      '<p class="ptverd" id="ptRank"><span class="skel" style="display:block;height:16px;width:80%"></span></p><p class="ptnext" id="ptNext"></p><div id="ptRange"></div></div>' +
+      '<p class="ptverd" id="ptRank"><span class="skel" style="display:block;height:16px;width:80%"></span></p><p class="ptnext" id="ptNext"></p><div id="ptRange"></div><div id="ptMtn"></div></div>' +
       '<div class="acts3 ptacts"><a class="btn tonal" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + "," + pt.lon + '"><span class="ms">directions_car</span>Directions</a>' +
       '<button class="btn tonal" data-sharept><span class="ms">share</span>Share</button>' +
       (n && staysOn() ? '<button class="btn tonal" data-openstays="' + esc(n[0].slug) + '" data-via="point" title="Places to stay (partner)"><span class="ms">hotel</span>Stay</button>' : "") + "</div>" +
@@ -2387,6 +2524,7 @@
     if (window.SSX) SSX.meteogram(pt, days, r);
     PTDAYS.set(pt, days); PTCTX.set(pt, { elev, ns });
     pointChart(pt, days, { elev, ns });
+    ptMountain(pt);
   }
   // past winters for a spot (/v1/history/point, precomputed, answers in < 1 s): 15 s per try, one retry (the tunnel or
   // an expired sign-in token can fail once), answers kept for the visit (failures are never cached)
@@ -2418,11 +2556,12 @@
     }
     if (!out) return;
     let h = "";
-    const ns = window.SSC && R && R.low && R.high ? SSC.elev({ box: out, fit: R.fit && R.fit.b_cm_per_100m != null ? { b: R.fit.b_cm_per_100m, snowline: R.fit.snowline_m } : null,
+    const mtn = st.mtn === st.point;      // the real-mountain profile answered: no second depth-by-height chart
+    const ns = !mtn && window.SSC && R && R.low && R.high ? SSC.elev({ box: out, fit: R.fit && R.fit.b_cm_per_100m != null ? { b: R.fit.b_cm_per_100m, snowline: R.fit.snowline_m } : null,
       pts: ["low", "median", "high"].filter((k) => R[k]).map((k) => ({ elev: R[k].elev_m, cm: R[k].depth_cm, kind: k })), here: R.point ? { elev: R.point.elev_m, cm: R.point.depth_cm } : null,
       stations: nearStations(st.point.lat, st.point.lon, 15) }) : null;
     if (ns) h += ns.html;
-    else if (R && R.low && R.high && R.low.depth_cm != null && R.high.depth_cm != null && R.high.depth_cm - R.low.depth_cm >= 2) {
+    else if (!mtn && R && R.low && R.high && R.low.depth_cm != null && R.high.depth_cm != null && R.high.depth_cm - R.low.depth_cm >= 2) {
       const mx = Math.max(1, R.high.depth_cm, (R.point && R.point.depth_cm) || 0), X = (v) => Math.max(0, Math.min(100, (v / mx) * 100)).toFixed(1) + "%";
       const dot = (q, cls) => (q && q.depth_cm != null ? '<i class="' + cls + '" style="left:' + X(q.depth_cm) + '"></i>' : "");
       h += '<div class="prng" role="img" aria-hidden="true"><span class="tr"></span><span class="rg" style="left:' + X(R.low.depth_cm) + ";width:calc(" + X(R.high.depth_cm) + " - " + X(R.low.depth_cm) + ')"></span>' +
@@ -2433,6 +2572,23 @@
     if (b && b.agreement === "differ") h += '<p class="note">' + esc(I18N.t("Forecasts disagree a little here; treat this as a rough guide.")) + "</p>";
     out.innerHTML = h;
     if (window.SSC) SSC.bind(out);
+  }
+  // the real mountain (owner 2026-11-06): terrain cross-section through the spot with the snow drawn on it and the
+  // physical depth-by-height curve (/v1/point/height_profile, docs/HEIGHT_PROFILE.md). It replaces the straight-line
+  // "depth by height" chart of the pixel range; when it is not there (outside the 500 m map, API down) the old chart
+  // stays as the fallback.
+  async function ptMountain(pt) {
+    const box = $("ptMtn"); if (!box || !window.SSC || !SSC.mountain) return;
+    let p = null;
+    try { p = await SS.api("/v1/point/height_profile?lat=" + pt.lat + "&lon=" + pt.lon + (st.day && st.day !== DATA.today ? "&day=" + st.day : "") + "&lang=" + encodeURIComponent(I18N.lang || "en"), { auth: false, timeout: 15000 }); }
+    catch { p = null; }
+    if (st.point !== pt || !$("ptMtn")) return;
+    const M = p ? SSC.mountain({ box, p }) : null;
+    if (!M) return;
+    st.mtn = pt;
+    box.innerHTML = M.html;
+    const old = $("ptRange"); if (old) old.querySelectorAll(".c-elev, .prng, .prng-l + .note, .prng-l").forEach((n) => n.remove());
+    SSC.bind(box);
   }
   function ptElev(pt, e) {
     if (e == null || st.point !== pt) return;
@@ -3129,6 +3285,7 @@
       '<div class="card"><div class="over">New snow</div>' + (n0 >= 1 ? '<b class="n acc">+' + cmS(n0) + "</b><small class=\"none\">in 24 hours</small>" : '<b class="n">–</b><small class="none">No new snow in 24 h</small>') + "</div></div>" +
       (s30 ? '<p class="measured s30"><span class="k">' + esc(I18N.t("Sharper view")) + '</span> <b>' + U.depth(Math.round(s30.depth_cm)) + "</b>" + (s30.elevation_m ? " · " + U.elev(s30.elevation_m) : "") + "</p>" : "") +
       measuredHtml(x.lat, x.lon, x.top_m || null, false) +
+      '<div id="rMix"></div>' +
       '<div class="sect">Snow depth on the upper slopes, ' + U.du() + '</div><div id="rDays"></div>' +
       adSlot("resort", x) +
       '<div class="sect">This season vs past winters</div><p class="note" id="rHElev" hidden></p><div id="rStrip"><div class="skel" style="height:118px"></div></div><div id="rHist"></div>' +
@@ -3176,6 +3333,7 @@
     if (ra) ra.insertAdjacentHTML("afterend", '<div id="rLive"></div>');
     liveRows(x);
     jobsRow(x);
+    resortMixCard(slug);
     const gs = box.querySelector("[data-gostays]");
     if (gs) gs.onclick = () => { const d = box.querySelector("details.stays"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } };
     afterRender();
@@ -3378,6 +3536,15 @@
     let r = null, t0 = Date.now();
     try {
       r = await SS.api("/v1/season/research?slug=" + encodeURIComponent(slug), { auth: false, timeout: 20000 });
+      if (r && r.status === "sign_in_required") {
+        if (!SS.S || !SS.S.user) {
+          out(r.message || I18N.t("Sign in to check live opening dates."));
+          if (btn) { btn.disabled = false; btn.textContent = I18N.t("Sign in"); }
+          if (SS.signInModal) SS.signInModal("in");
+          return;
+        }
+        r = await SS.api("/v1/season/research", { method: "POST", body: JSON.stringify({ slug }), headers: { "Content-Type": "application/json" }, timeout: 20000 });
+      }
       while (r && (r.status === "queued" || r.status === "running") && Date.now() - t0 < 150000) {
         out(r.message || I18N.t("Looking this up on the web, this takes about half a minute."));
         await new Promise((ok) => setTimeout(ok, Math.max(3, r.poll_after_s || 5) * 1000));
