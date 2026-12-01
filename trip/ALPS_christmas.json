@@ -10,7 +10,7 @@
  "budget_eur": 1000.0,
  "currency": "EUR",
  "fx": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "source": "frankfurter.app",
   "rate": null
  },
@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-30",
+ "snow_day0": "2026-12-01",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -65,25 +65,25 @@
    "snow": {
     "now_cm": 75,
     "start": {
-     "cm": 80,
+     "cm": 85,
      "p20": 75,
-     "p50": 80,
-     "p80": 90,
+     "p50": 85,
+     "p80": 95,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 120,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 2,
-       "p50_cm": 80
+       "p50_cm": 85
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 18,
-       "p50_cm": 80
+       "snowfall_p50_cm": 20,
+       "p50_cm": 85
       }
      },
      "winters": 46
@@ -94,6 +94,12 @@
     "hotel_eur": 315,
     "food_eur": 294,
     "total_eur": 802,
+    "room_night_eur": 90,
+    "family4_pass_eur": 676,
+    "family4_hotel_eur": 945,
+    "family4_food_eur": 1029,
+    "family4_total_eur": 2650,
+    "family4_per_person_eur": 662,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 229,
     "party_total_eur": 802,
@@ -107,121 +113,21 @@
     "pistes": "MID",
     "snow": "MID"
    },
-   "value_cm_per_eur": 2.49,
+   "value_cm_per_eur": 2.64,
    "pros": [
     "6-day pass 193 EUR",
     "cheap places to stay"
    ],
    "cons": [
-    "~80 cm at the start",
+    "~85 cm at the start",
     "10 lifts, queues on peak days"
    ],
-   "score": 67.2,
+   "score": 70.7,
    "score_parts": {
     "MONEY": 96,
-    "SNOW": 38
+    "SNOW": 45
    },
    "rank": 1
-  },
-  {
-   "slug": "les_karellis",
-   "label": "Les Karellis",
-   "country": "FR",
-   "area": "Maurienne",
-   "lat": 45.21602,
-   "lon": 6.39973,
-   "top_m": 2484,
-   "base_m": 1550,
-   "km": 45.0,
-   "lifts": 14,
-   "opens": "2026-12-19",
-   "pass_day_eur": 36.0,
-   "pass_day_walkup": 36.0,
-   "pass_day_multi_eur": 31.83,
-   "pass_multi": {
-    "days": 6,
-    "price": 191.0,
-    "ccy": "EUR",
-    "per_day": 31.83,
-    "estimated": false,
-    "note": "6-day adult pass, season 2026-27 (19 Dec 2026-10 Apr 2027)",
-    "src": "https://www.leskarellis.com/fr/tarifs-2026-2027-sans-lien"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 36.0,
-    "regular": 36.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult day pass",
-   "pass_src": "https://www.karellis.com",
-   "night_eur": 50.0,
-   "food_day_eur": 40.0,
-   "stay_src": "estimate: Karellis apartments (holiday week), plat du jour ~16 EUR",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 75,
-    "start": {
-     "cm": 80,
-     "p20": 75,
-     "p50": 80,
-     "p80": 90,
-     "p_ge50": 0.99,
-     "basis": "ensemble+climatology",
-     "normal_cm": 75,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 80
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 18,
-       "p50_cm": 80
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 191,
-    "hotel_eur": 350,
-    "food_eur": 280,
-    "total_eur": 821,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 216,
-    "party_total_eur": 821,
-    "left_eur": 179,
-    "need_eur": 0,
-    "fits": true
-   },
-   "tiers": {
-    "pass": "LOW",
-    "hotel": "LOW",
-    "pistes": "LOW",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 2.51,
-   "pros": [
-    "6-day pass 191 EUR",
-    "cheap places to stay"
-   ],
-   "cons": [
-    "only 45 km of pistes",
-    "~80 cm at the start"
-   ],
-   "score": 66.5,
-   "score_parts": {
-    "MONEY": 95,
-    "SNOW": 38
-   },
-   "rank": 2
   },
   {
    "slug": "aussois",
@@ -263,27 +169,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 65,
+    "now_cm": 55,
     "start": {
-     "cm": 70,
-     "p20": 65,
-     "p50": 70,
-     "p80": 80,
-     "p_ge50": 0.99,
+     "cm": 60,
+     "p20": 55,
+     "p50": 60,
+     "p80": 70,
+     "p_ge50": 0.95,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 4,
-       "p50_cm": 70
+       "p50_cm": 60
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
        "snowfall_p50_cm": 18,
-       "p50_cm": 70
+       "p50_cm": 60
       }
      },
      "winters": 46
@@ -294,6 +200,12 @@
     "hotel_eur": 280,
     "food_eur": 266,
     "total_eur": 758,
+    "room_night_eur": 80,
+    "family4_pass_eur": 742,
+    "family4_hotel_eur": 840,
+    "family4_food_eur": 931,
+    "family4_total_eur": 2513,
+    "family4_per_person_eur": 628,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 246,
     "party_total_eur": 758,
@@ -307,22 +219,22 @@
     "pistes": "LOW",
     "snow": "MID"
    },
-   "value_cm_per_eur": 1.98,
+   "value_cm_per_eur": 1.7,
    "pros": [
     "6-day pass 212 EUR",
     "cheap places to stay"
    ],
    "cons": [
     "only 30 km of pistes",
-    "~70 cm at the start",
+    "~60 cm at the start",
     "10 lifts, queues on peak days"
    ],
-   "score": 64.3,
+   "score": 60.0,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 29
+    "SNOW": 20
    },
-   "rank": 3
+   "rank": 2
   },
   {
    "slug": "valfrejus",
@@ -376,7 +288,7 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 4,
        "p50_cm": 65
       },
@@ -395,6 +307,12 @@
     "hotel_eur": 336,
     "food_eur": 266,
     "total_eur": 819,
+    "room_night_eur": 96,
+    "family4_pass_eur": 759,
+    "family4_hotel_eur": 1008,
+    "family4_food_eur": 931,
+    "family4_total_eur": 2698,
+    "family4_per_person_eur": 674,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 262,
     "party_total_eur": 819,
@@ -418,12 +336,12 @@
     "~65 cm at the start",
     "9 lifts, queues on peak days"
    ],
-   "score": 59.4,
+   "score": 60.0,
    "score_parts": {
     "MONEY": 95,
-    "SNOW": 24
+    "SNOW": 25
    },
-   "rank": 4
+   "rank": 3
   },
   {
    "slug": "gletscher_skigebiet_zugspitze_ski_resort_zugspit",
@@ -468,25 +386,25 @@
    "snow": {
     "now_cm": 85,
     "start": {
-     "cm": 95,
-     "p20": 90,
-     "p50": 95,
-     "p80": 110,
+     "cm": 90,
+     "p20": 85,
+     "p50": 90,
+     "p80": 105,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 115,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 23,
-       "p50_cm": 105
+       "horizon_days": 13,
+       "snowfall_p50_cm": 16,
+       "p50_cm": 95
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 15,
-       "p50_cm": 95
+       "snowfall_p50_cm": 16,
+       "p50_cm": 90
       }
      },
      "winters": 46
@@ -497,6 +415,12 @@
     "hotel_eur": 490,
     "food_eur": 336,
     "total_eur": 1186,
+    "room_night_eur": 140,
+    "family4_pass_eur": 1258,
+    "family4_hotel_eur": 1470,
+    "family4_food_eur": 1176,
+    "family4_total_eur": 3904,
+    "family4_per_person_eur": 976,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 423,
     "party_total_eur": 1186,
@@ -510,21 +434,21 @@
     "pistes": "LOW",
     "snow": "MID"
    },
-   "value_cm_per_eur": 1.59,
+   "value_cm_per_eur": 1.5,
    "pros": [
     "38 lifts"
    ],
    "cons": [
     "1,186 EUR per person",
     "only 16 km of pistes",
-    "~95 cm at the start"
+    "~90 cm at the start"
    ],
-   "score": 58.6,
+   "score": 57.5,
    "score_parts": {
     "MONEY": 65,
-    "SNOW": 52
+    "SNOW": 50
    },
-   "rank": 5
+   "rank": 4
   },
   {
    "slug": "val_cenis",
@@ -578,14 +502,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 2,
        "p50_cm": 65
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 20,
        "p50_cm": 65
       }
      },
@@ -597,6 +521,12 @@
     "hotel_eur": 350,
     "food_eur": 280,
     "total_eur": 888,
+    "room_night_eur": 100,
+    "family4_pass_eur": 905,
+    "family4_hotel_eur": 1050,
+    "family4_food_eur": 980,
+    "family4_total_eur": 2935,
+    "family4_per_person_eur": 734,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 300,
     "party_total_eur": 888,
@@ -619,10 +549,116 @@
    "cons": [
     "~65 cm at the start"
    ],
-   "score": 56.6,
+   "score": 57.2,
    "score_parts": {
     "MONEY": 89,
-    "SNOW": 24
+    "SNOW": 25
+   },
+   "rank": 5
+  },
+  {
+   "slug": "les_karellis",
+   "label": "Les Karellis",
+   "country": "FR",
+   "area": "Maurienne",
+   "lat": 45.21602,
+   "lon": 6.39973,
+   "top_m": 2484,
+   "base_m": 1550,
+   "km": 45.0,
+   "lifts": 14,
+   "opens": "2026-12-19",
+   "pass_day_eur": 36.0,
+   "pass_day_walkup": 36.0,
+   "pass_day_multi_eur": 31.83,
+   "pass_multi": {
+    "days": 6,
+    "price": 191.0,
+    "ccy": "EUR",
+    "per_day": 31.83,
+    "estimated": false,
+    "note": "6-day adult pass, season 2026-27 (19 Dec 2026-10 Apr 2027)",
+    "src": "https://www.leskarellis.com/fr/tarifs-2026-2027-sans-lien"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 36.0,
+    "regular": 36.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult day pass",
+   "pass_src": "https://www.karellis.com",
+   "night_eur": 50.0,
+   "food_day_eur": 40.0,
+   "stay_src": "estimate: Karellis apartments (holiday week), plat du jour ~16 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 50,
+    "start": {
+     "cm": 55,
+     "p20": 50,
+     "p50": 55,
+     "p80": 65,
+     "p_ge50": 0.91,
+     "basis": "ensemble+climatology",
+     "normal_cm": 75,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 55
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 18,
+       "p50_cm": 55
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 191,
+    "hotel_eur": 350,
+    "food_eur": 280,
+    "total_eur": 821,
+    "room_night_eur": 100,
+    "family4_pass_eur": 668,
+    "family4_hotel_eur": 1050,
+    "family4_food_eur": 980,
+    "family4_total_eur": 2698,
+    "family4_per_person_eur": 674,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 216,
+    "party_total_eur": 821,
+    "left_eur": 179,
+    "need_eur": 0,
+    "fits": true
+   },
+   "tiers": {
+    "pass": "LOW",
+    "hotel": "LOW",
+    "pistes": "LOW",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 1.73,
+   "pros": [
+    "6-day pass 191 EUR",
+    "cheap places to stay"
+   ],
+   "cons": [
+    "only 45 km of pistes",
+    "~55 cm at the start"
+   ],
+   "score": 54.9,
+   "score_parts": {
+    "MONEY": 95,
+    "SNOW": 15
    },
    "rank": 6
   },
@@ -670,23 +706,23 @@
     "now_cm": 65,
     "start": {
      "cm": 75,
-     "p20": 65,
+     "p20": 70,
      "p50": 75,
-     "p80": 85,
+     "p80": 90,
      "p_ge50": 0.99,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 4,
-       "p50_cm": 75
+       "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 20,
        "p50_cm": 75
       }
      },
@@ -698,6 +734,12 @@
     "hotel_eur": 490,
     "food_eur": 280,
     "total_eur": 1081,
+    "room_night_eur": 140,
+    "family4_pass_eur": 1089,
+    "family4_hotel_eur": 1470,
+    "family4_food_eur": 980,
+    "family4_total_eur": 3539,
+    "family4_per_person_eur": 885,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 336,
     "party_total_eur": 1081,
@@ -719,10 +761,10 @@
     "1,081 EUR per person",
     "~75 cm at the start"
    ],
-   "score": 53.4,
+   "score": 54.3,
    "score_parts": {
     "MONEY": 74,
-    "SNOW": 33
+    "SNOW": 35
    },
    "rank": 7
   },
@@ -768,25 +810,25 @@
    "snow": {
     "now_cm": 135,
     "start": {
-     "cm": 145,
+     "cm": 140,
      "p20": 135,
-     "p50": 145,
-     "p80": 160,
+     "p50": 140,
+     "p80": 155,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 150,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 3,
        "p50_cm": 145
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 24,
-       "p50_cm": 145
+       "snowfall_p50_cm": 17,
+       "p50_cm": 140
       }
      },
      "winters": 46
@@ -797,6 +839,12 @@
     "hotel_eur": 1190,
     "food_eur": 420,
     "total_eur": 1978,
+    "room_night_eur": 340,
+    "family4_pass_eur": 1286,
+    "family4_hotel_eur": 3570,
+    "family4_food_eur": 1470,
+    "family4_total_eur": 6326,
+    "family4_per_person_eur": 1582,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 441,
     "party_total_eur": 1978,
@@ -810,9 +858,9 @@
     "pistes": "HIGH",
     "snow": "HIGH"
    },
-   "value_cm_per_eur": 2.37,
+   "value_cm_per_eur": 2.29,
    "pros": [
-    "~145 cm at the start",
+    "~140 cm at the start",
     "141 km of pistes",
     "skiing up to 3221 m"
    ],
@@ -873,21 +921,21 @@
      "cm": 75,
      "p20": 70,
      "p50": 75,
-     "p80": 90,
+     "p80": 95,
      "p_ge50": 0.99,
      "basis": "ensemble+climatology",
      "normal_cm": 160,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 16,
-       "p50_cm": 85
+       "horizon_days": 13,
+       "snowfall_p50_cm": 12,
+       "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 17,
+       "snowfall_p50_cm": 15,
        "p50_cm": 75
       }
      },
@@ -899,6 +947,12 @@
     "hotel_eur": 560,
     "food_eur": 315,
     "total_eur": 1260,
+    "room_night_eur": 160,
+    "family4_pass_eur": 1348,
+    "family4_hotel_eur": 1680,
+    "family4_food_eur": 1102,
+    "family4_total_eur": 4130,
+    "family4_per_person_eur": 1032,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 453,
     "party_total_eur": 1260,
@@ -920,10 +974,10 @@
     "1,260 EUR per person",
     "~75 cm at the start"
    ],
-   "score": 46.1,
+   "score": 46.9,
    "score_parts": {
     "MONEY": 59,
-    "SNOW": 33
+    "SNOW": 35
    },
    "rank": 9
   },
@@ -939,9 +993,9 @@
    "km": 17.0,
    "lifts": 7,
    "opens": "2026-12-12",
-   "pass_day_eur": 70.98,
-   "pass_day_walkup": 70.98,
-   "pass_day_multi_eur": 60.34,
+   "pass_day_eur": 71.01,
+   "pass_day_walkup": 71.01,
+   "pass_day_multi_eur": 60.36,
    "pass_multi": {
     "days": 6,
     "price": 331.5,
@@ -959,8 +1013,8 @@
    "pass_period": "holiday",
    "pass_note": "adult day pass CHF 65",
    "pass_src": "https://www.ovronnaz.ch",
-   "night_eur": 101.56,
-   "food_day_eur": 62.25,
+   "night_eur": 101.61,
+   "food_day_eur": 62.27,
    "stay_src": "estimate: CHF 180-220 doubles; menu CHF 24, pasta CHF 18",
    "estimates": [
     "night_eur",
@@ -973,21 +1027,21 @@
      "cm": 75,
      "p20": 70,
      "p50": 75,
-     "p80": 85,
+     "p80": 90,
      "p_ge50": 0.99,
      "basis": "ensemble+climatology",
      "normal_cm": 70,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 7,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 6,
        "p50_cm": 75
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 27,
+       "snowfall_p50_cm": 22,
        "p50_cm": 75
       }
      },
@@ -999,6 +1053,12 @@
     "hotel_eur": 711,
     "food_eur": 436,
     "total_eur": 1509,
+    "room_night_eur": 203,
+    "family4_pass_eur": 1268,
+    "family4_hotel_eur": 2134,
+    "family4_food_eur": 1526,
+    "family4_total_eur": 4928,
+    "family4_per_person_eur": 1232,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 426,
     "party_total_eur": 1509,
@@ -1021,10 +1081,10 @@
     "only 17 km of pistes",
     "~75 cm at the start"
    ],
-   "score": 35.9,
+   "score": 36.7,
    "score_parts": {
     "MONEY": 38,
-    "SNOW": 33
+    "SNOW": 35
    },
    "rank": 10
   },
@@ -1075,20 +1135,20 @@
      "p20": 40,
      "p50": 45,
      "p80": 55,
-     "p_ge50": 0.37,
+     "p_ge50": 0.29,
      "basis": "ensemble+climatology",
      "normal_cm": 50,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 23,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 16,
        "p50_cm": 50
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 15,
+       "snowfall_p50_cm": 16,
        "p50_cm": 45
       }
      },
@@ -1100,6 +1160,12 @@
     "hotel_eur": 490,
     "food_eur": 336,
     "total_eur": 1178,
+    "room_night_eur": 140,
+    "family4_pass_eur": 1232,
+    "family4_hotel_eur": 1470,
+    "family4_food_eur": 1176,
+    "family4_total_eur": 3878,
+    "family4_per_person_eur": 970,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 414,
     "party_total_eur": 1178,
@@ -1122,7 +1188,7 @@
     "only 38 km of pistes",
     "~45 cm at the start"
    ],
-   "score": 35.2,
+   "score": 35.3,
    "score_parts": {
     "MONEY": 66,
     "SNOW": 5
@@ -1175,22 +1241,22 @@
      "cm": 40,
      "p20": 35,
      "p50": 40,
-     "p80": 55,
-     "p_ge50": 0.26,
+     "p80": 50,
+     "p_ge50": 0.2,
      "basis": "ensemble+climatology",
      "normal_cm": 70,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 26,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 18,
        "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 19,
-       "p50_cm": 40
+       "snowfall_p50_cm": 18,
+       "p50_cm": 35
       }
      },
      "winters": 46
@@ -1201,6 +1267,12 @@
     "hotel_eur": 525,
     "food_eur": 336,
     "total_eur": 1233,
+    "room_night_eur": 150,
+    "family4_pass_eur": 1301,
+    "family4_hotel_eur": 1575,
+    "family4_food_eur": 1176,
+    "family4_total_eur": 4052,
+    "family4_per_person_eur": 1013,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 437,
     "party_total_eur": 1233,
@@ -1238,7 +1310,7 @@
  },
  "explainer": "Snow at the start date = snow now at the resort + 40 % of the ensemble members' snowfall (ECMWF and GFS ensembles to their horizon) + the change the past winters show from that horizon to the date. Likely range = 20th-80th percentile of the scenarios. Prices: lift pass at the advance multi-day pass rate for trips of 3 ski days or more (walk-up day tickets cost more, shown as pass_walkup); night and food are estimates.",
  "notes": [
-  "night_eur and food_day_eur are estimates per person (sharing a room / apartment)",
+  "night_eur and food_day_eur are estimates per person (2 adults sharing 1 double room); room_night_eur is the estimated whole double room per night, and family4_* gives the full 2-adult + 2-child apartment total to book",
   "pass = advance multi-day pass rate x ski days for 3+ ski days (cost.pass_basis), else walk-up day tickets; cost.pass_walkup = what day tickets would cost",
   "budget_eur is the whole party's budget; left_eur compares it with party_total_eur"
  ],

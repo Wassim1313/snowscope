@@ -10,7 +10,7 @@
  "budget_eur": 1000.0,
  "currency": "EUR",
  "fx": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "source": "frankfurter.app",
   "rate": null
  },
@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-11-30",
+ "snow_day0": "2026-12-01",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -76,7 +76,7 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 0,
        "p50_cm": 0
       },
@@ -95,6 +95,12 @@
     "hotel_eur": 162,
     "food_eur": 97,
     "total_eur": 330,
+    "room_night_eur": 46,
+    "family4_pass_eur": 248,
+    "family4_hotel_eur": 486,
+    "family4_food_eur": 340,
+    "family4_total_eur": 1074,
+    "family4_per_person_eur": 268,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 83,
     "party_total_eur": 330,
@@ -178,7 +184,7 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 0,
        "p50_cm": 0
       },
@@ -197,6 +203,12 @@
     "hotel_eur": 194,
     "food_eur": 130,
     "total_eur": 395,
+    "room_night_eur": 56,
+    "family4_pass_eur": 248,
+    "family4_hotel_eur": 583,
+    "family4_food_eur": 454,
+    "family4_total_eur": 1285,
+    "family4_per_person_eur": 321,
     "pass_basis": "advance 6-day pass (estimate)",
     "pass_walkup": 81,
     "party_total_eur": 395,
@@ -236,7 +248,7 @@
  },
  "explainer": "Snow at the start date = snow now at the resort + 40 % of the ensemble members' snowfall (ECMWF and GFS ensembles to their horizon) + the change the past winters show from that horizon to the date. Likely range = 20th-80th percentile of the scenarios. Prices: lift pass at the advance multi-day pass rate for trips of 3 ski days or more (walk-up day tickets cost more, shown as pass_walkup); night and food are estimates.",
  "notes": [
-  "night_eur and food_day_eur are estimates per person (sharing a room / apartment)",
+  "night_eur and food_day_eur are estimates per person (2 adults sharing 1 double room); room_night_eur is the estimated whole double room per night, and family4_* gives the full 2-adult + 2-child apartment total to book",
   "pass = advance multi-day pass rate x ski days for 3+ ski days (cost.pass_basis), else walk-up day tickets; cost.pass_walkup = what day tickets would cost",
   "budget_eur is the whole party's budget; left_eur compares it with party_total_eur"
  ],
