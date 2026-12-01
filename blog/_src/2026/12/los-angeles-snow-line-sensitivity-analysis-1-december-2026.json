@@ -1,0 +1,923 @@
+{
+ "id": "feature-los-angeles-snow-line-sensitivity-analysis-1-december-2026",
+ "slug": "los-angeles-snow-line-sensitivity-analysis-1-december-2026",
+ "date": "2026-12-01",
+ "published_utc": "2026-12-01T11:47:44Z",
+ "updated_utc": "2026-12-01T11:47:44Z",
+ "region": "US_WEST",
+ "angle": "guide_feature_climate",
+ "category": "guide",
+ "draft": false,
+ "kind": "climate",
+ "resort_class": "major",
+ "structure": "sensitivity_analysis",
+ "score": 90,
+ "tags": [
+  "snow line",
+  "california",
+  "flood",
+  "climate",
+  "snowpack"
+ ],
+ "facts": {
+  "kind": "climate",
+  "date": "2026-12-01",
+  "extra": {
+   "storm_meta": {
+    "wpc_risk_level": 4,
+    "wpc_risk_scale": 4,
+    "surface_low_mb": 999,
+    "upper_low_dam": 550,
+    "core_dist_mi_mon": 1200,
+    "core_dist_mi_tue": 400,
+    "low_sw_klax_mi": 200,
+    "upper_sw_klax_mi": 370,
+    "pwat_in_lox": 1.2,
+    "pwat_in_sgx": 1.25,
+    "pwat_pctile": 99,
+    "la_coast_rain_lo_in": 2,
+    "la_coast_rain_hi_in": 4,
+    "ec_mean_in": 4,
+    "mtn_rain_lo_in": 4,
+    "mtn_rain_hi_in": 8,
+    "sb_slopes_lo_in": 6,
+    "sb_slopes_hi_in": 10,
+    "desert_rain_lo_in": 1,
+    "desert_rain_hi_in": 2,
+    "rate_common_lo": 0.5,
+    "rate_common_hi": 1.0,
+    "rate_watch_lo": 0.75,
+    "rate_watch_hi": 1.5,
+    "rate_peak_hi": 2.0,
+    "wind_mtn_gust_mph": 60,
+    "wind_valley_gust_mph": 40,
+    "wind_coast_gust_mph": 45,
+    "wind_coast_hi_mph": 50,
+    "tstorm_lo_pct": 15,
+    "tstorm_hi_pct": 40,
+    "nws_snow_level_base_ft": 7000,
+    "nws_snow_level_hi_ft": 8000,
+    "watch_start_pst": 1,
+    "watch_end_pst": 10,
+    "peak_start_pst": 4,
+    "peak_end_pst": 4
+   },
+   "hypsometry": {
+    "mask_ft": 2000,
+    "mask_m": 610,
+    "gal_per_in_sqmi_m": 17.38,
+    "af_per_in_sqmi": 53.3,
+    "gal_per_in_sqmi": 17378742,
+    "sg_total_sqmi": 809,
+    "sg_total_km2": 2095,
+    "sb_total_sqmi": 909,
+    "sb_total_km2": 2354,
+    "comb_total_sqmi": 1718,
+    "comb_total_km2": 4449,
+    "sg_bands": [
+     {
+      "ft": 3000,
+      "m": 914,
+      "below_pct": 17.4,
+      "below_sqmi": 141,
+      "above_pct": 82.6,
+      "above_sqmi": 668
+     },
+     {
+      "ft": 4000,
+      "m": 1219,
+      "below_pct": 43.1,
+      "below_sqmi": 348,
+      "above_pct": 56.9,
+      "above_sqmi": 460
+     },
+     {
+      "ft": 5000,
+      "m": 1524,
+      "below_pct": 69.7,
+      "below_sqmi": 563,
+      "above_pct": 30.3,
+      "above_sqmi": 245
+     },
+     {
+      "ft": 6000,
+      "m": 1829,
+      "below_pct": 84.7,
+      "below_sqmi": 685,
+      "above_pct": 15.3,
+      "above_sqmi": 123
+     },
+     {
+      "ft": 7000,
+      "m": 2134,
+      "below_pct": 93.6,
+      "below_sqmi": 757,
+      "above_pct": 6.4,
+      "above_sqmi": 52
+     },
+     {
+      "ft": 7500,
+      "m": 2286,
+      "below_pct": 96.5,
+      "below_sqmi": 780,
+      "above_pct": 3.5,
+      "above_sqmi": 28
+     },
+     {
+      "ft": 8000,
+      "m": 2438,
+      "below_pct": 98.3,
+      "below_sqmi": 795,
+      "above_pct": 1.7,
+      "above_sqmi": 14
+     },
+     {
+      "ft": 8500,
+      "m": 2591,
+      "below_pct": 99.3,
+      "below_sqmi": 803,
+      "above_pct": 0.7,
+      "above_sqmi": 5
+     },
+     {
+      "ft": 9000,
+      "m": 2743,
+      "below_pct": 99.8,
+      "below_sqmi": 807,
+      "above_pct": 0.2,
+      "above_sqmi": 2
+     },
+     {
+      "ft": 10000,
+      "m": 3048,
+      "below_pct": 100.0,
+      "below_sqmi": 809,
+      "above_pct": 0.0,
+      "above_sqmi": 0
+     }
+    ],
+    "sb_bands": [
+     {
+      "ft": 3000,
+      "m": 914,
+      "below_pct": 7.3,
+      "below_sqmi": 66,
+      "above_pct": 92.7,
+      "above_sqmi": 843
+     },
+     {
+      "ft": 4000,
+      "m": 1219,
+      "below_pct": 25.2,
+      "below_sqmi": 229,
+      "above_pct": 74.8,
+      "above_sqmi": 680
+     },
+     {
+      "ft": 5000,
+      "m": 1524,
+      "below_pct": 43.1,
+      "below_sqmi": 392,
+      "above_pct": 56.9,
+      "above_sqmi": 517
+     },
+     {
+      "ft": 6000,
+      "m": 1829,
+      "below_pct": 59.1,
+      "below_sqmi": 537,
+      "above_pct": 40.9,
+      "above_sqmi": 372
+     },
+     {
+      "ft": 7000,
+      "m": 2134,
+      "below_pct": 76.3,
+      "below_sqmi": 694,
+      "above_pct": 23.7,
+      "above_sqmi": 215
+     },
+     {
+      "ft": 7500,
+      "m": 2286,
+      "below_pct": 85.4,
+      "below_sqmi": 777,
+      "above_pct": 14.6,
+      "above_sqmi": 132
+     },
+     {
+      "ft": 8000,
+      "m": 2438,
+      "below_pct": 91.9,
+      "below_sqmi": 835,
+      "above_pct": 8.1,
+      "above_sqmi": 74
+     },
+     {
+      "ft": 8500,
+      "m": 2591,
+      "below_pct": 95.3,
+      "below_sqmi": 866,
+      "above_pct": 4.7,
+      "above_sqmi": 43
+     },
+     {
+      "ft": 9000,
+      "m": 2743,
+      "below_pct": 97.2,
+      "below_sqmi": 883,
+      "above_pct": 2.8,
+      "above_sqmi": 26
+     },
+     {
+      "ft": 10000,
+      "m": 3048,
+      "below_pct": 99.2,
+      "below_sqmi": 902,
+      "above_pct": 0.8,
+      "above_sqmi": 7
+     }
+    ],
+    "shift_5k_to_9k": {
+     "sg_sqmi": 243,
+     "sb_sqmi": 491,
+     "comb_sqmi": 734,
+     "comb_km2": 1901,
+     "sg_5k_to_7k_sqmi": 193,
+     "sb_5k_to_7k_sqmi": 302,
+     "sg_7k_to_9k_sqmi": 50,
+     "sb_7k_to_9k_sqmi": 189,
+     "sg_5k_to_6k_sqmi": 122,
+     "sb_5k_to_6k_sqmi": 145,
+     "sg_5k_to_8k_sqmi": 231,
+     "sb_5k_to_8k_sqmi": 443,
+     "sg_step_6to7_sqmi": 71,
+     "sg_step_7to8_sqmi": 38,
+     "sg_step_8to9_sqmi": 12,
+     "sb_step_6to7_sqmi": 157,
+     "sb_step_7to8_sqmi": 141,
+     "sb_step_8to9_sqmi": 48,
+     "sg_step_6to7_bgal": 7.4,
+     "sg_step_7to8_bgal": 4.0,
+     "sg_step_8to9_bgal": 1.3,
+     "sb_step_6to7_bgal": 16.4,
+     "sb_step_7to8_bgal": 14.7,
+     "sb_step_8to9_bgal": 5.0,
+     "sg_7k_share_pct": 79,
+     "highways": [
+      "Highway 2",
+      "Highway 18",
+      "Highway 38",
+      "Highway 330"
+     ],
+     "sg_ratio_7k_sb_over_sg": 4.1,
+     "sb_pct_7k": 23.7,
+     "sg_pct_7k": 6.4,
+     "at_6in_sg_bgal": 25.3,
+     "at_6in_sg_af": 77800,
+     "at_6in_sb_bgal": 51.2,
+     "at_6in_sb_af": 157100,
+     "at_6in_comb_bgal": 76.5,
+     "at_6in_comb_af": 234900,
+     "at_6in_6k_sg_bgal": 12.7,
+     "at_6in_6k_sb_bgal": 15.1,
+     "at_6in_6k_tot_bgal": 27.8,
+     "at_6in_7k_sg_bgal": 20.1,
+     "at_6in_7k_sb_bgal": 31.5,
+     "at_6in_7k_tot_bgal": 51.6,
+     "at_6in_8k_sg_bgal": 24.1,
+     "at_6in_8k_sb_bgal": 46.2,
+     "at_6in_8k_tot_bgal": 70.3,
+     "at_4in_sg_bgal": 16.9,
+     "at_8in_sg_bgal": 33.8,
+     "at_6in_per_1k_5to6_comb_bgal": 27.8,
+     "at_6in_per_1k_6to7_comb_bgal": 23.8,
+     "at_6in_per_1k_7to8_comb_bgal": 18.7,
+     "at_6in_per_1k_8to9_comb_bgal": 6.2,
+     "olympic_pool_gal": 660000,
+     "pools_76b": 115900,
+     "sg_pools_25b": 38300,
+     "swe_ratio_lo_pct": 25,
+     "swe_ratio_hi_pct": 35,
+     "feb_melt_in_lo": 6,
+     "feb_melt_in_hi": 10
+    }
+   },
+   "nws_points": {
+    "downtown_la": {
+     "elev_ft": 377,
+     "qpf_in": 4.36,
+     "qpf_mm": 110.7,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7270,
+     "sl_hi_ft": 9212,
+     "peak12_mm": 72.2,
+     "peak12_in": 2.84
+    },
+    "altadena_eaton": {
+     "elev_ft": 1211,
+     "qpf_in": 6.92,
+     "qpf_mm": 175.8,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7139,
+     "sl_hi_ft": 9212,
+     "peak12_mm": 121.6,
+     "peak12_in": 4.79
+    },
+    "palisades": {
+     "elev_ft": 643,
+     "qpf_in": 6.11,
+     "qpf_mm": 155.2,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7297,
+     "sl_hi_ft": 9134,
+     "peak12_mm": 107.2,
+     "peak12_in": 4.22
+    },
+    "mt_wilson": {
+     "peak_ft": 5710,
+     "elev_ft": 5180,
+     "qpf_in": 7.78,
+     "qpf_mm": 197.6,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7113,
+     "sl_hi_ft": 9238,
+     "peak12_mm": 135.8,
+     "peak12_in": 5.35
+    },
+    "baldy_notch": {
+     "elev_ft": 7031,
+     "notch_ft": 7800,
+     "qpf_in": 10.34,
+     "qpf_mm": 262.6,
+     "snow_in": 0.2,
+     "snow_mm": 5.1,
+     "sl_lo_ft": 7189,
+     "sl_hi_ft": 9265,
+     "sl_peak_lo_ft": 8897,
+     "peak12_mm": 189.5,
+     "peak12_in": 7.46,
+     "peak12_share_pct": 72,
+     "c1_in": 0.16,
+     "c2_in": 1.16,
+     "c3_in": 3.22,
+     "c4_in": 4.24,
+     "c5_in": 1.28,
+     "c6_in": 0.21,
+     "c7_in": 0.02,
+     "c4_mm": 107.7,
+     "c6_mm": 5.3
+    },
+    "san_antonio": {
+     "peak_ft": 10064,
+     "elev_ft": 7818,
+     "qpf_in": 6.85,
+     "qpf_mm": 174.0,
+     "snow_in": 3.6,
+     "snow_mm": 91.4,
+     "sl_lo_ft": 7086,
+     "sl_hi_ft": 9238
+    },
+    "wrightwood": {
+     "elev_ft": 7402,
+     "qpf_in": 5.77,
+     "qpf_mm": 146.6,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7061,
+     "sl_hi_ft": 9134
+    },
+    "lake_arrowhead": {
+     "elev_ft": 5463,
+     "qpf_in": 6.57,
+     "qpf_mm": 166.9,
+     "snow_in": 0.0,
+     "sl_lo_ft": 7114,
+     "sl_hi_ft": 9291
+    },
+    "big_bear": {
+     "elev_ft": 7749,
+     "qpf_in": 2.27,
+     "qpf_mm": 57.7,
+     "snow_in": 0.5,
+     "snow_mm": 12.7,
+     "sl_lo_ft": 6959,
+     "sl_hi_ft": 9291,
+     "plateau_lo_ft": 6750,
+     "plateau_hi_ft": 8800
+    }
+   },
+   "snowscope_500m": {
+    "sg_nov30_area5_sqmi": 2.4,
+    "sg_nov30_pct": 0.3,
+    "sg_nov30_max_cm": 23,
+    "sg_nov30_max_in": 9.1,
+    "sb_nov30_area5_sqmi": 4.2,
+    "sb_nov30_pct": 0.5,
+    "sb_nov30_max_cm": 13,
+    "sb_nov30_max_in": 5.1,
+    "comb_nov30_area5_sqmi": 6.6,
+    "comb_nov30_pct": 0.4,
+    "sg_dec1_new2_sqmi": 10.1,
+    "sg_dec1_new2_pct": 1.2,
+    "sg_dec1_rain_sqmi": 799,
+    "sg_dec1_rain_pct": 98.8,
+    "sg_dec1_new10_sqmi": 3.8,
+    "sg_dec1_new10_pct": 0.5,
+    "sg_dec1_max_cm": 82,
+    "sg_dec1_max_in": 32.3,
+    "sb_dec1_new2_sqmi": 47.0,
+    "sb_dec1_new2_pct": 5.2,
+    "sb_dec1_rain_sqmi": 862,
+    "sb_dec1_rain_pct": 94.8,
+    "sb_dec1_new10_sqmi": 8.3,
+    "sb_dec1_new10_pct": 0.9,
+    "sb_dec1_max_cm": 20,
+    "sb_dec1_max_in": 7.9,
+    "comb_dec1_new2_sqmi": 57.1,
+    "comb_dec1_pct": 3.3,
+    "comb_dec1_rain_pct": 96.7,
+    "sg_dec2_new2_sqmi": 54.9,
+    "sg_dec2_mult": 5.4,
+    "sg_dec2_depth5_sqmi": 29.8,
+    "sg_dec2_max_depth_cm": 82,
+    "sg_dec2_max_depth_in": 32.3,
+    "sb_dec2_new2_sqmi": 282.1,
+    "sb_dec2_mult": 6.0,
+    "sb_dec2_depth5_sqmi": 128.0,
+    "sb_dec2_new10_sqmi": 129.2,
+    "sb_dec2_max_new_cm": 31,
+    "sb_dec2_max_new_in": 12.2,
+    "comb_dec2_new2_sqmi": 337.0,
+    "comb_dec2_mult": 5.9,
+    "sg_dec3_depth5_sqmi": 26.4,
+    "sb_dec3_depth5_sqmi": 95.3,
+    "comb_dec3_depth5_sqmi": 121.7,
+    "san_antonio_dec1_new_cm": 36,
+    "san_antonio_dec1_new_in": 14.2,
+    "san_antonio_dec2_depth_cm": 62,
+    "san_antonio_dec2_depth_in": 24.4,
+    "baden_powell_ft": 9406,
+    "baden_powell_dec1_new_cm": 12,
+    "baden_powell_dec1_new_in": 4.7,
+    "baden_powell_dec2_depth_cm": 34,
+    "baden_powell_dec2_depth_in": 13.4,
+    "san_gorgonio_ft": 11503,
+    "san_gorgonio_dec1_new_cm": 10,
+    "san_gorgonio_dec2_depth_cm": 29,
+    "san_gorgonio_dec2_depth_in": 11.4,
+    "baldy_top_dec2_new_cm": 16,
+    "baldy_top_dec2_new_in": 6.3,
+    "baldy_base_dec2_new_cm": 15,
+    "baldy_base_dec2_new_in": 5.9,
+    "mtn_high_dec2_new_cm": 5,
+    "snow_valley_dec2_new_cm": 10,
+    "snow_summit_dec2_new_cm": 13,
+    "bear_mtn_dec2_new_cm": 11,
+    "bear_mtn_dec2_depth_cm": 12,
+    "mammoth_nov30_depth_cm": 35,
+    "mammoth_nov30_depth_in": 13.8,
+    "mammoth_dec2_depth_cm": 39,
+    "mammoth_dec2_depth_in": 15.4,
+    "mammoth_dist_mi": 230
+   },
+   "resorts": {
+    "winters": 46,
+    "since": "1980-81",
+    "to": "2025-26",
+    "mt_baldy": {
+     "base_ft": 6476,
+     "base_m": 1974,
+     "mid_ft": 7520,
+     "mid_m": 2292,
+     "top_ft": 8566,
+     "top_m": 2611,
+     "n24_cm": 0.0,
+     "n48_mid_cm": 2.0,
+     "n48_top_cm": 3.1,
+     "n7d_base_cm": 2.0,
+     "n7d_mid_cm": 9.1,
+     "n7d_top_cm": 19.1,
+     "n7d_top_in": 7.5,
+     "fzl_min_m": 2150,
+     "fzl_min_ft": 7054,
+     "fzl_med_m": 2730,
+     "fzl_med_ft": 8957,
+     "fzl_peak_lo_ft": 8547,
+     "fzl_peak_hi_ft": 9925,
+     "fzl_peak_hi_m": 3025,
+     "fzl_max_m": 4095,
+     "fzl_max_ft": 13435,
+     "gust_kmh": 63.7,
+     "gust_mph": 39.6,
+     "hist_peak_cm": 60,
+     "hist_peak_in": 23.6,
+     "hist_days": 21,
+     "hist_first_day": 25
+    },
+    "mountain_high": {
+     "base_ft": 6588,
+     "base_m": 2008,
+     "mid_ft": 7385,
+     "mid_m": 2251,
+     "top_ft": 8182,
+     "top_m": 2494,
+     "n24_cm": 0.0,
+     "n48_top_cm": 9.8,
+     "n7d_top_cm": 17.9,
+     "n7d_top_in": 7.0,
+     "hist_peak_cm": 72,
+     "hist_peak_in": 28.3,
+     "hist_days": 21,
+     "hist_first_day": 21
+    },
+    "mount_waterman": {
+     "base_ft": 6959,
+     "base_m": 2121,
+     "top_ft": 7956,
+     "top_m": 2425,
+     "n24_cm": 0.0,
+     "n48_top_cm": 0.3,
+     "n7d_top_cm": 8.7,
+     "n7d_top_in": 3.4,
+     "hist_peak_cm": 53,
+     "hist_peak_in": 20.9,
+     "hist_days": 20,
+     "hist_first_day": 27
+    },
+    "snow_valley": {
+     "base_ft": 6726,
+     "base_m": 2050,
+     "top_ft": 7835,
+     "top_m": 2388,
+     "n24_cm": 0.0,
+     "n48_top_cm": 7.0,
+     "n7d_top_cm": 17.2,
+     "n7d_top_in": 6.8,
+     "hist_peak_cm": 62,
+     "hist_peak_in": 24.4,
+     "hist_days": 48,
+     "hist_first_day": 15
+    },
+    "snow_summit": {
+     "base_ft": 6962,
+     "base_m": 2122,
+     "top_ft": 8182,
+     "top_m": 2494,
+     "n24_cm": 0.0,
+     "n48_top_cm": 3.0,
+     "n7d_top_cm": 23.7,
+     "n7d_top_in": 9.3,
+     "hist_peak_cm": 74,
+     "hist_peak_in": 29.1,
+     "hist_days": 46,
+     "hist_first_day": 15
+    },
+    "bear_mountain": {
+     "base_ft": 7142,
+     "base_m": 2177,
+     "mid_ft": 7966,
+     "mid_m": 2428,
+     "top_ft": 8793,
+     "top_m": 2680,
+     "n24_cm": 0.0,
+     "n48_top_cm": 6.0,
+     "n7d_top_cm": 28.8,
+     "n7d_top_in": 11.3,
+     "fzl_max_m": 4155,
+     "fzl_max_ft": 13632,
+     "fzl_min_m": 2140,
+     "fzl_min_ft": 7021,
+     "gust_kmh": 82.1,
+     "gust_mph": 51.0,
+     "hist_peak_cm": 91,
+     "hist_peak_in": 35.8,
+     "hist_days": 54,
+     "hist_first_day": 15
+    },
+    "mammoth_mountain": {
+     "base_ft": 8061,
+     "base_m": 2457,
+     "mid_ft": 9541,
+     "mid_m": 2908,
+     "top_ft": 11024,
+     "top_m": 3360,
+     "n24_top_cm": 7.0,
+     "n48_top_cm": 13.8,
+     "n48_top_in": 5.4,
+     "n7d_top_cm": 30.4,
+     "n7d_top_in": 12.0,
+     "fzl_med_m": 2258,
+     "fzl_med_ft": 7406,
+     "fzl_min_m": 1670,
+     "fzl_min_ft": 5479,
+     "fzl_diff_ft": 1550,
+     "fzl_diff_m": 472,
+     "hist_peak_cm": 276,
+     "hist_peak_in": 108.7,
+     "hist_days": 216,
+     "hist_first_day": 13,
+     "nov_p50_cm": 22,
+     "dec_p50_cm": 90,
+     "feb_p50_cm": 196
+    }
+   },
+   "dates": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07"
+   ]
+  }
+ },
+ "ref_numbers": [],
+ "media": [
+  {
+   "id": "map",
+   "kind": "snow_map",
+   "file": "blog/media/2026/12/los-angeles-snow-line-sensitivity-analysis-1-december-2026/transverse_sensitivity.webp",
+   "thumb": "blog/media/2026/12/los-angeles-snow-line-sensitivity-analysis-1-december-2026/transverse_sensitivity_t.webp",
+   "w": 1200,
+   "h": 630,
+   "after": 0
+  },
+  {
+   "id": "chart",
+   "kind": "svg",
+   "svg": {
+    "en": "<svg class=\"chart\" viewBox=\"0 0 640 272\" role=\"img\" aria-label=\"Extra liquid runoff in billion gallons compared to a 5,000-foot cold storm across San Gabriel and San Bernardino Mountains\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"16\" y=\"23\" font-size=\"14\" font-weight=\"700\" fill=\"#0B1220\">Extra Liquid Runoff vs. a 5,000-ft Cold Storm (at 6 in mountain rain)</text><rect x=\"16\" y=\"34\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#D63E36\"/><text x=\"34\" y=\"45\" font-size=\"11.5\" fill=\"#364152\">San Gabriel Mtns (LA County)</text><rect x=\"215\" y=\"34\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#E89A2E\"/><text x=\"233\" y=\"45\" font-size=\"11.5\" fill=\"#364152\">San Bernardino Mtns (Inland Empire)</text><text x=\"142\" y=\"86\" text-anchor=\"end\" font-size=\"12\" font-weight=\"500\" fill=\"#0B1220\">6,000 ft</text><rect x=\"152\" y=\"68\" width=\"58.1\" height=\"26\" rx=\"3\" fill=\"#D63E36\"/><rect x=\"210.1\" y=\"68\" width=\"69.1\" height=\"26\" rx=\"3\" fill=\"#E89A2E\"/><text x=\"181.0\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#FFFFFF\">12.7B</text><text x=\"244.6\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0B1220\">15.1B</text><text x=\"287.1\" y=\"86\" font-size=\"12\" font-weight=\"700\" fill=\"#0B1220\">+27.8B gal</text><text x=\"142\" y=\"131\" text-anchor=\"end\" font-size=\"12\" font-weight=\"500\" fill=\"#0B1220\">7,000 ft</text><rect x=\"152\" y=\"113\" width=\"91.9\" height=\"26\" rx=\"3\" fill=\"#D63E36\"/><rect x=\"243.9\" y=\"113\" width=\"144.1\" height=\"26\" rx=\"3\" fill=\"#E89A2E\"/><text x=\"198.0\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#FFFFFF\">20.1B</text><text x=\"315.9\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0B1220\">31.5B</text><text x=\"396.0\" y=\"131\" font-size=\"12\" font-weight=\"700\" fill=\"#0B1220\">+51.6B gal</text><text x=\"142\" y=\"176\" text-anchor=\"end\" font-size=\"12\" font-weight=\"500\" fill=\"#0B1220\">8,000 ft</text><rect x=\"152\" y=\"158\" width=\"110.2\" height=\"26\" rx=\"3\" fill=\"#D63E36\"/><rect x=\"262.2\" y=\"158\" width=\"211.3\" height=\"26\" rx=\"3\" fill=\"#E89A2E\"/><text x=\"207.1\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#FFFFFF\">24.1B</text><text x=\"367.9\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0B1220\">46.2B</text><text x=\"481.5\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#0B1220\">+70.3B gal</text><text x=\"142\" y=\"221\" text-anchor=\"end\" font-size=\"12\" font-weight=\"700\" fill=\"#0B1220\">9,000 ft (Tue peak)</text><rect x=\"152\" y=\"203\" width=\"115.7\" height=\"26\" rx=\"3\" fill=\"#D63E36\"/><rect x=\"267.7\" y=\"203\" width=\"234.1\" height=\"26\" rx=\"3\" fill=\"#E89A2E\"/><text x=\"209.9\" y=\"220\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#FFFFFF\">25.3B</text><text x=\"384.8\" y=\"220\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0B1220\">51.2B</text><text x=\"509.8\" y=\"221\" font-size=\"12\" font-weight=\"700\" fill=\"#0B1220\">+76.5B gal</text><text x=\"16\" y=\"260\" font-size=\"10.5\" fill=\"#5A6577\">At 9,000 ft, 734 sq mi across both ranges shifts from snowpack storage to immediate liquid runoff (+235,000 acre-feet).</text></svg>"
+   },
+   "after": 1
+  }
+ ],
+ "docs": {
+  "en": {
+   "title": "What every 1,000 feet of snow line costs Los Angeles: analyzing Monday's storm numbers",
+   "description": "Breaking down the numbers from Monday's LA flood reports: why the San Gabriels lose their snow buffer between 5,000 and 7,000 ft, why the San Bernardinos hold 4x longer, and what happens if this storm hits in February.",
+   "lede": "In our two storm reports published Monday, 30 November, SnowScope documented two stark figures ahead of Tuesday's High Risk atmospheric river: 99.8% of the San Gabriel Mountains drains as liquid rain at a 9,000-foot snow line, and Mt. Baldy Notch faces 10.34 inches of rain against just 0.2 inches of snow. Stepping back to analyze those published numbers reveals an even more striking physical pattern — the runoff penalty is not linear. Each 1,000-foot climb in freezing level hits Los Angeles and the Inland Empire at completely different elevations, and the timing on December 1 spared the region from an even worse mid-winter hazard.",
+   "sections": [
+    {
+     "h": "Revisiting Monday's numbers: where the real elevation cliff sits",
+     "p": [
+      "Monday's [San Gabriel watershed analysis](https://snowscope.app/blog/en/2026/11/los-angeles-flood-high-snow-line-san-gabriel-mountains-30-november-2026.html) compared two endpoints: a cold 5,000-foot storm and Tuesday's 9,000-foot warm atmospheric river. Breaking that 4,000-foot span into individual 1,000-foot steps exposes where Los Angeles actually loses its mountain snow brake — and why a moderately warm storm at 7,000 ft is almost as dangerous for LA County as an extreme 9,000-foot storm.",
+      "In the San Gabriel Mountains (809 sq mi above 2,000 ft), 245 sq mi sits above 5,000 ft. Moving the snow line from 5,000 ft to 6,000 ft flips 122 sq mi from snowpack into liquid rain — exactly half of the entire range's cold-storm snow zone in a single 1,000-foot jump, unlocking 12.7 billion extra gallons at 6 inches of rain. Moving from 6,000 ft to 7,000 ft flips another 71 sq mi (+7.4 billion gallons). By the time the snow line reaches 7,000 ft, the San Gabriels have already surrendered 193 of their 243 lost square miles — 79% of the total runoff surge. Above 7,000 ft, only 52 sq mi (6.4%) of the San Gabriels even exists, tapering to 14 sq mi above 8,000 ft and just 2 sq mi above 9,000 ft."
+     ]
+    },
+    {
+     "h": "Why the San Bernardinos hold 4.1x more snow territory at 7,000 feet — until 9,000 feet breaks them too",
+     "p": [
+      "Just across Cajon Pass, the San Bernardino Mountains behave like a completely different hydrological machine because of the broad Big Bear plateau (6,750 to 8,800 ft) and the sprawling San Gorgonio massif (11,503 ft). Above 2,000 ft, the range spans 909 sq mi, with 517 sq mi (56.9%) rising above 5,000 ft.",
+      "When a storm's snow line sits at 7,000 ft — the threshold where the San Gabriels have virtually collapsed to 6.4% snow — the San Bernardinos still keep 215 sq mi (23.7%) in snow, more than 4.1 times as much high-elevation snowpack area as the San Gabriels. That plateau acts as a massive second line of defense during ordinary Southern California winter storms. Between 7,000 ft and 8,000 ft, however, the San Bernardinos lose 141 sq mi in a single 1,000-foot step (+14.7 billion gallons at 6 inches of rain), and pushing from 8,000 ft to Tuesday's 9,000-foot peak strips another 48 sq mi (+5.0 billion gallons). That is why NWS San Diego warned of 6 to 10 inches of rain and flash flooding on the San Bernardino coastal slopes: only an extreme 99th-percentile warm plume like December 1's atmospheric river pushes high enough to erase BOTH ranges' elevation buffers at the same time."
+     ]
+    },
+    {
+     "h": "Testing Monday's timing trap across rainfall scenarios",
+     "p": [
+      "Our second Monday report on [Mt. Baldy's 10.3-inch timing trap](https://snowscope.app/blog/en/2026/11/mt-baldy-big-bear-rain-not-snow-los-angeles-storm-30-november-2026.html) showed that 72% of Baldy Notch's rainfall (7.46 inches) arrives in a 12-hour pulse while freezing levels stay trapped between 8,547 and 9,925 ft. That sensitivity cuts across different rainfall totals too. Even if mountain averages across the San Gabriels verify on the lower end of the NWS 4 to 8 inch range (4 inches), the 5,000-to-9,000-foot snow-line jump still adds 16.9 billion gallons of liquid runoff directly above LA County. If windward slopes average 8 inches — still below Mt. Baldy Notch's 10.34-inch point forecast — the snow-line shift adds 33.8 billion gallons off the San Gabriels alone.",
+      "Equally critical for flood engineers is runoff speed. Snow absorbs intense 0.75 to 1.50 inch-per-hour bursts like foam, releasing water slowly over weeks. Liquid rain falling on steep granite slopes and fresh wildfire scars like Eaton Canyon (6.92 in forecast) and Pacific Palisades (6.11 in forecast) concentrates into debris flows and flash floods within 20 to 60 minutes. Every 1,000 feet the snow line drops pulls tens of thousands of acres out of that fast-runoff zone."
+     ]
+    },
+    {
+     "h": "The February thought experiment: why December 1 avoided a rain-on-snow multiplier",
+     "p": [
+      "One crucial question follows directly from Monday's finding that Southern California entered this storm with bare mountains (just 6.6 sq mi across both ranges holding at least 2 inches of snow on November 30): what happens if an identical 9,000-foot atmospheric river strikes Los Angeles in late February instead of December 1?",
+      "SnowScope's 46-winter history (1980-81 to 2025-26) provides the scale. By mid-to-late winter, upper slopes at Mt. Baldy (8,566 ft) reach a median seasonal peak of 24 in (60 cm), Mountain High (8,182 ft) reaches 28 in (72 cm), and Bear Mountain (8,793 ft) reaches 36 in (91 cm). A mature Southern California snowpack holds roughly 25% to 35% liquid water equivalent — meaning 24 to 36 inches of dense mountain snow stores 6 to 10 inches of liquid water sitting on top of the slopes. When 60 mph warm southerly winds and 1.25-inch precipitable-water air slam a ripe February snowpack, condensation and rain melt can add several inches of extra snowmelt directly on top of the incoming rainfall.",
+      "On December 1, Los Angeles faces an intense, life-threatening pure-rain flood precisely because the mountains are warm and bare. But by tracking the snow line at 500-meter resolution, forecasters and emergency managers can see both risks clearly: early-season warm storms strip away the frozen sponge across 734 sq mi, while late-winter warm storms over an established snowpack add a meltwater surge on top."
+     ]
+    }
+   ],
+   "advice": [
+    "Watch the 6,000–7,000 ft snow-line threshold for LA County storms: crossing 7,000 ft already turns 93.6% of the San Gabriel Mountains into liquid runoff.",
+    "For Inland Empire and Santa Ana River watersheds, the critical collapse happens higher, between 7,000 and 9,000 ft, where 189 sq mi of the San Bernardino plateau switches from snow to rain.",
+    "Later in the 2026–27 winter, track existing snowpack depth above 7,000 ft before any warm Pacific storm arrives — bare slopes avoid snowmelt addition, while deep January–March snowpacks introduce rain-on-snow flood risk."
+   ],
+   "captions": {
+    "map": "Elevation belts in the San Gabriel versus San Bernardino Mountains: 5,000–7,000 ft (gold), 7,000–9,000 ft (magenta), and above 9,000 ft (blue).",
+    "chart": "Cumulative extra liquid runoff (billions of US gallons at 6 inches of mountain rain) unlocked at each 1,000-foot snow-line step above a 5,000-foot cold storm."
+   },
+   "method": "Catchment elevation sensitivity and snow footprints: SnowScope terrain and 500 m snow grids (30 November 2026 run). 46-winter snowpack baselines: SnowScope history from 1980-81 to 2025-26 at resort summit elevations. Runoff volume conversion uses the exact hydrological factor of 17.38 million US gallons (53.3 acre-feet) per inch of rain per square mile. Storm rainfall forecasts and flood warnings: National Weather Service Los Angeles/Oxnard, NWS San Diego, and NOAA Weather Prediction Center.",
+   "references": [
+    {
+     "text": "National Weather Service Los Angeles/Oxnard (LOX): Flood Watch and Area Forecast Discussion, 30 November 2026",
+     "url": "https://www.weather.gov/lox/"
+    },
+    {
+     "text": "National Weather Service San Diego (SGX): Flood Watch and Area Forecast Discussion, 30 November 2026",
+     "url": "https://www.weather.gov/sgx/"
+    },
+    {
+     "text": "NOAA Weather Prediction Center (WPC): Day 2 Excessive Rainfall Outlook (Level 4 of 4 High Risk for 1 December 2026)",
+     "url": "https://www.wpc.ncep.noaa.gov/qpf/ero.php"
+    },
+    {
+     "text": "National Weather Service digital gridpoint forecasts (QPF and snow level), retrieved 30 November 2026",
+     "url": "https://api.weather.gov/"
+    }
+   ],
+   "links": [
+    {
+     "text": "Monday Report #1: Why 99.8% of the mountains above LA drain Tuesday's storm as floodwater",
+     "url": "https://snowscope.app/blog/en/2026/11/los-angeles-flood-high-snow-line-san-gabriel-mountains-30-november-2026.html"
+    },
+    {
+     "text": "Monday Report #2: 10.3 inches of rain at Mt. Baldy, 0.2 inches of snow — the timing trap",
+     "url": "https://snowscope.app/blog/en/2026/11/mt-baldy-big-bear-rain-not-snow-los-angeles-storm-30-november-2026.html"
+    },
+    {
+     "text": "Explore live US West freezing levels and 500 m snow maps on SnowScope",
+     "url": "https://snowscope.app/#@34.22,-117.35,9"
+    }
+   ]
+  }
+ },
+ "writers": {
+  "en": {
+   "writer": "hand (LA flood & snowpack series, 30 Nov 2026)"
+  }
+ },
+ "words_en": 922,
+ "indexable": true,
+ "main": {
+  "slug": null,
+  "name": "Transverse Ranges (LA & Inland Empire)",
+  "lat": 34.23,
+  "lon": -117.35
+ },
+ "places": [
+  {
+   "name": "San Gabriel Mountains",
+   "lat": 34.272,
+   "lon": -117.61
+  },
+  {
+   "name": "San Bernardino Mountains",
+   "lat": 34.18,
+   "lon": -116.95
+  },
+  {
+   "name": "Big Bear",
+   "lat": 34.22,
+   "lon": -116.861
+  }
+ ],
+ "resort_links": [
+  {
+   "slug": "mt_baldy",
+   "name": "Mt. Baldy"
+  },
+  {
+   "slug": "bear_mountain",
+   "name": "Bear Mountain"
+  },
+  {
+   "slug": "snow_summit",
+   "name": "Snow Summit"
+  },
+  {
+   "slug": "snow_valley_mountain_resort",
+   "name": "Snow Valley"
+  }
+ ],
+ "table": {
+  "kind": "story",
+  "head": {
+   "en": [
+    "1,000-ft snow-line jump",
+    "San Gabriels switched to rain",
+    "San Bernardinos switched to rain",
+    "Combined extra runoff (at 6 in)",
+    "Share of total 5k–9k surge"
+   ]
+  },
+  "rows": [
+   [
+    {
+     "t": "5,000 → 6,000 ft"
+    },
+    {
+     "t": "122 sq mi (+12.7B gal)"
+    },
+    {
+     "t": "145 sq mi (+15.1B gal)"
+    },
+    {
+     "t": "+27.8B gal (85k ac-ft)"
+    },
+    {
+     "t": "36%"
+    }
+   ],
+   [
+    {
+     "t": "6,000 → 7,000 ft"
+    },
+    {
+     "t": "71 sq mi (+7.4B gal)"
+    },
+    {
+     "t": "157 sq mi (+16.4B gal)"
+    },
+    {
+     "t": "+23.8B gal (73k ac-ft)"
+    },
+    {
+     "t": "31%"
+    }
+   ],
+   [
+    {
+     "t": "7,000 → 8,000 ft"
+    },
+    {
+     "t": "38 sq mi (+4.0B gal)"
+    },
+    {
+     "t": "141 sq mi (+14.7B gal)"
+    },
+    {
+     "t": "+18.7B gal (57k ac-ft)"
+    },
+    {
+     "t": "24%"
+    }
+   ],
+   [
+    {
+     "t": "8,000 → 9,000 ft"
+    },
+    {
+     "t": "12 sq mi (+1.3B gal)"
+    },
+    {
+     "t": "48 sq mi (+5.0B gal)"
+    },
+    {
+     "t": "+6.2B gal (19k ac-ft)"
+    },
+    {
+     "t": "8%"
+    }
+   ],
+   [
+    {
+     "t": "Total 5,000 → 9,000 ft"
+    },
+    {
+     "t": "243 sq mi (+25.3B gal)"
+    },
+    {
+     "t": "491 sq mi (+51.2B gal)"
+    },
+    {
+     "t": "+76.5B gal (235k ac-ft)"
+    },
+    {
+     "t": "100%"
+    }
+   ]
+  ]
+ },
+ "bulletins": [],
+ "trip_day": "",
+ "map_link": "https://snowscope.app/#@34.22,-117.35,9",
+ "keyword": {
+  "entity": "transverse-ranges",
+  "family": "snow-line-sensitivity",
+  "region": "US_WEST",
+  "date": "2026-12-01"
+ },
+ "voice": "local",
+ "query": "los angeles snow line sensitivity flood runoff san gabriel san bernardino",
+ "overlap": {
+  "before": 4.0,
+  "after": 4.0,
+  "with": "los-angeles-flood-high-snow-line-san-gabriel-mountains-30-november-2026",
+  "tries": 0
+ },
+ "publish_utc": "2026-12-01T08:19:00Z",
+ "quality": {
+  "ok": true,
+  "why": [],
+  "words": 1166,
+  "overlap": 4.0,
+  "with": "los-angeles-flood-high-snow-line-san-gabriel-mountains-30-november-2026",
+  "langs_off": [],
+  "score": 86.3,
+  "intent": "transverse-ranges|snow-line-sensitivity",
+  "guide": false,
+  "v": 1
+ },
+ "cover": {
+  "v": 2,
+  "style": "poster",
+  "files": {
+   "en": [
+    "blog/media/2026/12/los-angeles-snow-line-sensitivity-analysis-1-december-2026/cover-en.webp",
+    "blog/media/2026/12/los-angeles-snow-line-sensitivity-analysis-1-december-2026/cover-en_t.webp"
+   ]
+  },
+  "credit": null,
+  "photo": null
+ }
+}
