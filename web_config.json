@@ -1,74 +1,72 @@
 {
- "site": {
-  "url": "https://snowscope.app/",
-  "api_url": "https://api.snowscope.app"
- },
- "contact": {
-  "support": "support@snowscope.app",
-  "business": "contact@snowscope.app",
-  "privacy": "privacy@snowscope.app"
- },
- "analytics": {
-  "cf_beacon_token": "76a1eea07faf4f71b80b21f7d9dd83fb",
-  "ga4_id": "G-KCBN9FFMST"
- },
- "adsense": {
-  "client": "ca-pub-6693878731812238",
-  "slot_banner": "6971454566",
-  "slot_infeed": "4345738339",
-  "infeed_layout_key": "",
-  "slot_resort": "1251177848",
-  "slot_inarticle": "",
-  "slot_multiplex": ""
- },
- "firebase": {
-  "apiKey": "AIzaSyBJ5BbDpepW1Zoxf3U5fJ4fpgHATZP2MHY",
-  "authDomain": "snowscope-ebf0b.firebaseapp.com",
-  "projectId": "snowscope-ebf0b",
-  "appId": "1:540643558312:web:f99f290412e4775250539d",
-  "messagingSenderId": "540643558312"
- },
- "mapbox": {
-  "token": "",
-  "style": ""
- },
- "app": {
-  "get_app_url": "download/",
-  "play_package": "snowruler.app",
-  "play_live": true,
-  "ios_id": "6838321925",
-  "ios_live": true,
-  "ios_pt": ""
- },
- "stay22_script": {
-  "enabled": true,
-  "popunder": false,
-  "nova": false,
-  "nova_params": {}
- },
- "web_pro_enabled": false,
- "web_sell_enabled": true,
- "tiers_mode": "pro",
- "ios_ads": {
-  "enabled": true,
-  "interstitial": "",
-  "first_after_s": 25
- },
- "paddle": {
-  "env": "production",
-  "client_token": "live_925b371485806a0e0be563a39b0",
-  "prices": {
-   "pro_yearly": "pri_01m6e4ad7jba6fnrv7jcew1s58",
-   "pro_monthly": "pri_01m6e4aebfg98a9agc79r805vj"
+  "_doc": "SnowScope Web owner switches (docs/WEB.md). Rebuilt into the Pages site by tools/build_snow_today.py. Everything here is public by design (it ships to every visitor).",
+  "site": {
+    "url": "https://snowscope.app/",
+    "api_url": "https://api.snowscope.app",
+    "apps_api_url": "https://api.snowscope.app"
+  },
+  "contact": {
+    "support": "support@snowscope.app",
+    "business": "contact@snowscope.app",
+    "privacy": "privacy@snowscope.app"
+  },
+  "adsense": {
+    "client": "ca-pub-6693878731812238",
+    "slot_banner": "6971454566",
+    "slot_infeed": "4345738339",
+    "infeed_layout_key": "",
+    "slot_resort": "1251177848"
+  },
+  "firebase": {
+    "apiKey": "AIzaSyBJ5BbDpepW1Zoxf3U5fJ4fpgHATZP2MHY",
+    "authDomain": "snowscope-ebf0b.firebaseapp.com",
+    "projectId": "snowscope-ebf0b",
+    "appId": "1:540643558312:web:f99f290412e4775250539d",
+    "messagingSenderId": "540643558312",
+    "storageBucket": "snowscope-ebf0b.firebasestorage.app"
+  },
+  "mapbox": {
+    "token": "",
+    "style": ""
+  },
+  "app": {
+    "get_app_url": "download/",
+    "play_package": "snowruler.app",
+    "play_live": true,
+    "ios_id": "6838321925",
+    "ios_live": true
+  },
+  "stay22_script": {
+    "_doc": "aid = public Stay22 affiliate id (in every Stay22 link). Needed because data/affiliates.json is not on the Railway chain: without it the live site had stay22 null (2026-11-09).",
+    "enabled": true,
+    "popunder": false,
+    "aid": "wassim1313",
+    "nova": false,
+    "nova_params": {},
+    "_doc_nova": "Nova (intent-triggered background tab): set nova true AND paste the parameters of the Stay22 Hub Nova snippet into nova_params (merged into window.Stay22.params). Off until the AdSense review is done (owner: Mon 23 Nov). docs/ADS.md"
+  },
+  "analytics": {
+    "cf_beacon_token": "76a1eea07faf4f71b80b21f7d9dd83fb",
+    "ga4_id": "G-KCBN9FFMST"
+  },
+  "paddle": {
+    "env": "production",
+    "client_token": "live_925b371485806a0e0be563a39b0",
+    "prices": {
+      "pro_yearly": "pri_01m6e4ad7jba6fnrv7jcew1s58",
+      "pro_yearly_trial": "",
+      "pro_monthly": "pri_01m6e4aebfg98a9agc79r805vj",
+      "noads_once": "",
+      "pro_lifetime_ma": ""
+    }
+  },
+  "snow30_enabled": false,
+  "web_pro_enabled": false,
+  "web_sell_enabled": true,
+  "tiers_mode": "pro",
+  "ios_ads": {
+    "enabled": true,
+    "interstitial": "",
+    "first_after_s": 90
   }
- },
- "firebase_enabled": true,
- "stay22": {
-  "link": "https://www.stay22.com/allez/roam?aid=wassim1313&lat={lat}&lng={lon}&address={place}&checkin={checkin}&checkout={checkout}&adults={adults}&lang={lang}&campaign=snowscope_web",
-  "aid": "wassim1313",
-  "campaign": "snowscope_web",
-  "lma": true,
-  "popunder": false
- },
- "amazon": {}
 }

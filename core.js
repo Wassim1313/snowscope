@@ -192,13 +192,14 @@
     }
     if (inApp()) return "";                           // never an install prompt inside the iPhone / Android apps
     const p = platform(), ios = p === "ios" && iosLive(), droid = p === "android" && playLive();
-    const url = appUrl("house_" + kind.replace(/[^a-z0-9_]/g, ""), "house_ad");
+    const kclean = kind.replace(/[^a-z0-9_]/g, "");
+    const url = appUrl("house_" + kclean, "house_ad");
     hit("/ad/slot/" + kind + "/house_app" + (ios ? "_ios" : droid ? "" : "_desk"), "ads", "ha|" + kind);
-    const [b, sm] = ios ? ["SnowScope for iPhone", "Powder alerts every morning · free on the App Store"]
-      : droid || !iosLive() ? ["SnowScope for Android", "Powder alerts and offline trip packs · free on Google Play"]
-      : ["SnowScope app", "Powder alerts on your phone · free on iPhone and Android"];
-    return '<a class="housead app" data-house="app" href="' + esc(url) + '"' + (/^https:/.test(url) ? ' target="_blank" rel="noopener"' : "") +
-      '><span class="hl">Sponsored</span><span class="ic"><span class="ms f">' + (ios ? "phone_iphone" : "downhill_skiing") + "</span></span>" +
+    const [b, sm] = ios ? ["SnowScope for iPhone", "Morning powder push alerts & 3D snow map · Free"]
+      : droid || !iosLive() ? ["SnowScope for Android", "Summit AI peak scanner & morning powder alerts · Free"]
+      : ["SnowScope on your phone", "Morning powder push alerts & 3D snow map · iPhone & Android"];
+    return '<a class="housead app" data-house="app" data-app-link="house_' + esc(kclean) + '" href="' + esc(url) + '"' + (/^https:/.test(url) ? ' target="_blank" rel="noopener"' : "") +
+      '><span class="hl app">Free App</span><span class="ic"><span class="ms f">' + (ios ? "phone_iphone" : "downhill_skiing") + "</span></span>" +
       "<span><b>" + b + "</b><small>" + sm + "</small></span></a>";
   }
   const Ads = {
@@ -1112,7 +1113,381 @@
     pageView();
     if (!S.noAds) PC.later();
     planPromo();
+    armAppGate();
     return S;
+  }
+  // ------------------------------------------------------------------ 60-second smart app download gate + mobile bar
+  // Shows a big, platform-smart iOS / Android / Desktop QR popup after 60 s of active human browsing across the session.
+  // Never shows inside the native apps, never to bots/crawlers, never on legal/account/download pages, and lets the
+  // visitor continue using the website cleanly after a short reading pause (4 s), with a 24 h cooldown (7 d after install click).
+  const AG_AFTER_S = 60, AG_PAUSE_S = 4, AG_COOLDOWN_MS = 24 * 3600 * 1000, AG_CLICKED_MS = 7 * 864e5;
+  const AG_SKIP = /(^|\/)(download|account|pricing|refund|privacy|terms|legal|delete|sources|contact|welcome|studio|404)(\.html|\/|$)/i;
+  const AG_FALLBACK_IOS = "6838321925", AG_FALLBACK_PLAY = "snowruler.app";
+  const AG_COPY = {
+    en: {
+      badge_ios: "FREE · iPHONE APP", badge_android: "FREE · ANDROID APP", badge_desktop: "FREE · iPHONE & ANDROID",
+      title_ios: "Continue in SnowScope for iPhone", title_android: "Continue in SnowScope for Android",
+      title_desktop: "Take SnowScope to the slopes",
+      title_resort: "Get live snow alerts for {r} on your phone",
+      sub_ios: "Faster than mobile web — built for ski mornings and cold fingers.",
+      sub_android: "Faster than mobile web — with offline tools the browser cannot run.",
+      sub_desktop: "Scan with your phone camera to unlock alerts and live mountain tools.",
+      p1_ios: "Morning powder push alerts for your favourite resorts",
+      p2_ios: "Instant 3D snow map, freezing level & snow line",
+      p3_ios: "Real vs. machine snow across 2,000+ ski resorts",
+      p1_and: "Summit AI offline peak scanner — works in Airplane Mode",
+      p2_and: "Morning powder push alerts for your favourite resorts",
+      p3_and: "3D snow map, Ski Days tracker & real vs. machine snow",
+      p1_dsk: "Morning powder push alerts straight to your phone",
+      p2_dsk: "Live 3D snow map & real vs. machine snow breakdown",
+      p3_dsk: "Free on iPhone & Android — 2,000+ ski resorts",
+      cta_ios: "Download Free on App Store", cta_and: "Get Free on Google Play",
+      scan: "Scan with your phone camera",
+      wait: "Continue on website ({s}s)", cont: "Continue using website →",
+      bar_t: "SnowScope App", bar_s: "Powder alerts & 3D snow map · Free", bar_b: "GET FREE",
+    },
+    fr: {
+      badge_ios: "GRATUIT · APP iPHONE", badge_android: "GRATUIT · APP ANDROID", badge_desktop: "GRATUIT · iPHONE & ANDROID",
+      title_ios: "Continuez sur l’app SnowScope iPhone", title_android: "Continuez sur l’app SnowScope Android",
+      title_desktop: "Emportez SnowScope sur les pistes",
+      title_resort: "Alertes poudreuse en direct pour {r} sur votre téléphone",
+      sub_ios: "Plus rapide que le web mobile — pensé pour les matins de ski.",
+      sub_android: "Plus rapide que le web — avec des outils hors-ligne exclusifs.",
+      sub_desktop: "Scannez avec votre téléphone pour recevoir les alertes neige.",
+      p1_ios: "Alertes push poudreuse chaque matin pour vos stations",
+      p2_ios: "Carte neige 3D instantanée et limite pluie-neige",
+      p3_ios: "Neige naturelle vs neige de culture sur 2 000+ stations",
+      p1_and: "Summit AI : identifiez chaque sommet hors-ligne (mode avion)",
+      p2_and: "Alertes push poudreuse chaque matin pour vos stations",
+      p3_and: "Carte neige 3D, suivi Ski Days et neige naturelle vs canon",
+      p1_dsk: "Alertes poudreuse chaque matin sur votre téléphone",
+      p2_dsk: "Carte neige 3D et part neige naturelle vs neige de culture",
+      p3_dsk: "Gratuit sur iPhone et Android — 2 000+ stations",
+      cta_ios: "Télécharger sur l’App Store", cta_and: "Télécharger sur Google Play",
+      scan: "Scannez avec l’appareil photo",
+      wait: "Continuer sur le site ({s}s)", cont: "Continuer sur le site web →",
+      bar_t: "App SnowScope", bar_s: "Alertes poudreuse & carte 3D · Gratuit", bar_b: "OUVRIR",
+    },
+    de: {
+      badge_ios: "KOSTENLOS · iPHONE-APP", badge_android: "KOSTENLOS · ANDROID-APP", badge_desktop: "KOSTENLOS · iPHONE & ANDROID",
+      title_ios: "Weiter in der SnowScope iPhone-App", title_android: "Weiter in der SnowScope Android-App",
+      title_desktop: "SnowScope direkt auf deinem Handy",
+      title_resort: "Live-Powder-Alarme für {r} auf deinem Handy",
+      sub_ios: "Schneller als im Browser — gemacht für Skitage am Berg.",
+      sub_android: "Schneller als im Browser — inklusive Offline-Gipfelfinder.",
+      sub_desktop: "Mit der Handykamera scannen und morgens Powder-Alarme erhalten.",
+      p1_ios: "Morgendliche Powder-Push-Alarme für deine Skigebiete",
+      p2_ios: "Sofortige 3D-Schneekarte & Schneefallgrenze",
+      p3_ios: "Naturschnee vs. Kunstschnee für 2.000+ Skigebiete",
+      p1_and: "Summit AI Offline-Gipfelscanner — funktioniert im Flugmodus",
+      p2_and: "Morgendliche Powder-Push-Alarme für deine Skigebiete",
+      p3_and: "3D-Schneekarte, Skitage & Naturschnee vs. Kunstschnee",
+      p1_dsk: "Morgendliche Powder-Push-Alarme direkt aufs Handy",
+      p2_dsk: "3D-Schneekarte & Naturschnee vs. Kunstschnee live",
+      p3_dsk: "Kostenlos für iPhone & Android — 2.000+ Skigebiete",
+      cta_ios: "Gratis im App Store laden", cta_and: "Gratis bei Google Play",
+      scan: "Mit der Handykamera scannen",
+      wait: "Weiter auf der Website ({s}s)", cont: "Weiter auf der Website →",
+      bar_t: "SnowScope App", bar_s: "Powder-Alarme & 3D-Karte · Gratis", bar_b: "LADEN",
+    },
+    it: {
+      badge_ios: "GRATIS · APP iPHONE", badge_android: "GRATIS · APP ANDROID", badge_desktop: "GRATIS · iPHONE & ANDROID",
+      title_ios: "Continua nell’app SnowScope per iPhone", title_android: "Continua nell’app SnowScope per Android",
+      title_desktop: "Porta SnowScope con te sulle piste",
+      title_resort: "Allerte neve fresca per {r} sul tuo telefono",
+      sub_ios: "Più veloce del web mobile — pensata per le mattine sulla neve.",
+      sub_android: "Più veloce del browser — con funzioni offline esclusive.",
+      sub_desktop: "Inquadra col telefono per attivare allerte powder e mappa 3D.",
+      p1_ios: "Notifiche push powder ogni mattina per le tue località",
+      p2_ios: "Mappa neve 3D istantanea e quota neve",
+      p3_ios: "Neve naturale vs artificiale in oltre 2.000 località",
+      p1_and: "Summit AI: riconosci ogni cima offline in modalità aereo",
+      p2_and: "Notifiche push powder ogni mattina per le tue località",
+      p3_and: "Mappa neve 3D, Ski Days e neve naturale vs artificiale",
+      p1_dsk: "Notifiche push powder ogni mattina sul telefono",
+      p2_dsk: "Mappa neve 3D e neve naturale vs artificiale live",
+      p3_dsk: "Gratis su iPhone e Android — oltre 2.000 località",
+      cta_ios: "Scarica gratis su App Store", cta_and: "Scarica gratis su Google Play",
+      scan: "Inquadra con la fotocamera",
+      wait: "Continua sul sito ({s}s)", cont: "Continua sul sito web →",
+      bar_t: "App SnowScope", bar_s: "Allerte powder e mappa 3D · Gratis", bar_b: "SCARICA",
+    },
+    es: {
+      badge_ios: "GRATIS · APP iPHONE", badge_android: "GRATIS · APP ANDROID", badge_desktop: "GRATIS · iPHONE & ANDROID",
+      title_ios: "Continúa en la app SnowScope para iPhone", title_android: "Continúa en la app SnowScope para Android",
+      title_desktop: "Lleva SnowScope a las pistas en tu móvil",
+      title_resort: "Alertas de nieve en directo para {r} en tu móvil",
+      sub_ios: "Más rápida que la web móvil — hecha para días de esquí.",
+      sub_android: "Más rápida que el navegador — con herramientas offline exclusivas.",
+      sub_desktop: "Escanea con tu móvil para recibir alertas de nieve fresca.",
+      p1_ios: "Alertas push de nieve polvo cada mañana en tus estaciones",
+      p2_ios: "Mapa de nieve 3D al instante y cota de nieve",
+      p3_ios: "Nieve natural vs artificial en más de 2.000 estaciones",
+      p1_and: "Summit AI: identifica cada pico sin conexión (modo avión)",
+      p2_and: "Alertas push de nieve polvo cada mañana en tus estaciones",
+      p3_and: "Mapa 3D, días de esquí y nieve natural vs cañones",
+      p1_dsk: "Alertas push de nieve fresca cada mañana en tu móvil",
+      p2_dsk: "Mapa 3D y desglose de nieve natural vs artificial",
+      p3_dsk: "Gratis en iPhone y Android — más de 2.000 estaciones",
+      cta_ios: "Descargar gratis en App Store", cta_and: "Descargar gratis en Google Play",
+      scan: "Escanea con la cámara de tu móvil",
+      wait: "Seguir en la web ({s}s)", cont: "Seguir usando la web →",
+      bar_t: "App SnowScope", bar_s: "Alertas de nieve y mapa 3D · Gratis", bar_b: "BAJAR",
+    },
+    ar: {
+      badge_ios: "مجاني · تطبيق iPHONE", badge_android: "مجاني · تطبيق ANDROID", badge_desktop: "مجاني · iPHONE و ANDROID",
+      title_ios: "كمّل فـ تطبيق SnowScope على آيفون", title_android: "كمّل فـ تطبيق SnowScope على أندرويد",
+      title_desktop: "حمّل SnowScope على تيليفونك",
+      title_resort: "وصلك تنبيهات الثلج ديال {r} مباشرة فتيليفونك",
+      sub_ios: "أسرع من الموقع — مصمّم باش تعرف الثلج والتوقعات في ثانية.",
+      sub_android: "أسرع من الموقع — مع ميزات بدون إنترنت ما كايناش فالمتصفح.",
+      sub_desktop: "سكاني الكود بتيليفونك باش تفعّل تنبيهات الثلج والخريطة 3D.",
+      p1_ios: "تنبيهات الثلج الصباحية للمحطات المفضلة عندك",
+      p2_ios: "خريطة الثلج 3D وحدّ تساقط الثلج لحظة بلحظة",
+      p3_ios: "الثلج الطبيعي مقابل الاصطناعي لأكثر من 2000 محطة",
+      p1_and: "Summit AI: تعرّف على القمم بالكاميرا بدون إنترنت",
+      p2_and: "تنبيهات الثلج الصباحية للمحطات المفضلة عندك",
+      p3_and: "خريطة الثلج 3D وفرق الثلج الطبيعي والاصطناعي",
+      p1_dsk: "تنبيهات الثلج الصباحية مباشرة فتيليفونك",
+      p2_dsk: "خريطة الثلج 3D والتوقعات اليومية",
+      p3_dsk: "مجاني على iPhone و Android — أكثر من 2000 محطة",
+      cta_ios: "حمّلو مجاناً من App Store", cta_and: "حمّلو مجاناً من Google Play",
+      scan: "سكاني بكاميرا التيليفون",
+      wait: "كمّل فالموقع ({s}ث)", cont: "كمّل فالموقع الإلكتروني ←",
+      bar_t: "تطبيق SnowScope", bar_s: "تنبيهات الثلج وخريطة 3D · مجاني", bar_b: "تحميل",
+    },
+  };
+  let agArmed = false, agOpen = false;
+  function agLang() {
+    const raw = String((window.I18N && I18N.lang) || document.documentElement.lang || navigator.language || "en").slice(0, 2).toLowerCase();
+    return AG_COPY[raw] ? raw : "en";
+  }
+  function agStoreUrls(camp) {
+    const iosU = appStoreUrl(camp) || ("https://apps.apple.com/app/id" + AG_FALLBACK_IOS + "?ct=" + encodeURIComponent(camp) + "&mt=8");
+    const andU = playStoreUrl(camp, "gate") || ("https://play.google.com/store/apps/details?id=" + AG_FALLBACK_PLAY + "&utm_source=snowscope.app&utm_medium=gate&utm_campaign=" + encodeURIComponent(camp));
+    return { iosU, andU };
+  }
+  function agResortName() {
+    try {
+      const slug = document.body && document.body.dataset && document.body.dataset.slug;
+      const rn = document.getElementById("rname");
+      if (rn && rn.textContent && rn.textContent.trim().length > 1 && rn.textContent.trim().length < 44) return rn.textContent.trim();
+      if (slug && /^\/resorts\//.test(location.pathname)) {
+        const h1 = document.querySelector("main h1, article h1, h1");
+        const t = h1 && h1.textContent ? h1.textContent.replace(/\s*[-–|·].*$/, "").trim() : "";
+        if (t && t.length > 1 && t.length < 44 && !/snowscope/i.test(t)) return t;
+      }
+    } catch { /* ignore */ }
+    return "";
+  }
+  function agInjectCss() {
+    if (document.getElementById("ss-appgate-css")) return;
+    const st = document.createElement("style");
+    st.id = "ss-appgate-css";
+    st.textContent =
+      ".housead.app .hl.app{background:#1463F3!important;color:#fff!important;border:0!important}" +
+      ".ag-scrim{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;" +
+      "background:rgba(8,14,26,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:agFade .24s ease-out;font-family:Inter,system-ui,-apple-system,sans-serif}" +
+      "@keyframes agFade{from{opacity:0}to{opacity:1}}@keyframes agPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}" +
+      ".ag-card{position:relative;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;border-radius:24px;padding:24px 22px 20px;" +
+      "background:var(--surface,#fff);color:var(--ink,#0b1220);box-shadow:0 24px 64px rgba(0,0,0,.38);border:1px solid var(--hair,rgba(15,23,42,.1));" +
+      "text-align:center;animation:agPop .28s cubic-bezier(.16,1,.3,1)}" +
+      "@media (prefers-color-scheme:dark){.ag-card{background:var(--surface,#121a29);color:var(--ink,#f1f5f9);border-color:var(--hair,rgba(255,255,255,.12))}}" +
+      ".ag-x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface2,rgba(148,163,184,.16));" +
+      "color:var(--ink2,#475569);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}" +
+      ".ag-x:disabled{opacity:.3;cursor:not-allowed}" +
+      ".ag-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}" +
+      ".ag-ico{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(20,99,243,.28)}" +
+      ".ag-badge{display:inline-block;padding:4px 11px;border-radius:999px;background:rgba(20,99,243,.12);color:#1463F3;font-size:11px;font-weight:800;letter-spacing:.06em}" +
+      ".ag-h{margin:0;font-size:22px;line-height:1.22;font-weight:800;letter-spacing:-.02em;color:inherit}" +
+      ".ag-sub{margin:6px 0 14px;font-size:14px;line-height:1.42;color:var(--ink2,#475569)}" +
+      ".ag-list{list-style:none;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:var(--surface2,rgba(15,23,42,.04));text-align:start;display:grid;gap:9px}" +
+      ".ag-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.35;font-weight:550;color:inherit}" +
+      ".ag-list .ag-ck{flex:none;width:20px;height:20px;border-radius:50%;background:#1463F3;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}" +
+      ".ag-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 14px}" +
+      ".ag-qr img{width:132px;height:132px;padding:8px;background:#fff;border-radius:14px;border:1px solid rgba(15,23,42,.12);box-shadow:0 4px 14px rgba(0,0,0,.08)}" +
+      ".ag-qr span{font-size:12.5px;color:var(--ink2,#475569);font-weight:600}" +
+      ".ag-acts{display:flex;flex-direction:column;gap:9px}.ag-acts.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}" +
+      ".ag-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 18px;border-radius:14px;text-decoration:none;" +
+      "background:#1463F3;color:#fff!important;font-size:15.5px;font-weight:750;box-shadow:0 10px 24px rgba(20,99,243,.32);transition:transform .12s,background .12s}" +
+      ".ag-cta:hover{background:#0f52d0;transform:translateY(-1px)}.ag-cta.dark{background:#0b1220;box-shadow:0 8px 20px rgba(0,0,0,.25)}" +
+      ".ag-cta.dark:hover{background:#1a2438}.ag-cta svg{width:22px;height:22px;flex:none}" +
+      ".ag-acts.two .ag-cta{min-height:46px;padding:10px 10px;font-size:13.5px}" +
+      ".ag-cont{margin-top:12px;width:100%;padding:10px;border:0;background:transparent;color:var(--ink2,#64748b);font:inherit;font-size:13.5px;font-weight:620;cursor:pointer;border-radius:10px}" +
+      ".ag-cont:disabled{opacity:.55;cursor:default}.ag-cont:not(:disabled):hover{background:var(--surface2,rgba(15,23,42,.05));color:var(--ink,#0b1220)}" +
+      ".ag-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9990;display:flex;align-items:center;gap:10px;" +
+      "padding:9px 10px 9px 11px;border-radius:16px;background:#0b1220;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);" +
+      "font-family:Inter,system-ui,-apple-system,sans-serif;animation:agPop .24s ease-out}" +
+      "body.app .ag-bar{bottom:calc(66px + env(safe-area-inset-bottom,0px))}" +
+      ".ag-bar img{width:38px;height:38px;border-radius:10px;flex:none}" +
+      ".ag-bar .ag-bt{flex:1;min-width:0;text-align:start;line-height:1.25}.ag-bar .ag-bt b{display:block;font-size:13.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".ag-bar .ag-bt small{display:block;font-size:11.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".ag-bar .ag-go{flex:none;padding:8px 13px;border-radius:10px;background:#1463F3;color:#fff!important;text-decoration:none;font-size:12.5px;font-weight:800;white-space:nowrap}" +
+      ".ag-bar .ag-bx{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#cbd5e1;font-size:14px;cursor:pointer;display:grid;place-items:center}" +
+      "@media (max-width:480px){.ag-card{padding:20px 18px 16px;border-radius:22px}.ag-h{font-size:20px}.ag-acts.two{grid-template-columns:1fr}}";
+    document.head.appendChild(st);
+  }
+  const SVG_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
+  const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13 12l-9.4 9.8c-.4-.3-.6-.8-.6-1.4V3.6c0-.6.2-1.1.6-1.4z"/><path fill="#00F076" d="M16.4 8.7 13 12 3.6 2.2c.3-.2.9-.2 1.4.1z"/><path fill="#FF3A44" d="M16.4 15.3 5 21.7c-.5.3-1.1.3-1.4.1L13 12z"/><path fill="#FFD500" d="M20.7 10.6c.9.5.9 1.4 0 1.9l-4.3 2.8L13 12l3.4-3.3z"/></svg>';
+
+  function showAppBar(forcePlatform) {
+    try {
+      if (inApp() || isNative()) return;
+      if (!forcePlatform && (BOT || AG_SKIP.test(location.pathname))) return;
+      const p = forcePlatform || platform();
+      if (p === "desktop" || document.querySelector(".ag-bar")) return;
+      if ((store.get("ss_agbar_hide") || 0) > Date.now()) return;
+      if (document.getElementById("pcCard")) {
+        document.addEventListener("ss:pconsent", () => setTimeout(() => showAppBar(forcePlatform), 500), { once: true });
+        return;
+      }
+      agInjectCss();
+      const lg = agLang(), L = AG_COPY[lg];
+      const { iosU, andU } = agStoreUrls("sticky_bar");
+      const href = p === "ios" ? iosU : andU;
+      const bar = document.createElement("div");
+      bar.className = "ag-bar";
+      if (lg === "ar") bar.dir = "rtl";
+      bar.innerHTML =
+        '<img src="' + esc(ROOT + "icon-192.png") + '" alt="SnowScope" width="38" height="38">' +
+        '<div class="ag-bt"><b>' + esc(L.bar_t) + "</b><small>" + esc(L.bar_s) + "</small></div>" +
+        '<a class="ag-go" data-app-link="sticky_bar" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(L.bar_b) + "</a>" +
+        '<button type="button" class="ag-bx" aria-label="Close">✕</button>';
+      bar.querySelector(".ag-bx").addEventListener("click", () => {
+        store.set("ss_agbar_hide", Date.now() + AG_COOLDOWN_MS);
+        bar.remove();
+        hit("/web/app_bar/hide_" + p, "web");
+      });
+      bar.querySelector(".ag-go").addEventListener("click", () => {
+        store.set("ss_agbar_hide", Date.now() + AG_CLICKED_MS);
+      });
+      document.body.appendChild(bar);
+      hit("/web/app_bar/show_" + p, "web", "agbar_show");
+    } catch { /* ignore */ }
+  }
+
+  function showAppGate(forcePlatform) {
+    try {
+      if (agOpen || inApp() || isNative()) return false;
+      if (!forcePlatform && (BOT || navigator.webdriver || AG_SKIP.test(location.pathname))) return false;
+      agInjectCss();
+      const p = (forcePlatform === "ios" || forcePlatform === "android" || forcePlatform === "desktop") ? forcePlatform : platform();
+      const lg = agLang(), L = AG_COPY[lg];
+      const rname = agResortName();
+      const { iosU, andU } = agStoreUrls("gate_60s");
+      const badge = p === "ios" ? L.badge_ios : p === "android" ? L.badge_android : L.badge_desktop;
+      const title = rname ? L.title_resort.replace("{r}", rname) : (p === "ios" ? L.title_ios : p === "android" ? L.title_android : L.title_desktop);
+      const sub = p === "ios" ? L.sub_ios : p === "android" ? L.sub_android : L.sub_desktop;
+      const perks = p === "ios" ? [L.p1_ios, L.p2_ios, L.p3_ios]
+        : p === "android" ? [L.p1_and, L.p2_and, L.p3_and]
+        : [L.p1_dsk, L.p2_dsk, L.p3_dsk];
+      const acts = p === "ios"
+        ? '<div class="ag-acts"><a class="ag-cta" data-ag-store="ios" href="' + esc(iosU) + '" target="_blank" rel="noopener">' + SVG_APPLE + "<span>" + esc(L.cta_ios) + "</span></a></div>"
+        : p === "android"
+        ? '<div class="ag-acts"><a class="ag-cta" data-ag-store="android" href="' + esc(andU) + '" target="_blank" rel="noopener">' + SVG_PLAY + "<span>" + esc(L.cta_and) + "</span></a></div>"
+        : '<div class="ag-qr"><img src="' + esc(ROOT + "qr/app.svg") + '" alt="SnowScope QR" width="132" height="132"><span>' + esc(L.scan) + "</span></div>" +
+          '<div class="ag-acts two">' +
+          '<a class="ag-cta dark" data-ag-store="ios" href="' + esc(iosU) + '" target="_blank" rel="noopener">' + SVG_APPLE + "<span>App Store</span></a>" +
+          '<a class="ag-cta" data-ag-store="android" href="' + esc(andU) + '" target="_blank" rel="noopener">' + SVG_PLAY + "<span>Google Play</span></a></div>";
+
+      const sc = document.createElement("div");
+      sc.className = "ag-scrim";
+      if (lg === "ar") sc.dir = "rtl";
+      sc.innerHTML =
+        '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="agTitle">' +
+        '<button type="button" class="ag-x" disabled aria-label="Close">✕</button>' +
+        '<div class="ag-top"><img class="ag-ico" src="' + esc(ROOT + "icon-192.png") + '" alt="SnowScope" width="64" height="64">' +
+        '<span class="ag-badge">' + esc(badge) + '</span></div>' +
+        '<h2 class="ag-h" id="agTitle">' + esc(title) + "</h2>" +
+        '<p class="ag-sub">' + esc(sub) + "</p>" +
+        '<ul class="ag-list">' + perks.map((x) => '<li><span class="ag-ck" aria-hidden="true">✓</span><span>' + esc(x) + "</span></li>").join("") + "</ul>" +
+        acts +
+        '<button type="button" class="ag-cont" disabled>' + esc(L.wait.replace("{s}", String(AG_PAUSE_S))) + "</button>" +
+        "</div>";
+
+      agOpen = true;
+      try { sessionStorage.setItem("ss_appgate_sess", "1"); } catch { /* private */ }
+      if (!forcePlatform) store.set("ss_appgate_at", Date.now());
+      let left = AG_PAUSE_S, unlocked = false, clickedStore = false;
+      const btnX = sc.querySelector(".ag-x"), btnC = sc.querySelector(".ag-cont");
+      const close = (reason) => {
+        if (!agOpen) return;
+        agOpen = false;
+        clearInterval(cd);
+        document.removeEventListener("keydown", onKey);
+        sc.remove();
+        if (!clickedStore && reason === "dismiss") {
+          hit("/web/app_gate/dismiss_" + p, "web", "ag_dismiss");
+          track("app_gate_dismiss", { platform: p });
+          if (p !== "desktop") setTimeout(() => showAppBar(p), 800);
+        }
+      };
+      const unlock = () => {
+        unlocked = true;
+        btnX.disabled = false;
+        btnC.disabled = false;
+        btnC.textContent = L.cont;
+      };
+      const cd = setInterval(() => {
+        left -= 1;
+        if (left <= 0) { clearInterval(cd); unlock(); }
+        else btnC.textContent = L.wait.replace("{s}", String(left));
+      }, 1000);
+      const onKey = (e) => { if (e.key === "Escape" && unlocked) close("dismiss"); };
+      document.addEventListener("keydown", onKey);
+      btnX.addEventListener("click", () => { if (unlocked) close("dismiss"); });
+      btnC.addEventListener("click", () => { if (unlocked) close("dismiss"); });
+      sc.addEventListener("click", (e) => { if (e.target === sc && unlocked) close("dismiss"); });
+      sc.querySelectorAll("[data-ag-store]").forEach((a) => a.addEventListener("click", () => {
+        clickedStore = true;
+        const st = a.dataset.agStore;
+        store.set("ss_appgate_at", Date.now() + AG_CLICKED_MS - AG_COOLDOWN_MS);
+        hit("/r/" + (st === "ios" ? "appstore" : "play") + "/cta_gate_60s", "web");
+        track("app_gate_click", { platform: p, store: st });
+        setTimeout(() => close("store"), 400);
+      }));
+      document.body.appendChild(sc);
+      hit("/web/app_gate/show_" + p, "web", "ag_show");
+      track("app_gate_show", { platform: p, resort: rname || "" });
+      return true;
+    } catch { return false; }
+  }
+
+  function armAppGate() {
+    if (agArmed || inApp() || isNative() || BOT || navigator.webdriver || AG_SKIP.test(location.pathname)) return;
+    agArmed = true;
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("appgate") === "1") { setTimeout(() => showAppGate(q.get("sim") || platform()), 350); return; }
+    } catch { /* ignore */ }
+    // On mobile blog & jobs landing pages (e.g. ChatGPT / Google referrals), show slim bar after 12 s
+    if (platform() !== "desktop" && /^\/(blog|jobs)\//.test(location.pathname)) {
+      setTimeout(() => { if (HUMAN && !agOpen) showAppBar(); }, 12000);
+    }
+    const alreadySess = (() => { try { return sessionStorage.getItem("ss_appgate_sess") === "1"; } catch { return false; } })();
+    const lastAt = Number(store.get("ss_appgate_at") || 0);
+    if (alreadySess || (lastAt && Date.now() - lastAt < AG_COOLDOWN_MS)) return;
+    let secs = (() => { try { return Math.max(0, parseInt(sessionStorage.getItem("ss_appgate_s") || "0", 10) || 0); } catch { return 0; } })();
+    const iv = setInterval(() => {
+      if (agOpen) { clearInterval(iv); return; }
+      if (document.visibilityState !== "visible" || !HUMAN) return;
+      secs += 2;
+      try { sessionStorage.setItem("ss_appgate_s", String(secs)); } catch { /* private */ }
+      if (secs < AG_AFTER_S) return;
+      if (document.querySelector(".scrim")) return;            // wait if another modal is open
+      clearInterval(iv);
+      showAppGate();
+    }, 2000);
+  }
+  // Auto-arm on pages that include core.js without calling SS.start() (e.g. /jobs/)
+  if (!BOT && !navigator.webdriver) {
+    const agBoot = () => setTimeout(() => {
+      if (!S.started && !agArmed && !inApp() && !isNative()) {
+        loadConfig().catch(() => {}).then(() => armAppGate());
+      }
+    }, 2200);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", agBoot, { once: true });
+    else agBoot();
   }
   // ------------------------------------------------------------------ ski trip planner entry (owner 2026-11-19):
   // home map: a pixel skier with a speech bubble (hidden 7 days on ✕); every page: a Christmas strip until 26 Dec
@@ -1162,6 +1537,6 @@
     } catch { /* promo only */ }
   }
 
-  window.SS = { base, webPro, webSell, proHere, proIn, tiersMode, proSplit, isPro, locked, dayLocked, adUnlock, proSell, proNudge, isNative, inApp, platform, appStoreUrl, playStoreUrl, iosLive, playLive, downloadUrl, U, S, stayConsent, stayConsentWatch, start, api, refreshMe, ensureAuth, staysHidden, track, pageView, hit, isHuman: () => HUMAN, partnerChoices, partnerGranted: () => PC.granted(), partnerSet: (y, via) => PC.set(y, via), getJSON, esc, appUrl, upsell, signInModal, modal, head, Auth, Ads, stayBlock, stayLink, stayCur, nextWeekend,
+  window.SS = { base, webPro, webSell, proHere, proIn, tiersMode, proSplit, isPro, locked, dayLocked, adUnlock, proSell, proNudge, showAppGate, showAppBar, isNative, inApp, platform, appStoreUrl, playStoreUrl, iosLive, playLive, downloadUrl, U, S, stayConsent, stayConsentWatch, start, api, refreshMe, ensureAuth, staysHidden, track, pageView, hit, isHuman: () => HUMAN, partnerChoices, partnerGranted: () => PC.granted(), partnerSet: (y, via) => PC.set(y, via), getJSON, esc, appUrl, upsell, signInModal, modal, head, Auth, Ads, stayBlock, stayLink, stayCur, nextWeekend,
                 resorts, mapLib, transformRequest, onChange: (f) => S.listeners.push(f), store, ROOT, IAB, refHost };
 })();
