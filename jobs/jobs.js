@@ -1,94 +1,8 @@
-/* SnowScope Ski jobs (docs/JOBS.md): 7-language UI words, search + filters on jobs/index.json, e-mail alerts.
+/* SnowScope Ski jobs (docs/JOBS.md): 6-language UI words, search + filters on jobs/index.json, e-mail alerts.
    Language: ?lang= > remembered "ss_lang" > browser language > English (same rule as web/snowweb/i18n.js). */
 (function () {
   "use strict";
-  var LANGS = { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ar: "العربية", nl: "Nederlands" };
-  var NL = {
-    t: {
-      jobs: "Werk in skigebieden", hub_title: "Vacatures in skigebieden",
-      hub_lede: "Echte vacatures van de eigen vacaturepagina's van skigebieden: liften, skischool, verhuur, horeca, hotels en meer. Solliciteer rechtstreeks op de site van de werkgever.",
-      search: "Zoek vacatures, skigebieden, plaatsen", winter: "winter", summer: "zomer", "year-round": "het hele jaar",
-      filters: "Filters", country: "Land", resort: "Skigebied", category: "Functietype", employment: "Contract",
-      start: "Startmaand", language: "Taal", any: "Alle", housing: "Huisvesting aangeboden", pass: "Skipas inbegrepen",
-      paid: "Salaris vermeld", results: "vacatures",
-      none: "Momenteel passen er geen vacatures bij deze filters. Probeer minder filters of ontvang nieuwe vacatures per e-mail.",
-      more: "Meer tonen", reset: "Filters wissen", apply: "Solliciteren op de site van de werkgever",
-      apply_note: "Je solliciteert rechtstreeks bij de werkgever. SnowScope vraagt je nooit om geld of documenten.",
-      pay: "Salaris", season: "Seizoen", starts: "Start", ends: "Einde", posted: "Geplaatst", until: "Open tot",
-      langs_req: "Gevraagde talen", employer: "Werkgever", where: "Waar", about_job: "Over de functie",
-      as_published: "Tekst zoals gepubliceerd door de werkgever.", at_resort: "Vacatures in dit skigebied",
-      jobs_in: "Vacatures in", all_jobs: "Alle skivacatures", snow_here: "Sneeuw in dit skigebied vandaag",
-      top: "Top", countries: "Per land", resorts: "Per skigebied",
-      gone: "Deze vacature staat niet meer online bij de werkgever.", alert_title: "Nieuwe vacatures per e-mail",
-      alert_lede: "Maximaal één korte e-mail per dag, alleen wanneer er nieuwe passende vacatures zijn. Afmelden met één klik.",
-      email: "Je e-mailadres", subscribe: "Stuur mij nieuwe vacatures", alert_uses: "Gebruikt de hierboven gekozen filters.",
-      alert_sent: "Bijna klaar: open de e-mail die we zojuist stuurden en bevestig.",
-      alert_err: "Dat is niet gelukt. Controleer het adres en probeer het opnieuw.",
-      per_hour: "per uur", per_day: "per dag", per_week: "per week", per_biweekly: "per twee weken",
-      per_month: "per maand", per_year: "per jaar", snow_map: "Sneeuwkaart", all_resorts: "Skigebieden",
-      reports: "Sneeuwberichten",
-      footer: "Elke vacature komt van de eigen carrièrepagina van de werkgever en wordt elke dag gecontroleerd. Gesloten vacatures verdwijnen hier ook.",
-      about: "Over", privacy: "Privacy", getting_there: "Bereikbaarheid", living_there: "Wonen ter plaatse",
-      gt_train: "Treinstation", gt_small_stop: "Dichterbij gelegen kleine treinhalte",
-      gt_no_train: "Geen treinstation binnen 100 km", gt_rail_train: "Trein bij de werkplek",
-      gt_rail_funicular: "Kabelspoorweg", gt_rail_tram: "Tram / lightrail", gt_bus: "Bushalte",
-      gt_no_bus: "Geen bushalte in de buurt gevonden", stops_near: "haltes binnen 1 km",
-      gt_city_station: "Groot stadsstation", gt_airport: "Dichtstbijzijnde luchthaven",
-      gt_intl_airport: "Grote internationale luchthaven", approx: "ongeveer", by_road: "over de weg",
-      walk: "te voet", carfree: "Autovrij", cf_yes: "Ja", cf_partly: "Gedeeltelijk", cf_hard: "Lastig",
-      cf_rail: "een trein of kabelspoorweg stopt op korte loopafstand",
-      cf_bus_rail: "een bushalte op korte loopafstand en een treinstation binnen bereik",
-      cf_bus: "er is een bushalte op loopafstand, maar geen treinstation dichtbij",
-      cf_station: "een treinstation is dichtbij, maar er is hier geen bushalte gevonden",
-      cf_rail_far: "een treinhalte is in de buurt, maar verder dan een korte wandeling",
-      cf_none: "geen treinstation of bushalte dichtbij: reken op een auto of carpool",
-      svc_supermarket: "Supermarkt", svc_grocery: "Levensmiddelenwinkel", svc_pharmacy: "Apotheek",
-      svc_doctor: "Arts", svc_hospital: "Ziekenhuis", svc_cash: "Bank / geldautomaat",
-      lodging: "Budgetaccommodaties", hostels: "hostels binnen 20 km", campsites: "campings",
-      camp_note: "veel zijn in de winter gesloten", nearest: "dichtstbijzijnde",
-      resort_heights: "Hoogte skigebied", base: "Dal", snow_usually: "Meestal sneeuw op de grond",
-      xmas_snow: "Sneeuw met Kerst", in10: "van de 10 voorgaande winters", till_least: "minstens tot",
-      at_alt: "op", opens: "opent", closes: "sluit",
-      est_note: "Afstanden zijn hemelsbreed; wegafstanden en reistijden zijn grove schattingen.",
-      bus_note: "Bussen rijden buiten en tijdens het seizoen vaak anders: bekijk vooraf de dienstregeling.",
-      see_job: "Alle details (bus, winkels, arts, budgetverblijven) op elke vacaturepagina.",
-      near_train: "Treinstation", within5: "binnen 5 km", within15: "binnen 15 km", within40: "binnen 40 km",
-      sort: "Sorteren op", sort_new: "Nieuwste", sort_train: "Dichtst bij een treinstation", get_app: "Download de app"
-    },
-    cat: {
-      lift: "Liften", ski_school: "Skischool", rental: "Verhuur & onderhoud", patrol: "Pistendienst",
-      snowmaking: "Besneeuwing", food_beverage: "Horeca", hotel_housekeeping: "Hotel & huishouding",
-      guest_service: "Gastenservice & kassa", retail: "Winkels", maintenance: "Pisteonderhoud & techniek",
-      office: "Kantoor", other: "Overig"
-    },
-    emp: {
-      seasonal: "Seizoenswerk", year_round: "Het hele jaar", full_time: "Voltijd",
-      part_time: "Deeltijd", internship: "Stage"
-    },
-    lang: {
-      en: "Engels", de: "Duits", fr: "Frans", it: "Italiaans", es: "Spaans",
-      nl: "Nederlands", sv: "Zweeds", no: "Noors"
-    },
-    country: {
-      US: "Verenigde Staten", CA: "Canada", FR: "Frankrijk", CH: "Zwitserland", AT: "Oostenrijk",
-      IT: "Italië", DE: "Duitsland", ES: "Spanje", AD: "Andorra", SE: "Zweden",
-      NO: "Noorwegen", FI: "Finland", MA: "Marokko", SI: "Slovenië", LI: "Liechtenstein"
-    },
-    months: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
-  };
-  function mergeNL(d) {
-    var out = d || { t: {}, cat: {}, emp: {}, lang: {}, country: {}, months: {} };
-    ["t", "cat", "emp", "lang", "country"].forEach(function (grp) {
-      out[grp] = out[grp] || {};
-      Object.keys(NL[grp]).forEach(function (k) {
-        out[grp][k] = out[grp][k] || {};
-        if (!out[grp][k].nl) out[grp][k].nl = NL[grp][k];
-      });
-    });
-    out.months = out.months || {};
-    if (!out.months.nl) out.months.nl = NL.months;
-    return out;
-  }
+  var LANGS = { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ar: "العربية" };
   var root = document.documentElement.getAttribute("data-root") || "/";
   function pickLang() {
     var q = new URLSearchParams(location.search).get("lang");
@@ -262,8 +176,7 @@
 
   function i18n() {
     return fetch(root + "jobs/i18n.json").then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d || lang === "nl") { I = mergeNL(d); translate(); } return I; })
-      .catch(function () { if (lang === "nl") { I = mergeNL(null); translate(); } return I; /* English stays */ });
+      .then(function (d) { if (d) { I = d; translate(); } return d; }).catch(function () { return null; /* English stays */ });
   }
   setLangAttrs(); langMenu();
   if (form && list) initList();
