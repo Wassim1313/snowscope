@@ -1357,11 +1357,47 @@
       ".ag-bar .ag-bt small{display:block;font-size:11.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".ag-bar .ag-go{flex:none;padding:8px 13px;border-radius:10px;background:#1463F3;color:#fff!important;text-decoration:none;font-size:12.5px;font-weight:800;white-space:nowrap}" +
       ".ag-bar .ag-bx{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#cbd5e1;font-size:14px;cursor:pointer;display:grid;place-items:center}" +
+      ".ag-dskpill{position:fixed;right:18px;bottom:18px;z-index:9989;display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 11px;border-radius:999px;" +
+      "background:#0b1220;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer;font-family:Inter,system-ui,-apple-system,sans-serif;animation:agPop .24s ease-out}" +
+      ".ag-dskpill:hover{background:#1463F3;border-color:rgba(255,255,255,.35)}" +
+      ".ag-dskpill img{width:28px;height:28px;border-radius:7px}.ag-dskpill b{font-size:13px;font-weight:750}.ag-dskpill small{font-size:11px;color:#cbd5e1;display:block}" +
+      ".ag-dskpill .ag-px{margin-left:4px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#cbd5e1;font-size:12px;cursor:pointer;display:grid;place-items:center}" +
       "@media (max-width:480px){.ag-card{padding:20px 18px 16px;border-radius:22px}.ag-h{font-size:20px}.ag-acts.two{grid-template-columns:1fr}}";
     document.head.appendChild(st);
   }
   const SVG_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13 12l-9.4 9.8c-.4-.3-.6-.8-.6-1.4V3.6c0-.6.2-1.1.6-1.4z"/><path fill="#00F076" d="M16.4 8.7 13 12 3.6 2.2c.3-.2.9-.2 1.4.1z"/><path fill="#FF3A44" d="M16.4 15.3 5 21.7c-.5.3-1.1.3-1.4.1L13 12z"/><path fill="#FFD500" d="M20.7 10.6c.9.5.9 1.4 0 1.9l-4.3 2.8L13 12l3.4-3.3z"/></svg>';
+
+  function showDesktopAppPill() {
+    try {
+      if (inApp() || isNative() || BOT || AG_SKIP.test(location.pathname)) return;
+      if (platform() !== "desktop" || document.querySelector(".ag-dskpill")) return;
+      if ((store.get("ss_agdsk_hide") || 0) > Date.now()) return;
+      agInjectCss();
+      const lg = agLang(), L = AG_COPY[lg];
+      const pill = document.createElement("div");
+      pill.className = "ag-dskpill";
+      pill.setAttribute("role", "button");
+      pill.tabIndex = 0;
+      pill.innerHTML =
+        '<img src="' + esc(ROOT + "icon-192.png") + '" alt="SnowScope" width="28" height="28">' +
+        '<div><b>' + esc(L.bar_t) + '</b><small>' + esc(L.bar_s) + '</small></div>' +
+        '<button type="button" class="ag-px" aria-label="Close">✕</button>';
+      pill.querySelector(".ag-px").addEventListener("click", (e) => {
+        e.stopPropagation();
+        store.set("ss_agdsk_hide", Date.now() + AG_COOLDOWN_MS);
+        pill.remove();
+        hit("/web/app_pill/hide_desktop", "web");
+      });
+      pill.addEventListener("click", () => {
+        pill.remove();
+        hit("/web/app_pill/open_desktop", "web");
+        showAppGate("desktop");
+      });
+      document.body.appendChild(pill);
+      hit("/web/app_pill/show_desktop", "web", "agpill_show");
+    } catch { /* ignore */ }
+  }
 
   function showAppBar(forcePlatform) {
     try {
@@ -1453,6 +1489,7 @@
           hit("/web/app_gate/dismiss_" + p, "web", "ag_dismiss");
           track("app_gate_dismiss", { platform: p });
           if (p !== "desktop") setTimeout(() => showAppBar(p), 800);
+          else setTimeout(() => showDesktopAppPill(), 1200);
         }
       };
       const unlock = () => {
@@ -1493,9 +1530,17 @@
       const q = new URLSearchParams(location.search);
       if (q.get("appgate") === "1") { setTimeout(() => showAppGate(q.get("sim") || platform()), 350); return; }
     } catch { /* ignore */ }
-    // On mobile blog & jobs landing pages (e.g. ChatGPT / Google referrals), show slim bar after 12 s
-    if (platform() !== "desktop" && /^\/(blog|jobs)\//.test(location.pathname)) {
-      setTimeout(() => { if (HUMAN && !agOpen) showAppBar(); }, 12000);
+    // On mobile landing pages (Google / ChatGPT referrals: blog, jobs, resorts, christmas, planner), show slim bar after 12-15 s
+    if (platform() !== "desktop" && (/^\/(blog|jobs|resorts)\//.test(location.pathname) || /^\/(christmas|planner)\.html/.test(location.pathname))) {
+      setTimeout(() => { if (HUMAN && !agOpen) showAppBar(); }, 13000);
+    }
+    // On desktop, track page views in this session: after 2+ pages (e.g. engaged Google/ChatGPT explorers), show sleek corner app pill
+    if (platform() === "desktop") {
+      try {
+        const pv = (parseInt(sessionStorage.getItem("ss_dsk_pv") || "0", 10) || 0) + 1;
+        sessionStorage.setItem("ss_dsk_pv", String(pv));
+        if (pv >= 2) setTimeout(() => { if (HUMAN && !agOpen) showDesktopAppPill(); }, 8000);
+      } catch { /* private */ }
     }
     const alreadySess = (() => { try { return sessionStorage.getItem("ss_appgate_sess") === "1"; } catch { return false; } })();
     const lastAt = Number(store.get("ss_appgate_at") || 0);

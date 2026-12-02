@@ -1223,7 +1223,25 @@
     // #lang=xx (the blog's links since 2026-11-22: a fragment is not a new URL for Google, ?lang=xx was), dropped from the address
     const hm = /^#lang=([a-z]{2})$/.exec(location.hash);
     if (hm) { q = q || hm[1]; try { history.replaceState(history.state, "", location.pathname + location.search); } catch { /* old browser */ } }
-    if (q && LANGS[q]) { try { localStorage.setItem("ss_lang", q); } catch { /* private */ } return q; }
+    if (q && LANGS[q]) {
+      try { localStorage.setItem("ss_lang", q); } catch { /* private */ }
+      // SEO Fix (2026-12-02): if a static localized URL exists (e.g. /resorts/soelden.de.html), redirect ?lang=de there;
+      // otherwise strip ?lang= from the visible URL so duplicate query URLs don't get shared/indexed.
+      try {
+        const sp = new URLSearchParams(location.search);
+        if (sp.has("lang")) {
+          const alt = document.querySelector('link[rel="alternate"][hreflang="' + q + '"]');
+          if (alt && alt.href) {
+            const u = new URL(alt.href, location.href);
+            if (u.pathname !== location.pathname) { location.replace(u.href + location.hash); return q; }
+          }
+          sp.delete("lang");
+          const qs = sp.toString();
+          history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        }
+      } catch { /* ignore */ }
+      return q;
+    }
     const dl = document.documentElement.dataset.lang;        // a page written in one language (resorts/<slug>.<lang>.html)
     if (dl && LANGS[dl]) return dl;
     try { const s = localStorage.getItem("ss_lang"); if (s && LANGS[s]) return s; } catch { /* private */ }
