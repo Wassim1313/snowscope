@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -75,14 +75,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 21,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 28,
        "p50_cm": 125
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 13,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 15,
        "p50_cm": 115
       }
      },
@@ -120,7 +120,7 @@
    "cons": [
     "1,243 EUR per person"
    ],
-   "score": 66.3,
+   "score": 66.7,
    "score_parts": {
     "MONEY": 100,
     "SNOW": 33
@@ -173,22 +173,22 @@
      "cm": 105,
      "p20": 100,
      "p50": 105,
-     "p80": 105,
+     "p80": 110,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 35,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 13,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 17,
        "p50_cm": 105
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 100
+       "horizon_days": 31,
+       "snowfall_p50_cm": 14,
+       "p50_cm": 105
       }
      },
      "winters": 46
@@ -226,7 +226,7 @@
     "1,296 EUR per person",
     "6-day pass 720 CAD"
    ],
-   "score": 58.6,
+   "score": 58.9,
    "score_parts": {
     "MONEY": 90,
     "SNOW": 27
@@ -274,27 +274,27 @@
     "pass_multi"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 40,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
-     "p80": 50,
-     "p_ge50": 0.25,
+     "cm": 50,
+     "p20": 45,
+     "p50": 50,
+     "p80": 55,
+     "p_ge50": 0.55,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 27,
-       "p50_cm": 50
+       "horizon_days": 13,
+       "snowfall_p50_cm": 30,
+       "p50_cm": 55
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 28,
-       "p50_cm": 45
+       "horizon_days": 31,
+       "snowfall_p50_cm": 25,
+       "p50_cm": 50
       }
      },
      "winters": 46
@@ -324,19 +324,19 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.58,
+   "value_cm_per_eur": 0.65,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,251 EUR per person",
-    "~45 cm at the start",
+    "~50 cm at the start",
     "6-day pass 720 CAD"
    ],
-   "score": 51.2,
+   "score": 52.2,
    "score_parts": {
     "MONEY": 99,
-    "SNOW": 4
+    "SNOW": 6
    },
    "rank": 3
   },
@@ -385,21 +385,21 @@
      "cm": 95,
      "p20": 90,
      "p50": 95,
-     "p80": 110,
+     "p80": 105,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 150,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 53,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 50,
        "p50_cm": 100
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 52,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 47,
        "p50_cm": 95
       }
      },
@@ -439,10 +439,10 @@
     "~95 cm at the start",
     "6-day pass 827 CAD"
    ],
-   "score": 50.4,
+   "score": 50.6,
    "score_parts": {
     "MONEY": 78,
-    "SNOW": 23
+    "SNOW": 24
    },
    "rank": 4
   },
@@ -486,27 +486,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 245,
+    "now_cm": 240,
     "start": {
-     "cm": 295,
-     "p20": 275,
-     "p50": 295,
-     "p80": 320,
+     "cm": 290,
+     "p20": 280,
+     "p50": 290,
+     "p80": 310,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 250,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 88,
-       "p50_cm": 295
+       "horizon_days": 13,
+       "snowfall_p50_cm": 108,
+       "p50_cm": 290
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 133,
-       "p50_cm": 300
+       "horizon_days": 31,
+       "snowfall_p50_cm": 134,
+       "p50_cm": 295
       }
      },
      "winters": 46
@@ -536,9 +536,9 @@
     "pistes": "HIGH",
     "snow": "HIGH"
    },
-   "value_cm_per_eur": 3.21,
+   "value_cm_per_eur": 3.15,
    "pros": [
-    "~295 cm at the start",
+    "~290 cm at the start",
     "299 km of pistes",
     "36 lifts"
    ],
@@ -600,19 +600,19 @@
      "p20": 50,
      "p50": 55,
      "p80": 60,
-     "p_ge50": 0.82,
+     "p_ge50": 0.85,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 21,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 22,
        "p50_cm": 60
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
+       "horizon_days": 31,
        "snowfall_p50_cm": 23,
        "p50_cm": 55
       }
@@ -653,7 +653,7 @@
     "only 46 km of pistes",
     "~55 cm at the start"
    ],
-   "score": 44.8,
+   "score": 44.9,
    "score_parts": {
     "MONEY": 82,
     "SNOW": 8
@@ -712,14 +712,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 18,
-       "p50_cm": 65
+       "horizon_days": 13,
+       "snowfall_p50_cm": 20,
+       "p50_cm": 60
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 15,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 16,
        "p50_cm": 55
       }
      },
@@ -759,7 +759,7 @@
     "~60 cm at the start",
     "5-day pass 732 CAD"
    ],
-   "score": 36.6,
+   "score": 36.7,
    "score_parts": {
     "MONEY": 64,
     "SNOW": 10
@@ -806,7 +806,7 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 30,
     "start": {
      "cm": 35,
      "p20": 30,
@@ -818,14 +818,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
+       "horizon_days": 13,
        "snowfall_p50_cm": 16,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 17,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 14,
        "p50_cm": 35
       }
      },
@@ -911,26 +911,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 30,
     "start": {
      "cm": 35,
      "p20": 30,
      "p50": 35,
      "p80": 40,
-     "p_ge50": 0.05,
+     "p_ge50": 0.03,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
+       "horizon_days": 13,
        "snowfall_p50_cm": 20,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 9,
        "p50_cm": 30
       }
      },

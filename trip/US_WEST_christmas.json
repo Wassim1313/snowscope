@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -66,7 +66,7 @@
     "now_cm": 105,
     "start": {
      "cm": 120,
-     "p20": 115,
+     "p20": 110,
      "p50": 120,
      "p80": 130,
      "p_ge50": 1.0,
@@ -75,15 +75,15 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 22,
-       "p50_cm": 125
+       "horizon_days": 13,
+       "snowfall_p50_cm": 24,
+       "p50_cm": 120
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 26,
-       "p50_cm": 115
+       "horizon_days": 31,
+       "snowfall_p50_cm": 30,
+       "p50_cm": 120
       }
      },
      "winters": 46
@@ -171,24 +171,24 @@
    "snow": {
     "now_cm": 85,
     "start": {
-     "cm": 95,
-     "p20": 90,
-     "p50": 95,
-     "p80": 115,
+     "cm": 100,
+     "p20": 95,
+     "p50": 100,
+     "p80": 105,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 135,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 24,
-       "p50_cm": 105
+       "horizon_days": 13,
+       "snowfall_p50_cm": 33,
+       "p50_cm": 100
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 29,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 33,
        "p50_cm": 95
       }
      },
@@ -219,7 +219,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.78,
+   "value_cm_per_eur": 0.82,
    "pros": [
     "97 km of pistes",
     "skiing up to 3340 m"
@@ -227,121 +227,14 @@
    "cons": [
     "2,078 EUR per person",
     "nights from 129 EUR per person",
-    "~95 cm at the start"
+    "4-day pass 529 USD"
    ],
-   "score": 82.5,
+   "score": 85.3,
    "score_parts": {
     "MONEY": 93,
-    "SNOW": 72
+    "SNOW": 78
    },
    "rank": 2
-  },
-  {
-   "slug": "mammoth_mountain",
-   "label": "Mammoth Mountain",
-   "country": "US",
-   "area": "California",
-   "lat": 37.64435,
-   "lon": -119.00884,
-   "top_m": 3360,
-   "base_m": 2457,
-   "km": 86.0,
-   "lifts": 28,
-   "opens": "2026-11-05",
-   "pass_day_eur": 246.92,
-   "pass_day_walkup": 246.92,
-   "pass_day_multi_eur": 121.4,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 269.0,
-    "regular": 159.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day online advance purchase, dynamic pricing; resort's own range runs from $89 (early/late season) up to $269 on holidays, with a published general weekday adult rate near $209; regular mid-January midweek estimated below that weekday baseline",
-   "pass_src": "https://www.mammothmountain.com/plan-your-trip/tickets/winter-lift-tickets",
-   "night_eur": 128.51,
-   "food_day_eur": 59.67,
-   "stay_src": "estimate: Mammoth Lakes lodging is cheaper than the Colorado/Utah/Wyoming resorts in this list - booking sites show winter rates commonly $150-300+/night per room over peak weeks (vs ~$150 summer); on-mountain lunch and town dining are moderate, $20-30",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 60,
-    "start": {
-     "cm": 75,
-     "p20": 65,
-     "p50": 75,
-     "p80": 85,
-     "p_ge50": 0.97,
-     "basis": "ensemble+climatology",
-     "normal_cm": 90,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 30,
-       "p50_cm": 75
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 34,
-       "p50_cm": 75
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 900,
-    "food_eur": 418,
-    "total_eur": 2046,
-    "room_night_eur": 257,
-    "family4_pass_eur": 2549,
-    "family4_hotel_eur": 2699,
-    "family4_food_eur": 1462,
-    "family4_total_eur": 6710,
-    "family4_per_person_eur": 1678,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 1482,
-    "party_total_eur": 2046,
-    "left_eur": -1046,
-    "need_eur": 1046,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "HIGH",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 0.62,
-   "pros": [
-    "86 km of pistes",
-    "skiing up to 3360 m"
-   ],
-   "cons": [
-    "2,046 EUR per person",
-    "nights from 129 EUR per person",
-    "~75 cm at the start"
-   ],
-   "score": 72.2,
-   "score_parts": {
-    "MONEY": 94,
-    "SNOW": 50
-   },
-   "rank": 3
   },
   {
    "slug": "big_sky",
@@ -388,21 +281,21 @@
      "cm": 80,
      "p20": 80,
      "p50": 80,
-     "p80": 95,
+     "p80": 90,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 130,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 90
+       "horizon_days": 13,
+       "snowfall_p50_cm": 15,
+       "p50_cm": 85
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 11,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 12,
        "p50_cm": 80
       }
      },
@@ -449,7 +342,7 @@
     "MONEY": 88,
     "SNOW": 56
    },
-   "rank": 4
+   "rank": 3
   },
   {
    "slug": "park_city",
@@ -503,14 +396,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 22,
-       "p50_cm": 75
+       "horizon_days": 13,
+       "snowfall_p50_cm": 31,
+       "p50_cm": 70
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 29,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 33,
        "p50_cm": 70
       }
      },
@@ -557,7 +450,221 @@
     "MONEY": 92,
     "SNOW": 44
    },
+   "rank": 4
+  },
+  {
+   "slug": "mammoth_mountain",
+   "label": "Mammoth Mountain",
+   "country": "US",
+   "area": "California",
+   "lat": 37.64435,
+   "lon": -119.00884,
+   "top_m": 3360,
+   "base_m": 2457,
+   "km": 86.0,
+   "lifts": 28,
+   "opens": "2026-11-05",
+   "pass_day_eur": 246.92,
+   "pass_day_walkup": 246.92,
+   "pass_day_multi_eur": 121.4,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 269.0,
+    "regular": 159.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day online advance purchase, dynamic pricing; resort's own range runs from $89 (early/late season) up to $269 on holidays, with a published general weekday adult rate near $209; regular mid-January midweek estimated below that weekday baseline",
+   "pass_src": "https://www.mammothmountain.com/plan-your-trip/tickets/winter-lift-tickets",
+   "night_eur": 128.51,
+   "food_day_eur": 59.67,
+   "stay_src": "estimate: Mammoth Lakes lodging is cheaper than the Colorado/Utah/Wyoming resorts in this list - booking sites show winter rates commonly $150-300+/night per room over peak weeks (vs ~$150 summer); on-mountain lunch and town dining are moderate, $20-30",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 60,
+    "start": {
+     "cm": 65,
+     "p20": 60,
+     "p50": 65,
+     "p80": 80,
+     "p_ge50": 0.99,
+     "basis": "ensemble+climatology",
+     "normal_cm": 90,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 14,
+       "p50_cm": 65
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 20,
+       "p50_cm": 65
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 728,
+    "hotel_eur": 900,
+    "food_eur": 418,
+    "total_eur": 2046,
+    "room_night_eur": 257,
+    "family4_pass_eur": 2549,
+    "family4_hotel_eur": 2699,
+    "family4_food_eur": 1462,
+    "family4_total_eur": 6710,
+    "family4_per_person_eur": 1678,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 1482,
+    "party_total_eur": 2046,
+    "left_eur": -1046,
+    "need_eur": 1046,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "HIGH",
+    "snow": "MID"
+   },
+   "value_cm_per_eur": 0.54,
+   "pros": [
+    "86 km of pistes",
+    "skiing up to 3360 m"
+   ],
+   "cons": [
+    "2,046 EUR per person",
+    "nights from 129 EUR per person",
+    "~65 cm at the start"
+   ],
+   "score": 66.6,
+   "score_parts": {
+    "MONEY": 94,
+    "SNOW": 39
+   },
    "rank": 5
+  },
+  {
+   "slug": "jackson_hole",
+   "label": "Jackson Hole",
+   "country": "US",
+   "area": "Wyoming",
+   "lat": 43.60325,
+   "lon": -110.84999,
+   "top_m": 3169,
+   "base_m": 1929,
+   "km": 78.0,
+   "lifts": 17,
+   "opens": "2026-11-27",
+   "pass_day_eur": 265.28,
+   "pass_day_walkup": 265.28,
+   "pass_day_multi_eur": 121.4,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 289.0,
+    "regular": 225.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day online advance purchase; $289/day reported specifically for the Christmas Day-New Year's Day window, $225 is the published regular weekday rate; day tickets are sold online in limited date-based price tiers that rise as each tier sells out, so booking early matters more here than at most resorts",
+   "pass_src": "https://www.powder.com/news/jackson-hole-lift-ticket-sale",
+   "night_eur": 201.95,
+   "food_day_eur": 82.61,
+   "stay_src": "estimate: Teton Village/Jackson Hole lodging is expensive and skews luxury (Four Seasons ~$569-683/night, Gravity Haus ~$400-410/night, Hotel Terra ~$1,029/night per room); per-person-sharing figure reflects a mid-tier (Gravity Haus-level) double room over Christmas week; apres-ski dining is pricey",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 65,
+    "start": {
+     "cm": 85,
+     "p20": 75,
+     "p50": 85,
+     "p80": 90,
+     "p_ge50": 1.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 125,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 29,
+       "p50_cm": 80
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 42,
+       "p50_cm": 85
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 728,
+    "hotel_eur": 1414,
+    "food_eur": 578,
+    "total_eur": 2720,
+    "room_night_eur": 404,
+    "family4_pass_eur": 2549,
+    "family4_hotel_eur": 4241,
+    "family4_food_eur": 2024,
+    "family4_total_eur": 8814,
+    "family4_per_person_eur": 2204,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 1592,
+    "party_total_eur": 2720,
+    "left_eur": -1720,
+    "need_eur": 1720,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "HIGH",
+    "snow": "MID"
+   },
+   "value_cm_per_eur": 0.7,
+   "pros": [
+    "78 km of pistes",
+    "skiing up to 3169 m"
+   ],
+   "cons": [
+    "2,720 EUR per person",
+    "nights from 202 EUR per person",
+    "~85 cm at the start"
+   ],
+   "score": 60.9,
+   "score_parts": {
+    "MONEY": 61,
+    "SNOW": 61
+   },
+   "rank": 6
   },
   {
    "slug": "breckenridge_ski_resort",
@@ -605,20 +712,20 @@
      "p20": 45,
      "p50": 45,
      "p80": 55,
-     "p_ge50": 0.28,
+     "p_ge50": 0.31,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 19,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 24,
        "p50_cm": 50
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 15,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 18,
        "p50_cm": 45
       }
      },
@@ -664,113 +771,6 @@
    "score_parts": {
     "MONEY": 100,
     "SNOW": 17
-   },
-   "rank": 6
-  },
-  {
-   "slug": "jackson_hole",
-   "label": "Jackson Hole",
-   "country": "US",
-   "area": "Wyoming",
-   "lat": 43.60325,
-   "lon": -110.84999,
-   "top_m": 3169,
-   "base_m": 1929,
-   "km": 78.0,
-   "lifts": 17,
-   "opens": "2026-11-27",
-   "pass_day_eur": 265.28,
-   "pass_day_walkup": 265.28,
-   "pass_day_multi_eur": 121.4,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 289.0,
-    "regular": 225.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day online advance purchase; $289/day reported specifically for the Christmas Day-New Year's Day window, $225 is the published regular weekday rate; day tickets are sold online in limited date-based price tiers that rise as each tier sells out, so booking early matters more here than at most resorts",
-   "pass_src": "https://www.powder.com/news/jackson-hole-lift-ticket-sale",
-   "night_eur": 201.95,
-   "food_day_eur": 82.61,
-   "stay_src": "estimate: Teton Village/Jackson Hole lodging is expensive and skews luxury (Four Seasons ~$569-683/night, Gravity Haus ~$400-410/night, Hotel Terra ~$1,029/night per room); per-person-sharing figure reflects a mid-tier (Gravity Haus-level) double room over Christmas week; apres-ski dining is pricey",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 60,
-    "start": {
-     "cm": 75,
-     "p20": 70,
-     "p50": 75,
-     "p80": 90,
-     "p_ge50": 1.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 125,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 21,
-       "p50_cm": 80
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 35,
-       "p50_cm": 75
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 1414,
-    "food_eur": 578,
-    "total_eur": 2720,
-    "room_night_eur": 404,
-    "family4_pass_eur": 2549,
-    "family4_hotel_eur": 4241,
-    "family4_food_eur": 2024,
-    "family4_total_eur": 8814,
-    "family4_per_person_eur": 2204,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 1592,
-    "party_total_eur": 2720,
-    "left_eur": -1720,
-    "need_eur": 1720,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "HIGH",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 0.62,
-   "pros": [
-    "78 km of pistes",
-    "skiing up to 3169 m"
-   ],
-   "cons": [
-    "2,720 EUR per person",
-    "nights from 202 EUR per person",
-    "~75 cm at the start"
-   ],
-   "score": 55.3,
-   "score_parts": {
-    "MONEY": 61,
-    "SNOW": 50
    },
    "rank": 7
   },
@@ -819,21 +819,21 @@
      "cm": 40,
      "p20": 35,
      "p50": 40,
-     "p80": 50,
-     "p_ge50": 0.19,
+     "p80": 45,
+     "p_ge50": 0.15,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 17,
-       "p50_cm": 45
+       "horizon_days": 13,
+       "snowfall_p50_cm": 21,
+       "p50_cm": 40
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 22,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 24,
        "p50_cm": 40
       }
      },
@@ -927,22 +927,22 @@
      "cm": 30,
      "p20": 25,
      "p50": 30,
-     "p80": 45,
-     "p_ge50": 0.17,
+     "p80": 40,
+     "p_ge50": 0.13,
      "basis": "ensemble+climatology",
      "normal_cm": 110,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 18,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 26,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 25
+       "horizon_days": 31,
+       "snowfall_p50_cm": 18,
+       "p50_cm": 30
       }
      },
      "winters": 46
@@ -1029,26 +1029,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 75,
+    "now_cm": 80,
     "start": {
      "cm": 90,
      "p20": 85,
      "p50": 90,
-     "p80": 100,
+     "p80": 95,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 12,
-       "snowfall_p50_cm": 26,
-       "p50_cm": 95
+       "horizon_days": 13,
+       "snowfall_p50_cm": 31,
+       "p50_cm": 90
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 27,
+       "horizon_days": 31,
+       "snowfall_p50_cm": 28,
        "p50_cm": 90
       }
      },

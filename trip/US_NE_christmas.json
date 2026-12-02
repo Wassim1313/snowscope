@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -65,25 +65,25 @@
    "snow": {
     "now_cm": 5,
     "start": {
-     "cm": 10,
+     "cm": 15,
      "p20": 10,
-     "p50": 10,
+     "p50": 15,
      "p80": 20,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 11,
+       "snowfall_p50_cm": 12,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 10
+       "horizon_days": 32,
+       "snowfall_p50_cm": 18,
+       "p50_cm": 15
       }
      },
      "winters": 46
@@ -113,19 +113,19 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.14,
+   "value_cm_per_eur": 0.2,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,500 EUR per person",
     "only 41 km of pistes",
-    "~10 cm at the start"
+    "~15 cm at the start"
    ],
-   "score": 66.7,
+   "score": 83.3,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 33
+    "SNOW": 67
    },
    "rank": 1
   },
@@ -175,21 +175,21 @@
      "p20": 15,
      "p50": 20,
      "p80": 25,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 25
+       "snowfall_p50_cm": 10,
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 15
+       "horizon_days": 32,
+       "snowfall_p50_cm": 10,
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -281,21 +281,21 @@
      "p20": 15,
      "p50": 20,
      "p80": 25,
-     "p_ge50": 0.02,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 14,
+       "snowfall_p50_cm": 15,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 15
+       "horizon_days": 32,
+       "snowfall_p50_cm": 11,
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -384,10 +384,10 @@
     "now_cm": 10,
     "start": {
      "cm": 15,
-     "p20": 15,
+     "p20": 10,
      "p50": 15,
-     "p80": 25,
-     "p_ge50": 0.01,
+     "p80": 20,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
@@ -395,12 +395,12 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 10,
-       "p50_cm": 20
+       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 11,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 20,
        "p50_cm": 15
       }
      },
@@ -448,6 +448,112 @@
    "rank": 4
   },
   {
+   "slug": "loon_mountain_resort",
+   "label": "Loon Mountain",
+   "country": "US",
+   "area": "New Hampshire",
+   "lat": 44.04903,
+   "lon": -71.63661,
+   "top_m": 929,
+   "base_m": 262,
+   "km": 46.0,
+   "lifts": 12,
+   "opens": "2026-11-21",
+   "pass_day_eur": 160.64,
+   "pass_day_walkup": 160.64,
+   "pass_day_multi_eur": 121.4,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 175.0,
+    "regular": 99.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner (Boyne) resort; search results showed a wide and inconsistent range (from $89 far in advance up to a $159 'weekday' figure), so the holiday price here is an estimate toward the upper end of that range rather than a single confirmed published figure",
+   "pass_src": "estimate based on https://www.loonmtn.com/lift-tickets/day-ticket and https://www.onthesnow.com/new-hampshire/loon-mountain/lift-tickets (dynamic calendar prices not statically retrievable, Nov 2026)",
+   "night_eur": 128.51,
+   "food_day_eur": 55.08,
+   "stay_src": "estimate: Lincoln NH area hotels (e.g. RiverWalk Resort at Loon Mountain) reported around $260-$291/night total during peak season, halved per person sharing a double room; NH has no sales tax which slightly lowers food costs",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 0,
+    "start": {
+     "cm": 10,
+     "p20": 5,
+     "p50": 10,
+     "p80": 15,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 25,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 7,
+       "p50_cm": 5
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 20,
+       "p50_cm": 10
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 728,
+    "hotel_eur": 900,
+    "food_eur": 386,
+    "total_eur": 2014,
+    "room_night_eur": 257,
+    "family4_pass_eur": 2549,
+    "family4_hotel_eur": 2699,
+    "family4_food_eur": 1349,
+    "family4_total_eur": 6597,
+    "family4_per_person_eur": 1649,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 964,
+    "party_total_eur": 2014,
+    "left_eur": -1014,
+    "need_eur": 1014,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "LOW",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.08,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "2,014 EUR per person",
+    "nights from 129 EUR per person",
+    "only 46 km of pistes"
+   ],
+   "score": 26.6,
+   "score_parts": {
+    "MONEY": 20,
+    "SNOW": 33
+   },
+   "rank": 5
+  },
+  {
    "slug": "mount_snow",
    "label": "Mount Snow",
    "country": "US",
@@ -492,7 +598,7 @@
      "cm": 5,
      "p20": 0,
      "p50": 5,
-     "p80": 15,
+     "p80": 10,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
@@ -500,14 +606,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 10
+       "snowfall_p50_cm": 9,
+       "p50_cm": 5
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 0
+       "horizon_days": 32,
+       "snowfall_p50_cm": 11,
+       "p50_cm": 5
       }
      },
      "winters": 46
@@ -551,7 +657,7 @@
     "MONEY": 52,
     "SNOW": 0
    },
-   "rank": 5
+   "rank": 6
   },
   {
    "slug": "okemo_mountain",
@@ -607,13 +713,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 8,
-       "p50_cm": 10
+       "p50_cm": 5
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 0
+       "horizon_days": 32,
+       "snowfall_p50_cm": 9,
+       "p50_cm": 5
       }
      },
      "winters": 46
@@ -657,7 +763,7 @@
     "MONEY": 48,
     "SNOW": 0
    },
-   "rank": 6
+   "rank": 7
   },
   {
    "slug": "killington",
@@ -704,7 +810,7 @@
      "cm": 5,
      "p20": 0,
      "p50": 5,
-     "p80": 15,
+     "p80": 10,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
@@ -712,14 +818,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 8,
+       "snowfall_p50_cm": 10,
        "p50_cm": 10
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 0
+       "horizon_days": 32,
+       "snowfall_p50_cm": 11,
+       "p50_cm": 5
       }
      },
      "winters": 46
@@ -761,112 +867,6 @@
    "score": 16.6,
    "score_parts": {
     "MONEY": 33,
-    "SNOW": 0
-   },
-   "rank": 7
-  },
-  {
-   "slug": "loon_mountain_resort",
-   "label": "Loon Mountain",
-   "country": "US",
-   "area": "New Hampshire",
-   "lat": 44.04903,
-   "lon": -71.63661,
-   "top_m": 929,
-   "base_m": 262,
-   "km": 46.0,
-   "lifts": 12,
-   "opens": "2026-11-21",
-   "pass_day_eur": 160.64,
-   "pass_day_walkup": 160.64,
-   "pass_day_multi_eur": 121.4,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 175.0,
-    "regular": 99.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner (Boyne) resort; search results showed a wide and inconsistent range (from $89 far in advance up to a $159 'weekday' figure), so the holiday price here is an estimate toward the upper end of that range rather than a single confirmed published figure",
-   "pass_src": "estimate based on https://www.loonmtn.com/lift-tickets/day-ticket and https://www.onthesnow.com/new-hampshire/loon-mountain/lift-tickets (dynamic calendar prices not statically retrievable, Nov 2026)",
-   "night_eur": 128.51,
-   "food_day_eur": 55.08,
-   "stay_src": "estimate: Lincoln NH area hotels (e.g. RiverWalk Resort at Loon Mountain) reported around $260-$291/night total during peak season, halved per person sharing a double room; NH has no sales tax which slightly lowers food costs",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 0,
-    "start": {
-     "cm": 5,
-     "p20": 5,
-     "p50": 5,
-     "p80": 15,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 25,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 9,
-       "p50_cm": 10
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 5
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 900,
-    "food_eur": 386,
-    "total_eur": 2014,
-    "room_night_eur": 257,
-    "family4_pass_eur": 2549,
-    "family4_hotel_eur": 2699,
-    "family4_food_eur": 1349,
-    "family4_total_eur": 6597,
-    "family4_per_person_eur": 1649,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 964,
-    "party_total_eur": 2014,
-    "left_eur": -1014,
-    "need_eur": 1014,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "LOW",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.04,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "2,014 EUR per person",
-    "nights from 129 EUR per person",
-    "only 46 km of pistes"
-   ],
-   "score": 10.0,
-   "score_parts": {
-    "MONEY": 20,
     "SNOW": 0
    },
    "rank": 8
@@ -916,7 +916,7 @@
      "cm": 5,
      "p20": 0,
      "p50": 5,
-     "p80": 15,
+     "p80": 10,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
@@ -924,14 +924,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 10
+       "snowfall_p50_cm": 10,
+       "p50_cm": 5
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 0
+       "horizon_days": 32,
+       "snowfall_p50_cm": 11,
+       "p50_cm": 5
       }
      },
      "winters": 46

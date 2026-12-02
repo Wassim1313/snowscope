@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -69,20 +69,20 @@
      "p20": 75,
      "p50": 80,
      "p80": 90,
-     "p_ge50": 1.0,
+     "p_ge50": 0.99,
      "basis": "ensemble+climatology",
      "normal_cm": 120,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 2,
-       "p50_cm": 85
+       "snowfall_p50_cm": 1,
+       "p50_cm": 80
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 15,
        "p50_cm": 80
       }
      },
@@ -122,10 +122,10 @@
     "~80 cm at the start",
     "10 lifts, queues on peak days"
    ],
-   "score": 68.2,
+   "score": 67.2,
    "score_parts": {
     "MONEY": 96,
-    "SNOW": 40
+    "SNOW": 38
    },
    "rank": 1
   },
@@ -174,22 +174,22 @@
      "cm": 60,
      "p20": 55,
      "p50": 60,
-     "p80": 70,
-     "p_ge50": 0.95,
+     "p80": 75,
+     "p_ge50": 0.98,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
+       "snowfall_p50_cm": 2,
        "p50_cm": 60
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 60
+       "horizon_days": 32,
+       "snowfall_p50_cm": 16,
+       "p50_cm": 65
       }
      },
      "winters": 46
@@ -229,10 +229,10 @@
     "~60 cm at the start",
     "10 lifts, queues on peak days"
    ],
-   "score": 60.0,
+   "score": 59.5,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 20
+    "SNOW": 19
    },
    "rank": 2
   },
@@ -278,25 +278,25 @@
    "snow": {
     "now_cm": 55,
     "start": {
-     "cm": 65,
+     "cm": 60,
      "p20": 55,
-     "p50": 65,
-     "p80": 70,
-     "p_ge50": 0.96,
+     "p50": 60,
+     "p80": 75,
+     "p_ge50": 0.98,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 65
+       "snowfall_p50_cm": 2,
+       "p50_cm": 60
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 60
+       "horizon_days": 32,
+       "snowfall_p50_cm": 16,
+       "p50_cm": 65
       }
      },
      "winters": 46
@@ -326,129 +326,22 @@
     "pistes": "LOW",
     "snow": "MID"
    },
-   "value_cm_per_eur": 1.8,
+   "value_cm_per_eur": 1.66,
    "pros": [
     "6-day pass 217 EUR",
     "cheap places to stay"
    ],
    "cons": [
     "only 36 km of pistes",
-    "~65 cm at the start",
+    "~60 cm at the start",
     "9 lifts, queues on peak days"
    ],
-   "score": 60.0,
+   "score": 57.0,
    "score_parts": {
     "MONEY": 95,
-    "SNOW": 25
+    "SNOW": 19
    },
    "rank": 3
-  },
-  {
-   "slug": "gletscher_skigebiet_zugspitze_ski_resort_zugspit",
-   "label": "Zugspitze",
-   "country": "DE",
-   "area": "Bavaria",
-   "lat": 47.41297,
-   "lon": 10.98583,
-   "top_m": 2627,
-   "base_m": 995,
-   "km": 16.0,
-   "lifts": 38,
-   "opens": "2026-11-27",
-   "pass_day_eur": 70.5,
-   "pass_day_walkup": 70.5,
-   "pass_day_multi_eur": 59.93,
-   "pass_multi": {
-    "days": 6,
-    "price": 359.55,
-    "ccy": "EUR",
-    "per_day": 59.93,
-    "estimated": true,
-    "note": "estimate: 0.85 x day pass x 6; zugspitze.de unreachable this session (WebFetch/WebSearch blocked)",
-    "src": "https://zugspitze.de"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 70.5,
-    "regular": 70.5
-   },
-   "pass_period": "holiday",
-   "pass_note": "online; 78 EUR at the desk",
-   "pass_src": "https://zugspitze.de",
-   "night_eur": 70.0,
-   "food_day_eur": 48.0,
-   "stay_src": "estimate: Garmisch / Grainau hotels; hut lunch 20.40 EUR, Schnitzel 23.90 EUR",
-   "estimates": [
-    "night_eur",
-    "food_day_eur",
-    "pass_multi"
-   ],
-   "snow": {
-    "now_cm": 85,
-    "start": {
-     "cm": 90,
-     "p20": 85,
-     "p50": 90,
-     "p80": 105,
-     "p_ge50": 1.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 115,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 16,
-       "p50_cm": 95
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 90
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 360,
-    "hotel_eur": 490,
-    "food_eur": 336,
-    "total_eur": 1186,
-    "room_night_eur": 140,
-    "family4_pass_eur": 1258,
-    "family4_hotel_eur": 1470,
-    "family4_food_eur": 1176,
-    "family4_total_eur": 3904,
-    "family4_per_person_eur": 976,
-    "pass_basis": "advance 6-day pass (estimate)",
-    "pass_walkup": 423,
-    "party_total_eur": 1186,
-    "left_eur": -186,
-    "need_eur": 186,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "LOW",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 1.5,
-   "pros": [
-    "38 lifts"
-   ],
-   "cons": [
-    "1,186 EUR per person",
-    "only 16 km of pistes",
-    "~90 cm at the start"
-   ],
-   "score": 57.5,
-   "score_parts": {
-    "MONEY": 65,
-    "SNOW": 50
-   },
-   "rank": 4
   },
   {
    "slug": "val_cenis",
@@ -495,21 +388,21 @@
      "cm": 65,
      "p20": 60,
      "p50": 65,
-     "p80": 70,
-     "p_ge50": 0.95,
+     "p80": 75,
+     "p_ge50": 0.98,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 2,
-       "p50_cm": 65
+       "snowfall_p50_cm": 1,
+       "p50_cm": 60
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 15,
        "p50_cm": 65
       }
      },
@@ -549,12 +442,12 @@
    "cons": [
     "~65 cm at the start"
    ],
-   "score": 57.2,
+   "score": 56.6,
    "score_parts": {
     "MONEY": 89,
-    "SNOW": 25
+    "SNOW": 24
    },
-   "rank": 5
+   "rank": 4
   },
   {
    "slug": "les_karellis",
@@ -601,21 +494,21 @@
      "cm": 55,
      "p20": 50,
      "p50": 55,
-     "p80": 65,
-     "p_ge50": 0.91,
+     "p80": 70,
+     "p_ge50": 0.9,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 3,
+       "snowfall_p50_cm": 1,
        "p50_cm": 55
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 13,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 16,
        "p50_cm": 55
       }
      },
@@ -655,12 +548,12 @@
     "only 45 km of pistes",
     "~55 cm at the start"
    ],
-   "score": 54.9,
+   "score": 54.6,
    "score_parts": {
     "MONEY": 95,
-    "SNOW": 15
+    "SNOW": 14
    },
-   "rank": 6
+   "rank": 5
   },
   {
    "slug": "la_thuile_ski",
@@ -716,13 +609,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 80
+       "snowfall_p50_cm": 3,
+       "p50_cm": 75
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 15,
        "p50_cm": 70
       }
      },
@@ -761,12 +654,12 @@
     "1,081 EUR per person",
     "~75 cm at the start"
    ],
-   "score": 54.3,
+   "score": 53.4,
    "score_parts": {
     "MONEY": 74,
-    "SNOW": 35
+    "SNOW": 33
    },
-   "rank": 7
+   "rank": 6
   },
   {
    "slug": "val_thorens",
@@ -810,10 +703,10 @@
    "snow": {
     "now_cm": 135,
     "start": {
-     "cm": 140,
+     "cm": 145,
      "p20": 135,
-     "p50": 140,
-     "p80": 150,
+     "p50": 145,
+     "p80": 155,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 150,
@@ -821,14 +714,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 145
+       "snowfall_p50_cm": 1,
+       "p50_cm": 140
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 140
+       "horizon_days": 32,
+       "snowfall_p50_cm": 20,
+       "p50_cm": 145
       }
      },
      "winters": 46
@@ -858,9 +751,9 @@
     "pistes": "HIGH",
     "snow": "HIGH"
    },
-   "value_cm_per_eur": 2.29,
+   "value_cm_per_eur": 2.37,
    "pros": [
-    "~140 cm at the start",
+    "~145 cm at the start",
     "141 km of pistes",
     "skiing up to 3221 m"
    ],
@@ -872,6 +765,113 @@
    "score_parts": {
     "MONEY": 0,
     "SNOW": 100
+   },
+   "rank": 7
+  },
+  {
+   "slug": "gletscher_skigebiet_zugspitze_ski_resort_zugspit",
+   "label": "Zugspitze",
+   "country": "DE",
+   "area": "Bavaria",
+   "lat": 47.41297,
+   "lon": 10.98583,
+   "top_m": 2627,
+   "base_m": 995,
+   "km": 16.0,
+   "lifts": 38,
+   "opens": "2026-11-27",
+   "pass_day_eur": 70.5,
+   "pass_day_walkup": 70.5,
+   "pass_day_multi_eur": 59.93,
+   "pass_multi": {
+    "days": 6,
+    "price": 359.55,
+    "ccy": "EUR",
+    "per_day": 59.93,
+    "estimated": true,
+    "note": "estimate: 0.85 x day pass x 6; zugspitze.de unreachable this session (WebFetch/WebSearch blocked)",
+    "src": "https://zugspitze.de"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 70.5,
+    "regular": 70.5
+   },
+   "pass_period": "holiday",
+   "pass_note": "online; 78 EUR at the desk",
+   "pass_src": "https://zugspitze.de",
+   "night_eur": 70.0,
+   "food_day_eur": 48.0,
+   "stay_src": "estimate: Garmisch / Grainau hotels; hut lunch 20.40 EUR, Schnitzel 23.90 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur",
+    "pass_multi"
+   ],
+   "snow": {
+    "now_cm": 60,
+    "start": {
+     "cm": 70,
+     "p20": 60,
+     "p50": 70,
+     "p80": 80,
+     "p_ge50": 0.98,
+     "basis": "ensemble+climatology",
+     "normal_cm": 115,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 15,
+       "p50_cm": 70
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 26,
+       "p50_cm": 70
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 360,
+    "hotel_eur": 490,
+    "food_eur": 336,
+    "total_eur": 1186,
+    "room_night_eur": 140,
+    "family4_pass_eur": 1258,
+    "family4_hotel_eur": 1470,
+    "family4_food_eur": 1176,
+    "family4_total_eur": 3904,
+    "family4_per_person_eur": 976,
+    "pass_basis": "advance 6-day pass (estimate)",
+    "pass_walkup": 423,
+    "party_total_eur": 1186,
+    "left_eur": -186,
+    "need_eur": 186,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "LOW",
+    "snow": "MID"
+   },
+   "value_cm_per_eur": 1.17,
+   "pros": [
+    "38 lifts"
+   ],
+   "cons": [
+    "1,186 EUR per person",
+    "only 16 km of pistes",
+    "~70 cm at the start"
+   ],
+   "score": 46.7,
+   "score_parts": {
+    "MONEY": 65,
+    "SNOW": 29
    },
    "rank": 8
   },
@@ -929,13 +929,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 10,
        "p50_cm": 80
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 12,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 18,
        "p50_cm": 75
       }
      },
@@ -974,119 +974,12 @@
     "1,260 EUR per person",
     "~75 cm at the start"
    ],
-   "score": 46.9,
+   "score": 46.1,
    "score_parts": {
     "MONEY": 59,
-    "SNOW": 35
+    "SNOW": 33
    },
    "rank": 9
-  },
-  {
-   "slug": "ovronnaz",
-   "label": "Ovronnaz",
-   "country": "CH",
-   "area": "Valais",
-   "lat": 46.20254,
-   "lon": 7.13818,
-   "top_m": 2456,
-   "base_m": 1340,
-   "km": 17.0,
-   "lifts": 7,
-   "opens": "2026-12-12",
-   "pass_day_eur": 71.01,
-   "pass_day_walkup": 71.01,
-   "pass_day_multi_eur": 60.36,
-   "pass_multi": {
-    "days": 6,
-    "price": 331.5,
-    "ccy": "CHF",
-    "per_day": 55.25,
-    "estimated": true,
-    "note": "estimate: 0.85 x day pass x 6; ovronnaz.ch unreachable this session (WebFetch/WebSearch blocked)",
-    "src": "https://www.ovronnaz.ch"
-   },
-   "pass_day_local": {
-    "ccy": "CHF",
-    "holiday": 65.0,
-    "regular": 65.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult day pass CHF 65",
-   "pass_src": "https://www.ovronnaz.ch",
-   "night_eur": 101.61,
-   "food_day_eur": 62.27,
-   "stay_src": "estimate: CHF 180-220 doubles; menu CHF 24, pasta CHF 18",
-   "estimates": [
-    "night_eur",
-    "food_day_eur",
-    "pass_multi"
-   ],
-   "snow": {
-    "now_cm": 65,
-    "start": {
-     "cm": 75,
-     "p20": 65,
-     "p50": 75,
-     "p80": 85,
-     "p_ge50": 0.99,
-     "basis": "ensemble+climatology",
-     "normal_cm": 70,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 75
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 19,
-       "p50_cm": 75
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 362,
-    "hotel_eur": 711,
-    "food_eur": 436,
-    "total_eur": 1509,
-    "room_night_eur": 203,
-    "family4_pass_eur": 1268,
-    "family4_hotel_eur": 2134,
-    "family4_food_eur": 1526,
-    "family4_total_eur": 4928,
-    "family4_per_person_eur": 1232,
-    "pass_basis": "advance 6-day pass (estimate)",
-    "pass_walkup": 426,
-    "party_total_eur": 1509,
-    "left_eur": -509,
-    "need_eur": 509,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "LOW",
-    "snow": "MID"
-   },
-   "value_cm_per_eur": 1.24,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,509 EUR per person",
-    "only 17 km of pistes",
-    "~75 cm at the start"
-   ],
-   "score": 36.7,
-   "score_parts": {
-    "MONEY": 38,
-    "SNOW": 35
-   },
-   "rank": 10
   },
   {
    "slug": "skigebiet_garmisch_classic",
@@ -1131,25 +1024,25 @@
    "snow": {
     "now_cm": 40,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
+     "cm": 50,
+     "p20": 45,
+     "p50": 50,
      "p80": 55,
-     "p_ge50": 0.31,
+     "p_ge50": 0.46,
      "basis": "ensemble+climatology",
      "normal_cm": 50,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 16,
+       "snowfall_p50_cm": 15,
        "p50_cm": 50
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 45
+       "horizon_days": 32,
+       "snowfall_p50_cm": 26,
+       "p50_cm": 50
       }
      },
      "winters": 46
@@ -1179,19 +1072,126 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.77,
+   "value_cm_per_eur": 0.85,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,178 EUR per person",
     "only 38 km of pistes",
-    "~45 cm at the start"
+    "~50 cm at the start"
    ],
-   "score": 35.3,
+   "score": 37.5,
    "score_parts": {
     "MONEY": 66,
-    "SNOW": 5
+    "SNOW": 10
+   },
+   "rank": 10
+  },
+  {
+   "slug": "ovronnaz",
+   "label": "Ovronnaz",
+   "country": "CH",
+   "area": "Valais",
+   "lat": 46.20254,
+   "lon": 7.13818,
+   "top_m": 2456,
+   "base_m": 1340,
+   "km": 17.0,
+   "lifts": 7,
+   "opens": "2026-12-12",
+   "pass_day_eur": 71.01,
+   "pass_day_walkup": 71.01,
+   "pass_day_multi_eur": 60.36,
+   "pass_multi": {
+    "days": 6,
+    "price": 331.5,
+    "ccy": "CHF",
+    "per_day": 55.25,
+    "estimated": true,
+    "note": "estimate: 0.85 x day pass x 6; ovronnaz.ch unreachable this session (WebFetch/WebSearch blocked)",
+    "src": "https://www.ovronnaz.ch"
+   },
+   "pass_day_local": {
+    "ccy": "CHF",
+    "holiday": 65.0,
+    "regular": 65.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult day pass CHF 65",
+   "pass_src": "https://www.ovronnaz.ch",
+   "night_eur": 101.61,
+   "food_day_eur": 62.27,
+   "stay_src": "estimate: CHF 180-220 doubles; menu CHF 24, pasta CHF 18",
+   "estimates": [
+    "night_eur",
+    "food_day_eur",
+    "pass_multi"
+   ],
+   "snow": {
+    "now_cm": 65,
+    "start": {
+     "cm": 70,
+     "p20": 65,
+     "p50": 70,
+     "p80": 85,
+     "p_ge50": 0.99,
+     "basis": "ensemble+climatology",
+     "normal_cm": 70,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 4,
+       "p50_cm": 70
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 21,
+       "p50_cm": 70
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 362,
+    "hotel_eur": 711,
+    "food_eur": 436,
+    "total_eur": 1509,
+    "room_night_eur": 203,
+    "family4_pass_eur": 1268,
+    "family4_hotel_eur": 2134,
+    "family4_food_eur": 1526,
+    "family4_total_eur": 4928,
+    "family4_per_person_eur": 1232,
+    "pass_basis": "advance 6-day pass (estimate)",
+    "pass_walkup": 426,
+    "party_total_eur": 1509,
+    "left_eur": -509,
+    "need_eur": 509,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "LOW",
+    "snow": "MID"
+   },
+   "value_cm_per_eur": 1.16,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,509 EUR per person",
+    "only 17 km of pistes",
+    "~70 cm at the start"
+   ],
+   "score": 33.5,
+   "score_parts": {
+    "MONEY": 38,
+    "SNOW": 29
    },
    "rank": 11
   },
@@ -1239,24 +1239,24 @@
     "now_cm": 30,
     "start": {
      "cm": 40,
-     "p20": 30,
+     "p20": 35,
      "p50": 40,
      "p80": 50,
-     "p_ge50": 0.2,
+     "p_ge50": 0.24,
      "basis": "ensemble+climatology",
      "normal_cm": 70,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 14,
        "p50_cm": 45
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 35
+       "horizon_days": 32,
+       "snowfall_p50_cm": 23,
+       "p50_cm": 40
       }
      },
      "winters": 46

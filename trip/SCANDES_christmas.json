@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -63,26 +63,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 45,
+    "now_cm": 40,
     "start": {
-     "cm": 50,
-     "p20": 45,
-     "p50": 50,
-     "p80": 55,
-     "p_ge50": 0.36,
+     "cm": 45,
+     "p20": 40,
+     "p50": 45,
+     "p80": 50,
+     "p_ge50": 0.27,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 6,
        "p50_cm": 50
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 11,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 7,
        "p50_cm": 45
       }
      },
@@ -113,14 +113,14 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.91,
+   "value_cm_per_eur": 0.82,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,246 EUR per person",
     "only 48 km of pistes",
-    "~50 cm at the start"
+    "~45 cm at the start"
    ],
    "score": 89.5,
    "score_parts": {
@@ -175,21 +175,21 @@
      "p20": 35,
      "p50": 40,
      "p80": 45,
-     "p_ge50": 0.04,
+     "p_ge50": 0.05,
      "basis": "ensemble+climatology",
      "normal_cm": 50,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 23,
+       "snowfall_p50_cm": 32,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 33,
-       "p50_cm": 40
+       "horizon_days": 32,
+       "snowfall_p50_cm": 30,
+       "p50_cm": 35
       }
      },
      "winters": 46
@@ -227,10 +227,10 @@
     "1,137 EUR per person",
     "~40 cm at the start"
    ],
-   "score": 80.9,
+   "score": 86.2,
    "score_parts": {
     "MONEY": 87,
-    "SNOW": 75
+    "SNOW": 86
    },
    "rank": 2
   },
@@ -287,13 +287,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 6,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 7,
        "p50_cm": 25
       }
      },
@@ -331,10 +331,10 @@
    "cons": [
     "~25 cm at the start"
    ],
-   "score": 68.8,
+   "score": 71.4,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 38
+    "SNOW": 43
    },
    "rank": 3
   },
@@ -391,13 +391,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 35
+       "snowfall_p50_cm": 11,
+       "p50_cm": 30
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 14,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 12,
        "p50_cm": 30
       }
      },
@@ -437,10 +437,10 @@
     "only 25 km of pistes",
     "~30 cm at the start"
    ],
-   "score": 67.0,
+   "score": 70.6,
    "score_parts": {
     "MONEY": 84,
-    "SNOW": 50
+    "SNOW": 57
    },
    "rank": 4
   },
@@ -486,24 +486,24 @@
    "snow": {
     "now_cm": 20,
     "start": {
-     "cm": 25,
+     "cm": 20,
      "p20": 20,
-     "p50": 25,
-     "p80": 30,
-     "p_ge50": 0.01,
+     "p50": 20,
+     "p80": 25,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 55,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 5,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 6,
        "p50_cm": 20
       }
      },
@@ -534,126 +534,21 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.49,
+   "value_cm_per_eur": 0.39,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,026 EUR per person",
     "only 39 km of pistes",
-    "~25 cm at the start"
-   ],
-   "score": 66.1,
-   "score_parts": {
-    "MONEY": 95,
-    "SNOW": 38
-   },
-   "rank": 5
-  },
-  {
-   "slug": "trysil",
-   "label": "Trysil",
-   "country": "NO",
-   "area": "Innlandet",
-   "lat": 61.31419,
-   "lon": 12.2052,
-   "top_m": 1109,
-   "base_m": 407,
-   "km": 101.0,
-   "lifts": 40,
-   "opens": "2026-11-28",
-   "pass_day_eur": 84.01,
-   "pass_day_walkup": 84.01,
-   "pass_day_multi_eur": 56.33,
-   "pass_multi": {
-    "days": 6,
-    "price": 3621.0,
-    "ccy": "NOK",
-    "per_day": 603.5,
-    "estimated": false,
-    "note": "6-day pass, table explicit for Christmas week 21-27 Dec, updated 4 Nov 2026",
-    "src": "https://www.onthesnow.co.uk/eastern-norway/trysil/skipass"
-   },
-   "pass_day_local": {
-    "ccy": "NOK",
-    "holiday": 900.0,
-    "regular": 803.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "SkiStar dynamic pricing; 803 NOK is the recently published 2026-27 adult day rate, Christmas/New Year typically runs higher - holiday figure is an estimate",
-   "pass_src": "https://www.skiinfo.no/ostlandet/trysil/heiskort",
-   "night_eur": 79.34,
-   "food_day_eur": 42.0,
-   "stay_src": "estimate: Trysil winter high-season average ~187 USD/night per room (tripadvisor/booking); Norway restaurant lunch 200-400 NOK + dinner 350-600 NOK",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 15,
-    "start": {
-     "cm": 20,
-     "p20": 15,
-     "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 55,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 20
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 9,
-       "p50_cm": 20
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 338,
-    "hotel_eur": 555,
-    "food_eur": 294,
-    "total_eur": 1187,
-    "room_night_eur": 159,
-    "family4_pass_eur": 1183,
-    "family4_hotel_eur": 1666,
-    "family4_food_eur": 1029,
-    "family4_total_eur": 3878,
-    "family4_per_person_eur": 970,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 504,
-    "party_total_eur": 1187,
-    "left_eur": -187,
-    "need_eur": 187,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.36,
-   "pros": [
-    "40 lifts"
-   ],
-   "cons": [
-    "1,187 EUR per person",
     "~20 cm at the start"
    ],
-   "score": 54.1,
+   "score": 61.6,
    "score_parts": {
-    "MONEY": 83,
-    "SNOW": 25
+    "MONEY": 95,
+    "SNOW": 29
    },
-   "rank": 6
+   "rank": 5
   },
   {
    "slug": "ski_geilo",
@@ -698,7 +593,7 @@
     "now_cm": 10,
     "start": {
      "cm": 15,
-     "p20": 15,
+     "p20": 10,
      "p50": 15,
      "p80": 20,
      "p_ge50": 0.0,
@@ -708,13 +603,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 20
+       "snowfall_p50_cm": 8,
+       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 9,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 8,
        "p50_cm": 15
       }
      },
@@ -754,10 +649,115 @@
     "only 35 km of pistes",
     "~15 cm at the start"
    ],
-   "score": 52.3,
+   "score": 53.2,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 12
+    "SNOW": 14
+   },
+   "rank": 6
+  },
+  {
+   "slug": "trysil",
+   "label": "Trysil",
+   "country": "NO",
+   "area": "Innlandet",
+   "lat": 61.31419,
+   "lon": 12.2052,
+   "top_m": 1109,
+   "base_m": 407,
+   "km": 101.0,
+   "lifts": 40,
+   "opens": "2026-11-28",
+   "pass_day_eur": 84.01,
+   "pass_day_walkup": 84.01,
+   "pass_day_multi_eur": 56.33,
+   "pass_multi": {
+    "days": 6,
+    "price": 3621.0,
+    "ccy": "NOK",
+    "per_day": 603.5,
+    "estimated": false,
+    "note": "6-day pass, table explicit for Christmas week 21-27 Dec, updated 4 Nov 2026",
+    "src": "https://www.onthesnow.co.uk/eastern-norway/trysil/skipass"
+   },
+   "pass_day_local": {
+    "ccy": "NOK",
+    "holiday": 900.0,
+    "regular": 803.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "SkiStar dynamic pricing; 803 NOK is the recently published 2026-27 adult day rate, Christmas/New Year typically runs higher - holiday figure is an estimate",
+   "pass_src": "https://www.skiinfo.no/ostlandet/trysil/heiskort",
+   "night_eur": 79.34,
+   "food_day_eur": 42.0,
+   "stay_src": "estimate: Trysil winter high-season average ~187 USD/night per room (tripadvisor/booking); Norway restaurant lunch 200-400 NOK + dinner 350-600 NOK",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 10,
+    "start": {
+     "cm": 15,
+     "p20": 10,
+     "p50": 15,
+     "p80": 15,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 55,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 4,
+       "p50_cm": 15
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 8,
+       "p50_cm": 15
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 338,
+    "hotel_eur": 555,
+    "food_eur": 294,
+    "total_eur": 1187,
+    "room_night_eur": 159,
+    "family4_pass_eur": 1183,
+    "family4_hotel_eur": 1666,
+    "family4_food_eur": 1029,
+    "family4_total_eur": 3878,
+    "family4_per_person_eur": 970,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 504,
+    "party_total_eur": 1187,
+    "left_eur": -187,
+    "need_eur": 187,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.27,
+   "pros": [
+    "40 lifts"
+   ],
+   "cons": [
+    "1,187 EUR per person",
+    "~15 cm at the start"
+   ],
+   "score": 48.7,
+   "score_parts": {
+    "MONEY": 83,
+    "SNOW": 14
    },
    "rank": 7
   },
@@ -819,8 +819,8 @@
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 6,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 4,
        "p50_cm": 10
       }
      },
@@ -906,12 +906,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 10,
+    "now_cm": 15,
     "start": {
-     "cm": 15,
-     "p20": 15,
-     "p50": 15,
-     "p80": 20,
+     "cm": 20,
+     "p20": 20,
+     "p50": 20,
+     "p80": 25,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 40,
@@ -919,14 +919,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 20
+       "snowfall_p50_cm": 11,
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 15
+       "horizon_days": 32,
+       "snowfall_p50_cm": 9,
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -956,7 +956,7 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.33,
+   "value_cm_per_eur": 0.44,
    "pros": [
     "solid all-rounder"
    ],
@@ -965,10 +965,10 @@
     "nights from 150 EUR per person",
     "only 18 km of pistes"
    ],
-   "score": 31.8,
+   "score": 39.9,
    "score_parts": {
     "MONEY": 51,
-    "SNOW": 12
+    "SNOW": 29
    },
    "rank": 9
   },
@@ -1012,11 +1012,11 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 10,
+    "now_cm": 15,
     "start": {
-     "cm": 15,
+     "cm": 20,
      "p20": 15,
-     "p50": 15,
+     "p50": 20,
      "p80": 20,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -1025,13 +1025,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 12,
+       "snowfall_p50_cm": 11,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 9,
        "p50_cm": 15
       }
      },
@@ -1062,19 +1062,19 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.35,
+   "value_cm_per_eur": 0.47,
    "pros": [
     "6-day pass 256 EUR"
    ],
    "cons": [
     "2,356 EUR per person",
     "nights from 250 EUR per person",
-    "~15 cm at the start"
+    "~20 cm at the start"
    ],
-   "score": 6.2,
+   "score": 14.3,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 12
+    "SNOW": 29
    },
    "rank": 10
   }

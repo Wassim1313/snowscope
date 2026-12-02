@@ -18,112 +18,114 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-01",
+ "snow_day0": "2026-12-02",
  "snow_stale": false,
  "projection": true,
  "travel": null,
  "resorts": [
   {
-   "slug": "saint_lary",
-   "label": "Saint-Lary",
+   "slug": "ax_3_domaines",
+   "label": "Ax 3 Domaines",
    "country": "FR",
-   "area": "Hautes-Pyrenees",
-   "lat": 42.82509,
-   "lon": 0.25219,
-   "top_m": 2462,
-   "base_m": 1595,
-   "km": 72.0,
-   "lifts": 27,
+   "area": "Ariege",
+   "lat": 42.67662,
+   "lon": 1.80243,
+   "top_m": 2345,
+   "base_m": 1376,
+   "km": 51.0,
+   "lifts": 24,
    "opens": "2026-12-05",
-   "pass_day_eur": 59.0,
-   "pass_day_walkup": 59.0,
-   "pass_day_multi_eur": 47.5,
+   "pass_day_eur": 50.0,
+   "pass_day_walkup": 50.0,
+   "pass_day_multi_eur": 42.5,
    "pass_multi": {
     "days": 6,
-    "price": 285.0,
+    "price": 255.0,
     "ccy": "EUR",
-    "per_day": 47.5,
-    "estimated": false,
-    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
-    "src": "https://www.altiservice.com/sites/default/files/2026-09/ALT_2026_Saint-Lary_Hiver_Fiche-Tarifs_paysage_WEB.pdf"
+    "per_day": 42.5,
+    "estimated": true,
+    "note": "estimate: 0.85 x day pass x 6; ax.ski unreachable (network block), only unverifiable aggregator figure (185 EUR, labelled indicative) found",
+    "src": "https://www.ax.ski/fr/forfait-journee-ax"
    },
    "pass_day_local": {
     "ccy": "EUR",
-    "holiday": 59.0,
-    "regular": 54.7
+    "holiday": 50.0,
+    "regular": 47.5
    },
    "pass_period": "holiday",
-   "pass_note": "54.70 EUR is the published public adult day rate (ages 18-64); holiday-week uplift estimated by analogy with Grand Tourmalet (same N'PY-style Pyrenees pricing)",
-   "pass_src": "https://www.skideals.fr/station/saint-lary/forfaits",
-   "night_eur": 55.0,
-   "food_day_eur": 35.0,
-   "stay_src": "estimate: Saint-Lary studios/apartments from 58 EUR/night for the unit (~29 EUR pp for 2), 3-star hotels ~134 USD/night on booking.com; cafeteria lunch + simple dinner ~30-40 EUR",
+   "pass_note": "47.50 EUR is the current published public day rate (site notes this may be a reduced rate during partial opening); modest holiday uplift estimated, no official split found",
+   "pass_src": "https://www.ax.ski/fr/forfait-journee-ax",
+   "night_eur": 48.0,
+   "food_day_eur": 32.0,
+   "stay_src": "estimate: Ax-les-Thermes is a budget Pyrenees spa town, among the cheapest lodging/dining options in the French Pyrenees",
    "estimates": [
     "night_eur",
-    "food_day_eur"
+    "food_day_eur",
+    "pass_multi"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 20,
     "start": {
-     "cm": 30,
-     "p20": 30,
-     "p50": 30,
-     "p80": 40,
-     "p_ge50": 0.08,
+     "cm": 25,
+     "p20": 20,
+     "p50": 25,
+     "p80": 30,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
-     "normal_cm": 30,
+     "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 30
+       "snowfall_p50_cm": 3,
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 2,
-       "p50_cm": 30
+       "horizon_days": 32,
+       "snowfall_p50_cm": 5,
+       "p50_cm": 25
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 285,
-    "hotel_eur": 385,
-    "food_eur": 245,
-    "total_eur": 915,
-    "room_night_eur": 110,
-    "family4_pass_eur": 998,
-    "family4_hotel_eur": 1155,
-    "family4_food_eur": 858,
-    "family4_total_eur": 3011,
-    "family4_per_person_eur": 753,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 354,
-    "party_total_eur": 915,
-    "left_eur": 85,
+    "pass_eur": 255,
+    "hotel_eur": 336,
+    "food_eur": 224,
+    "total_eur": 815,
+    "room_night_eur": 96,
+    "family4_pass_eur": 892,
+    "family4_hotel_eur": 1008,
+    "family4_food_eur": 784,
+    "family4_total_eur": 2684,
+    "family4_per_person_eur": 671,
+    "pass_basis": "advance 6-day pass (estimate)",
+    "pass_walkup": 300,
+    "party_total_eur": 815,
+    "left_eur": 185,
     "need_eur": 0,
     "fits": true
    },
    "tiers": {
-    "pass": "MID",
+    "pass": "LOW",
     "hotel": "LOW",
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.63,
+   "value_cm_per_eur": 0.59,
    "pros": [
+    "6-day pass 255 EUR",
     "cheap places to stay"
    ],
    "cons": [
-    "~30 cm at the start"
+    "~25 cm at the start"
    ],
-   "score": 91.6,
+   "score": 83.3,
    "score_parts": {
-    "MONEY": 83,
-    "SNOW": 100
+    "MONEY": 100,
+    "SNOW": 67
    },
    "rank": 1
   },
@@ -167,26 +169,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 25,
+    "now_cm": 20,
     "start": {
      "cm": 25,
-     "p20": 25,
+     "p20": 20,
      "p50": 25,
-     "p80": 40,
-     "p_ge50": 0.07,
+     "p80": 30,
+     "p_ge50": 0.06,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 4,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 4,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       }
      },
@@ -224,10 +226,10 @@
    "cons": [
     "~25 cm at the start"
    ],
-   "score": 82.5,
+   "score": 78.3,
    "score_parts": {
     "MONEY": 90,
-    "SNOW": 75
+    "SNOW": 67
    },
    "rank": 2
   },
@@ -271,26 +273,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 25,
     "start": {
      "cm": 30,
-     "p20": 30,
+     "p20": 25,
      "p50": 30,
      "p80": 40,
-     "p_ge50": 0.11,
+     "p_ge50": 0.09,
      "basis": "ensemble+climatology",
      "normal_cm": 35,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
+       "snowfall_p50_cm": 3,
        "p50_cm": 30
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 4,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 5,
        "p50_cm": 30
       }
      },
@@ -337,108 +339,106 @@
    "rank": 3
   },
   {
-   "slug": "ax_3_domaines",
-   "label": "Ax 3 Domaines",
+   "slug": "saint_lary",
+   "label": "Saint-Lary",
    "country": "FR",
-   "area": "Ariege",
-   "lat": 42.67662,
-   "lon": 1.80243,
-   "top_m": 2345,
-   "base_m": 1376,
-   "km": 51.0,
-   "lifts": 24,
+   "area": "Hautes-Pyrenees",
+   "lat": 42.82509,
+   "lon": 0.25219,
+   "top_m": 2462,
+   "base_m": 1595,
+   "km": 72.0,
+   "lifts": 27,
    "opens": "2026-12-05",
-   "pass_day_eur": 50.0,
-   "pass_day_walkup": 50.0,
-   "pass_day_multi_eur": 42.5,
+   "pass_day_eur": 59.0,
+   "pass_day_walkup": 59.0,
+   "pass_day_multi_eur": 47.5,
    "pass_multi": {
     "days": 6,
-    "price": 255.0,
+    "price": 285.0,
     "ccy": "EUR",
-    "per_day": 42.5,
-    "estimated": true,
-    "note": "estimate: 0.85 x day pass x 6; ax.ski unreachable (network block), only unverifiable aggregator figure (185 EUR, labelled indicative) found",
-    "src": "https://www.ax.ski/fr/forfait-journee-ax"
+    "per_day": 47.5,
+    "estimated": false,
+    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
+    "src": "https://www.altiservice.com/sites/default/files/2026-09/ALT_2026_Saint-Lary_Hiver_Fiche-Tarifs_paysage_WEB.pdf"
    },
    "pass_day_local": {
     "ccy": "EUR",
-    "holiday": 50.0,
-    "regular": 47.5
+    "holiday": 59.0,
+    "regular": 54.7
    },
    "pass_period": "holiday",
-   "pass_note": "47.50 EUR is the current published public day rate (site notes this may be a reduced rate during partial opening); modest holiday uplift estimated, no official split found",
-   "pass_src": "https://www.ax.ski/fr/forfait-journee-ax",
-   "night_eur": 48.0,
-   "food_day_eur": 32.0,
-   "stay_src": "estimate: Ax-les-Thermes is a budget Pyrenees spa town, among the cheapest lodging/dining options in the French Pyrenees",
+   "pass_note": "54.70 EUR is the published public adult day rate (ages 18-64); holiday-week uplift estimated by analogy with Grand Tourmalet (same N'PY-style Pyrenees pricing)",
+   "pass_src": "https://www.skideals.fr/station/saint-lary/forfaits",
+   "night_eur": 55.0,
+   "food_day_eur": 35.0,
+   "stay_src": "estimate: Saint-Lary studios/apartments from 58 EUR/night for the unit (~29 EUR pp for 2), 3-star hotels ~134 USD/night on booking.com; cafeteria lunch + simple dinner ~30-40 EUR",
    "estimates": [
     "night_eur",
-    "food_day_eur",
-    "pass_multi"
+    "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 25,
     "start": {
-     "cm": 20,
-     "p20": 20,
-     "p50": 20,
+     "cm": 25,
+     "p20": 25,
+     "p50": 25,
      "p80": 30,
-     "p_ge50": 0.01,
+     "p_ge50": 0.03,
      "basis": "ensemble+climatology",
-     "normal_cm": 25,
+     "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 20
+       "snowfall_p50_cm": 3,
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
+       "horizon_days": 32,
        "snowfall_p50_cm": 3,
-       "p50_cm": 20
+       "p50_cm": 25
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 255,
-    "hotel_eur": 336,
-    "food_eur": 224,
-    "total_eur": 815,
-    "room_night_eur": 96,
-    "family4_pass_eur": 892,
-    "family4_hotel_eur": 1008,
-    "family4_food_eur": 784,
-    "family4_total_eur": 2684,
-    "family4_per_person_eur": 671,
-    "pass_basis": "advance 6-day pass (estimate)",
-    "pass_walkup": 300,
-    "party_total_eur": 815,
-    "left_eur": 185,
+    "pass_eur": 285,
+    "hotel_eur": 385,
+    "food_eur": 245,
+    "total_eur": 915,
+    "room_night_eur": 110,
+    "family4_pass_eur": 998,
+    "family4_hotel_eur": 1155,
+    "family4_food_eur": 858,
+    "family4_total_eur": 3011,
+    "family4_per_person_eur": 753,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 354,
+    "party_total_eur": 915,
+    "left_eur": 85,
     "need_eur": 0,
     "fits": true
    },
    "tiers": {
-    "pass": "LOW",
+    "pass": "MID",
     "hotel": "LOW",
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.47,
+   "value_cm_per_eur": 0.53,
    "pros": [
-    "6-day pass 255 EUR",
     "cheap places to stay"
    ],
    "cons": [
-    "~20 cm at the start"
+    "~25 cm at the start"
    ],
-   "score": 75.0,
+   "score": 74.9,
    "score_parts": {
-    "MONEY": 100,
-    "SNOW": 50
+    "MONEY": 83,
+    "SNOW": 67
    },
    "rank": 4
   },
@@ -482,12 +482,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 15,
     "start": {
      "cm": 20,
-     "p20": 20,
+     "p20": 15,
      "p50": 20,
-     "p80": 30,
+     "p80": 25,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
@@ -496,12 +496,12 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 2,
-       "p50_cm": 20
+       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 2,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 4,
        "p50_cm": 20
       }
      },
@@ -541,10 +541,10 @@
     "only 36 km of pistes",
     "~20 cm at the start"
    ],
-   "score": 74.9,
+   "score": 66.6,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 50
+    "SNOW": 33
    },
    "rank": 5
   },
@@ -591,22 +591,22 @@
     "now_cm": 25,
     "start": {
      "cm": 25,
-     "p20": 25,
+     "p20": 20,
      "p50": 25,
      "p80": 25,
-     "p_ge50": 0.04,
+     "p_ge50": 0.03,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 0,
+       "snowfall_p50_cm": 1,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
+       "horizon_days": 32,
        "snowfall_p50_cm": 2,
        "p50_cm": 25
       }
@@ -646,10 +646,10 @@
     "1,041 EUR per person",
     "~25 cm at the start"
    ],
-   "score": 68.5,
+   "score": 64.4,
    "score_parts": {
     "MONEY": 62,
-    "SNOW": 75
+    "SNOW": 67
    },
    "rank": 6
   },
@@ -695,25 +695,25 @@
    "snow": {
     "now_cm": 10,
     "start": {
-     "cm": 10,
+     "cm": 15,
      "p20": 10,
-     "p50": 10,
+     "p50": 15,
      "p80": 20,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 5,
+       "snowfall_p50_cm": 3,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 2,
-       "p50_cm": 10
+       "horizon_days": 32,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 15
       }
      },
      "winters": 46
@@ -743,13 +743,13 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.22,
+   "value_cm_per_eur": 0.33,
    "pros": [
     "cheap places to stay"
    ],
    "cons": [
     "only 44 km of pistes",
-    "~10 cm at the start"
+    "~15 cm at the start"
    ],
    "score": 42.4,
    "score_parts": {
@@ -798,11 +798,11 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 15,
+    "now_cm": 20,
     "start": {
-     "cm": 15,
-     "p20": 15,
-     "p50": 15,
+     "cm": 20,
+     "p20": 20,
+     "p50": 20,
      "p80": 25,
      "p_ge50": 0.01,
      "basis": "ensemble+climatology",
@@ -812,13 +812,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 2,
-       "p50_cm": 15
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
+       "horizon_days": 32,
        "snowfall_p50_cm": 6,
-       "p50_cm": 15
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -848,19 +848,19 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.3,
+   "value_cm_per_eur": 0.4,
    "pros": [
     "31 lifts"
    ],
    "cons": [
     "1,105 EUR per person",
     "only 39 km of pistes",
-    "~15 cm at the start"
+    "~20 cm at the start"
    ],
-   "score": 38.2,
+   "score": 42.3,
    "score_parts": {
     "MONEY": 51,
-    "SNOW": 25
+    "SNOW": 33
    },
    "rank": 8
   },
@@ -904,27 +904,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 15,
     "start": {
-     "cm": 25,
-     "p20": 20,
-     "p50": 25,
-     "p80": 30,
-     "p_ge50": 0.04,
+     "cm": 20,
+     "p20": 15,
+     "p50": 20,
+     "p80": 25,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 8,
-       "p50_cm": 25
+       "snowfall_p50_cm": 5,
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
+       "horizon_days": 32,
        "snowfall_p50_cm": 6,
-       "p50_cm": 25
+       "p50_cm": 20
       }
      },
      "winters": 46
@@ -954,19 +954,19 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.42,
+   "value_cm_per_eur": 0.34,
    "pros": [
     "154 km of pistes",
     "36 lifts"
    ],
    "cons": [
     "1,405 EUR per person",
-    "~25 cm at the start"
+    "~20 cm at the start"
    ],
-   "score": 38.0,
+   "score": 17.2,
    "score_parts": {
     "MONEY": 1,
-    "SNOW": 75
+    "SNOW": 33
    },
    "rank": 9
   },
@@ -1010,25 +1010,25 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 15,
     "start": {
      "cm": 20,
-     "p20": 20,
+     "p20": 15,
      "p50": 20,
-     "p80": 30,
-     "p_ge50": 0.02,
+     "p80": 25,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 45,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 25
+       "snowfall_p50_cm": 3,
+       "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 33,
+       "horizon_days": 32,
        "snowfall_p50_cm": 6,
        "p50_cm": 20
       }
@@ -1070,10 +1070,10 @@
     "~20 cm at the start",
     "6-day pass 396 EUR"
    ],
-   "score": 25.0,
+   "score": 16.7,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 50
+    "SNOW": 33
    },
    "rank": 10
   }
