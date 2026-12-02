@@ -162,7 +162,7 @@
       PL: "CARPATHIANS", SK: "CARPATHIANS", RO: "CARPATHIANS", UA: "CARPATHIANS", HU: "CARPATHIANS", CZ: "CENTRAL_EU",
       BG: "BALKANS", RS: "BALKANS", BA: "BALKANS", ME: "BALKANS", MK: "BALKANS", AL: "BALKANS", GR: "BALKANS",
       HR: "BALKANS", XK: "BALKANS", RU: "RUSSIA", BY: "RUSSIA", KZ: "RUSSIA", JP: "JAPAN", CL: "ANDES", AR: "ANDES", BO: "ANDES", PE: "ANDES", CN: "CHINA", KR: "KOREA" }[(cc || "").toUpperCase()];
-    const byLang = { ar: "ATLAS", es: "PYRENEES", ca: "PYRENEES", eu: "PYRENEES", fr: "ALPS", de: "ALPS", it: "ALPS", sl: "ALPS",
+    const byLang = { ar: "ATLAS", es: "PYRENEES", ca: "PYRENEES", eu: "PYRENEES", fr: "ALPS", de: "ALPS", it: "ALPS", sl: "ALPS", nl: "ALPS",
       sv: "SCANDES", nb: "SCANDES", no: "SCANDES", nn: "SCANDES", fi: "SCANDES", da: "SCANDES", pl: "CARPATHIANS",
       sk: "CARPATHIANS", ro: "CARPATHIANS", uk: "CARPATHIANS", hu: "CARPATHIANS", cs: "CENTRAL_EU", bg: "BALKANS",
       sr: "BALKANS", bs: "BALKANS", hr: "BALKANS", mk: "BALKANS", sq: "BALKANS", el: "BALKANS", ga: "BRITISH",
@@ -1041,7 +1041,7 @@
     const r = st.stations.rows[i], h = stnAgeH(r[5]), net = (st.stations.networks || {})[r[6]];
     return '<div class="pv stn' + (h > STN_STALE_H ? " old" : "") + '"><span class="k"><span class="ms">sensors</span>' + esc(I18N.t("Measuring station")) + " · " + esc(stnAgo(r[5])) + '</span>' +
       '<div class="stnhead"><i class="chip" style="background:' + depthCol(r[4]) + '"></i><b class="dep">' + cmS(r[4]) + "</b>" + newChip(r[8]) + "</div>" +
-      '<div class="stnname">' + esc(r[2]) + "</div>" + (r[3] ? '<div class="line light">' + U.elev(r[3]) + "</div>" : "") +
+      '<div class="stnname" data-noi18n>' + esc(r[2]) + "</div>" + (r[3] ? '<div class="line light">' + U.elev(r[3]) + "</div>" : "") +
       (r[8] != null ? '<div class="line">' + esc(I18N.t("New snow, 24 h")) + ": <b>" + U.depth(r[8]) + "</b></div>" : "") +
       '<div id="stnSpark">' + sparkline(i) + "</div>" +
       '<p class="stnnote">' + esc(I18N.t(h > STN_STALE_H ? "Older reading: the snow may have changed since." : "Measured at one point: the snow around it can differ.")) + "</p>" +
@@ -1175,12 +1175,12 @@
     let h = '<div id="stnbox"><h2 class="h2">Measured snow in view</h2>';
     if (!rows.length) return st.stnHideEmpty ? '<div id="stnbox"></div>' : h + '<p class="none">No measuring station in this view.</p></div>';
     const t = rows[0][0];
-    h += '<div class="stntop"><div><div class="over">Deepest measured</div><b>' + esc(t[2]) + '</b><small>' + (t[3] ? U.elev(t[3]) + " · " : "") + esc(stnTime(t[5])) + "</small></div>" +
+    h += '<div class="stntop"><div><div class="over">Deepest measured</div><b data-noi18n>' + esc(t[2]) + '</b><small>' + (t[3] ? U.elev(t[3]) + " · " : "") + esc(stnTime(t[5])) + "</small></div>" +
       '<span class="val" data-stn="' + rows[0][1] + '"><i class="chip" style="background:' + depthCol(t[4]) + '"></i><b>' + cmS(t[4]) + "</b>" + newChip(t[8]) + "</span></div>" +
       '<div class="mini" role="group" aria-label="Map layers"><button data-monly aria-pressed="' + st.monly + '"><span class="ms">sensors</span>Measured only</button></div>';
     // v3: 3 columns that fit the 368 px panel (name with height · time under it | depth + new | link)
     h += '<table class="fc stn stn3"><thead><tr><th>Station</th><th class="n">Depth</th><th><span class="sr">Station page</span></th></tr></thead><tbody>' +
-      rows.slice(0, 30).map(([r, i]) => '<tr data-stn="' + i + '"><td class="nm" title="' + esc(r[2]) + '"><i class="chip" style="background:' + depthCol(r[4]) + '"></i><span class="sn"><b>' + esc(r[2]) + "</b><small>" +
+      rows.slice(0, 30).map(([r, i]) => '<tr data-stn="' + i + '"><td class="nm"><i class="chip" style="background:' + depthCol(r[4]) + '"></i><span class="sn"><b data-noi18n title="' + esc(r[2]) + '">' + esc(r[2]) + "</b><small>" +
         esc([r[3] ? U.elev(r[3]) : "", stnTime(r[5])].filter(Boolean).join(" · ")) + '</small></span></td><td class="n"><b>' + U.dep(r[4]) + "</b> " + U.du() + (newChip(r[8]) ? "<br>" + newChip(r[8]) : "") + "</td><td>" +
         (r[7] ? '<a href="' + esc(r[7]) + '" target="_blank" rel="noopener" title="Station page" aria-label="Station page" data-stop><span class="ms">open_in_new</span></a>' : "") + "</td></tr>").join("") +
       "</tbody></table>" + (rows.length > 30 ? '<p class="none">' + esc(I18N.t("Showing the 30 deepest of {a} stations in view").replace("{a}", rows.length)) + "</p>" : "");
@@ -1230,7 +1230,7 @@
     if (n === undefined) return '<p class="measured" data-measured="' + lat + "," + lon + "," + (refElev == null ? "" : refElev) + "," + (short ? 1 : 0) + '"></p>';
     if (!n) return '<p class="measured none">' + esc(I18N.tu("No measurement within {a} km", U.kmN(25))) + "</p>";
     const r = n.r, dE = refElev != null && r[3] ? Math.round((r[3] - refElev) / 10) * 10 : null;
-    return '<p class="measured" data-stnfly="' + n.i + '"><span class="k">Measured nearby</span> <i class="chip" style="background:' + depthCol(r[4]) + '"></i><b>' + esc(r[2]) + " " + U.depth(r[4]) + "</b>" +
+    return '<p class="measured" data-stnfly="' + n.i + '"><span class="k">Measured nearby</span> <i class="chip" style="background:' + depthCol(r[4]) + '"></i><b><span data-noi18n>' + esc(r[2]) + "</span> " + U.depth(r[4]) + "</b>" +
       (short ? " · " + kmText(n.km) : " · " + (r[3] ? U.elev(r[3]) + " · " : "") + kmText(n.km) + " · " + esc(stnTime(r[5])) +
         (dE != null && Math.abs(dE) >= 50 ? " · " + esc(I18N.tu(dE > 0 ? "{a} m higher" : "{a} m lower", U.ev(Math.abs(dE)))) : "")) + "</p>";
   }

@@ -9,11 +9,13 @@
    Swedish (sv), Norwegian Bokmål (nb) and Finnish (fi), owner 2026-11-13: their table is i18n-nordic.json next to this
    file ({"T": {English: [sv, nb, fi]}, "P": {...}}), fetched only by visitors in those languages; a string it does not
    carry stays in English. Browser "no" / "nn" -> nb.
+   Dutch (nl): its table is i18n-nl.json next to this file ({"T": {English: nl}, "P": {...}}), fetched only by Dutch
+   visitors and merged as column 8.
    Language: ?lang= > remembered choice > browser language > English. */
 (() => {
   "use strict";
-  const LANGS = { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ar: "الدارجة", sv: "Svenska", nb: "Norsk", fi: "Suomi" };
-  const LOCALE = { en: "en-GB", fr: "fr-FR", de: "de-DE", it: "it-IT", es: "es-ES", ar: "ar-MA", sv: "sv-SE", nb: "nb-NO", fi: "fi-FI" };
+  const LANGS = { en: "English", fr: "Français", de: "Deutsch", it: "Italiano", es: "Español", ar: "الدارجة", sv: "Svenska", nb: "Norsk", fi: "Suomi", nl: "Nederlands" };
+  const LOCALE = { en: "en-GB", fr: "fr-FR", de: "de-DE", it: "it-IT", es: "es-ES", ar: "ar-MA", sv: "sv-SE", nb: "nb-NO", fi: "fi-FI", nl: "nl-NL" };
   const SELF = document.currentScript && document.currentScript.src;
   // columns: fr, de, it, es, ar
   const T = {
@@ -1213,7 +1215,7 @@
   const toMetric = (k) => k.replace(/\u00a0mph(?![\w])/g, " km/h").replace(/\u00a0in(?![\w])/g, " cm").replace(/\u00a0ft(?![\w])/g, " m").replace(/\u00a0mi(?![\w])/g, " km");
   const toUS = (r) => r.replace(/ km\/h(?![\w])/g, "\u00a0mph").replace(/ cm(?![\w])/g, "\u00a0in").replace(/ km(?![\w])/g, "\u00a0mi").replace(/ m(?![\w])/g, "\u00a0ft")
     .replace(/كم\/س/g, "ميل/س").replace(/سم/g, "إنش").replace(/كم/g, "ميل").replace(/(^|\s)م(?=\s|$|[.,،])/g, "$1قدم");
-  const COL = { fr: 0, de: 1, it: 2, es: 3, ar: 4, sv: 5, nb: 6, fi: 7 };
+  const COL = { fr: 0, de: 1, it: 2, es: 3, ar: 4, sv: 5, nb: 6, fi: 7, nl: 8 };
   const ALIAS = { no: "nb", nn: "nb" };
   const pick = () => {
     let q = null;
@@ -1284,10 +1286,22 @@
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   }
   // sv / nb / fi: load their table, merge it as columns 5-7, translate what is already on the page
-  if (col >= 5 && SELF && window.fetch) {
+  if (col >= 5 && col <= 7 && SELF && window.fetch) {
     fetch(new URL("i18n-nordic.json", SELF).href).then((r) => (r.ok ? r.json() : null)).then((J) => {
       if (!J) return;
       const put = (dst, src) => { for (const [k, v] of Object.entries(src || {})) { if (!Array.isArray(v)) continue; const row = dst[k] || (dst[k] = [null, null, null, null, null]); row[5] = v[0]; row[6] = v[1]; row[7] = v[2]; } };
+      put(T, J.T); put(P, J.P);
+      pats = mkPats();
+      const w = () => walk(document.body);
+      if (document.body) w(); else document.addEventListener("DOMContentLoaded", w);
+      document.dispatchEvent(new Event("i18n-ready"));
+    }).catch(() => {});
+  }
+  // nl: load Dutch table, merge it as column 8, translate what is already on the page
+  if (col === 8 && SELF && window.fetch) {
+    fetch(new URL("i18n-nl.json", SELF).href).then((r) => (r.ok ? r.json() : null)).then((J) => {
+      if (!J) return;
+      const put = (dst, src) => { for (const [k, v] of Object.entries(src || {})) { if (typeof v !== "string") continue; const row = dst[k] || (dst[k] = [null, null, null, null, null]); row[8] = v; } };
       put(T, J.T); put(P, J.P);
       pats = mkPats();
       const w = () => walk(document.body);

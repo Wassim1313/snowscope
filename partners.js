@@ -71,6 +71,12 @@
           c_transfer: "Lentokenttäkuljetus, {r} · {d}", c_pass: "Hissiliput ja hiihtopaketit · {r}", c_stay: "Majoitus lähellä, {r} · {d}",
           c_insurance: "Hiihtomatkan matkavakuutus, {d}", c_gear: "Hiihto- & lumivarusteet", note: "Kumppanilinkit: voimme saada palkkion.",
           amz_disc: "As an Amazon Associate we earn from qualifying purchases." },
+    nl: { s_title: "Sneeuwstorm op komst {w}: +{n} cm", s_stay: "Verblijven voor die dagen", s_rent: "Ski's huren voor {d}", s_gear: "Wintersportuitrusting", h: "Plan je reis", partner: "Partner", stay: "Verblijven", rental: "Skiverhuur", transfer: "Transfers", pass: "Skipas",
+          lesson: "Skiles", insurance: "Verzekering", gear: "Uitrusting",
+          c_rental_powder: "Verse sneeuw in {r}: huur ski's", c_rental: "Ski's huren in {r}", c_lesson: "Skiles & tochten in {r}",
+          c_transfer: "Luchthaventransfer naar {r} · {d}", c_pass: "Skipas & skivakanties · {r}", c_stay: "Verblijven bij {r} · {d}",
+          c_insurance: "Wintersportverzekering voor {d}", c_gear: "Ski- & sneeuwuitrusting voor {r}", note: "Partnerlinks: wij kunnen een commissie ontvangen.",
+          amz_disc: "Als Amazon-partner verdienen wij aan in aanmerking komende aankopen." },
   };
   const STORM_CM = 12, STORM_DAY_CM = 3;
   const ICON = { stay: "hotel", rental: "downhill_skiing", transfer: "airport_shuttle", pass: "confirmation_number", lesson: "school",

@@ -20,7 +20,7 @@
   };
   const REGIONS = { ALPS: "Alps", PYRENEES: "Pyrenees", US_WEST: "US West", US_NE: "US Northeast", CA_WEST: "Western Canada", SCANDES: "Scandinavia", ATLAS: "Atlas",
     BRITISH: "UK & Ireland", IBERIA: "Spain & Portugal", CANTABRIA: "Cantabrian Mountains", APENNINES: "Apennines",
-    BALKANS: "Balkans", CARPATHIANS: "Carpathians", CENTRAL_EU: "Central Europe", RUSSIA: "Russia", JAPAN: "Japan", ANDES: "Andes", CHINA: "China" };
+    BALKANS: "Balkans", CARPATHIANS: "Carpathians", CENTRAL_EU: "Central Europe", RUSSIA: "Russia", JAPAN: "Japan", ANDES: "Andes", CHINA: "China", KOREA: "South Korea" };
   const T = {
     en: { alert: "Powder alert", for: "For", region: "{r}: the whole region", when: "Tell me when this much new snow is coming", daily: "Every morning: today's and tomorrow's forecast (free)",
       notify: "Turn on notifications", or_email: "or by e-mail", send: "Send me alerts", note: "Free. One-click unsubscribe. We keep only your e-mail address and these choices.",
@@ -57,6 +57,13 @@
       later: "Demasiados intentos. Inténtalo en una hora.", fav: "Favorito", faved: "Favorito", saved: "{p} está en tus estaciones. ¿Recibir su nieve cada mañana?",
       your: "Tus estaciones", app_line: "Recíbelo cada mañana en la app gratuita", banner: "Alertas de nieve para {p}: app gratuita", banner0: "Alertas de nieve: app gratuita", install: "Obtener", close: "Cerrar", app_h: "La app gratis", app_push: "Un aviso la noche antes de un día de nieve polvo", app_on: "DISPONIBLE EN", app_ios: "Descárgalo en el", app_scan: "Escanea con tu móvil",
       new: "nueva", nosnow: "Aún sin nieve", alerts_on: "Alertas activas", pick: "Elige una estación" },
+    nl: { alert: "Poederalarm", for: "Voor", region: "{r}: de hele regio", when: "Waarschuw me als er zoveel verse sneeuw valt", daily: "Elke ochtend: de verwachting voor vandaag en morgen (gratis)",
+      notify: "Meldingen inschakelen", or_email: "of per e-mail", send: "Stuur mij meldingen", note: "Gratis. Uitschrijven met één klik. We bewaren alleen je e-mailadres en deze keuzes.",
+      ok_push: "Klaar! Meldingen staan aan voor {p}.", ok_mail: "Bijna klaar: check je inbox (kan een paar minuten duren) en tik op de link om te bevestigen.", ok_mail_active: "Klaar, je meldingen zijn bijgewerkt.",
+      err: "Aanmelden lukt nu even niet. Probeer het later opnieuw.", bad_email: "Vul een geldig e-mailadres in.", denied: "Meldingen zijn geblokkeerd in deze browser. Gebruik e-mail.",
+      later: "Te veel pogingen. Probeer het over een uur opnieuw.", fav: "Favoriet", faved: "Favoriet", saved: "{p} staat bij je skigebieden. Elke ochtend de sneeuw ontvangen?",
+      your: "Jouw skigebieden", app_line: "Ontvang dit elke ochtend in de gratis app", banner: "Poederalarm voor {p}: gratis app", banner0: "Poederalarmen: gratis app", install: "Downloaden", close: "Sluiten", app_h: "De gratis app", app_push: "Een melding op de avond vóór een poederdag", app_on: "ONTDEK HET OP", app_ios: "Download in de", app_scan: "Scan met je telefoon",
+      new: "vers", nosnow: "Nog geen sneeuw", alerts_on: "Meldingen aan", pick: "Kies een skigebied" },
     // Arabic UI: the app card / banner lines (other follow texts fall back to English, like the rest of the ar UI)
     ar: { app_line: "توصل بهاد المعلومات كل صباح فالتطبيق المجاني", banner: "تنبيهات التلج ل {p}: تطبيق مجاني", banner0: "تنبيهات التلج: تطبيق مجاني",
       install: "حمّل", close: "سدّ", app_h: "حمّل التطبيق المجاني", app_push: "توصل بتنبيه فالليلة اللي قبل نهار التلج", app_on: "حمّلو من", app_ios: "حمّلو من",
@@ -79,6 +86,9 @@
     es: { bar_h: "La nieve en {p} cada mañana", bar_hr: "Dónde nieva este fin de semana: {r}", bar_h0: "Dónde nieva este fin de semana",
       bar_s: "E-mail gratis: hoy y mañana, más la previsión del fin de semana los jueves", bar_s0: "E-mail gratis cada jueves: las estaciones con más nieve para el fin de semana",
       go: "Enviar", weekly: "Los jueves: la previsión de nieve del fin de semana para la región (gratis)" },
+    nl: { bar_h: "Elke ochtend sneeuw voor {p}", bar_hr: "Waar sneeuwt het dit weekend in {r}", bar_h0: "Waar sneeuwt het dit weekend",
+      bar_s: "Gratis e-mail: vandaag en morgen, plus op donderdag de weekendverwachting", bar_s0: "Gratis e-mail elke donderdag: de meest sneeuwzekere skigebieden voor het weekend",
+      go: "Verstuur", weekly: "Op donderdag: de weekend-poederverwachting voor de regio (gratis)" },
   };
   const lang = () => { const l = ((W.I18N && I18N.lang) || D.documentElement.lang || "en").slice(0, 2).toLowerCase(); return T[l] ? l : "en"; };
   const t = (k, v) => { const s = (T[lang()][k] || (TB[lang()] || {})[k] || T.en[k] || TB.en[k] || k); return v ? s.replace(/\{(\w)\}/g, (_, x) => (v[x] != null ? v[x] : "")) : s; };

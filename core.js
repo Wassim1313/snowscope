@@ -389,7 +389,7 @@
   // language (sv / nb / fi), else the visitor's time zone; everyone else: Stay22's own choice
   function stayCur() {
     const l = (window.I18N && I18N.lang) || "";
-    const byLang = { sv: "SEK", nb: "NOK", fi: "EUR" }[l];
+    const byLang = { sv: "SEK", nb: "NOK", fi: "EUR", nl: "EUR" }[l];
     if (byLang) return byLang;
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* old browser */ }
     return { "Europe/Stockholm": "SEK", "Europe/Oslo": "NOK", "Arctic/Longyearbyen": "NOK", "Europe/Helsinki": "EUR",
@@ -850,7 +850,14 @@
     const box = document.querySelector(".find");
     if (!box) return;
     const inp = box.querySelector("input"), ul = box.querySelector("ul");
-    const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const norm = (s) => String(s || "").replace(/ß/g, "ss").replace(/[øØ]/g, "o").replace(/[œŒ]/g, "oe").replace(/[æÆ]/g, "ae").replace(/[łŁ]/g, "l")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const umlautAlt = (s) => {
+      const t = String(s || "");
+      const u = t.replace(/[äÄ]/g, "ae").replace(/[öÖ]/g, "oe").replace(/[üÜ]/g, "ue");
+      return u === t ? "" : norm(u);
+    };
+    const deAscii = (s) => norm(s).replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
     let sel = -1, items = [];
     const href = (it) => it.slug ? ROOT + "resorts/" + encodeURIComponent(it.slug) + ".html"
       : ROOT + "?p=" + it.lat + "," + it.lon + "&n=" + encodeURIComponent(it.name);
@@ -876,7 +883,11 @@
       if (q.length < 2) { items = []; draw(); return; }
       const [{ rows }, pl] = await Promise.all([resorts(), places()]);
       if (norm(inp.value.trim()) !== q) return;              // typed on meanwhile
-      const rs = rows.map((r) => [r, rank(r.name, "", q)]).filter((x) => x[1] < 9)
+      const rs = rows.map((r) => {
+        const sp = r.slug ? r.slug.replace(/_/g, " ") : "";
+        const alt = [sp, sp ? deAscii(sp) : "", umlautAlt(r.name)].filter(Boolean).join("|");
+        return [r, Math.min(rank(r.name, alt, q), rank(r.name, alt, deAscii(q)))];
+      }).filter((x) => x[1] < 9)
         .sort((a, b) => a[1] - b[1] || (b[0].km || 0) - (a[0].km || 0)).slice(0, 5).map((x) => x[0]);
       const ps = [];
       for (const p of pl) { const k = rank(p[0], p[1], q); if (k < 9) ps.push([p, k]); }
@@ -1255,6 +1266,28 @@
       scan: "سكاني بكاميرا التيليفون",
       wait: "كمّل فالموقع ({s}ث)", cont: "كمّل فالموقع الإلكتروني ←",
       bar_t: "تطبيق SnowScope", bar_s: "تنبيهات الثلج وخريطة 3D · مجاني", bar_b: "تحميل",
+    },
+    nl: {
+      badge_ios: "GRATIS · iPHONE-APP", badge_android: "GRATIS · ANDROID-APP", badge_desktop: "GRATIS · iPHONE & ANDROID",
+      title_ios: "Verder in SnowScope voor iPhone", title_android: "Verder in SnowScope voor Android",
+      title_desktop: "Neem SnowScope mee de piste op",
+      title_resort: "Live poederalerts voor {r} op je telefoon",
+      sub_ios: "Sneller dan de mobiele site — gemaakt voor skidagen en koude vingers.",
+      sub_android: "Sneller dan de mobiele site — met offline functies die de browser niet heeft.",
+      sub_desktop: "Scan met je telefooncamera voor poederalerts en live bergtools.",
+      p1_ios: "Ochtend-poederalerts voor je favoriete skigebieden",
+      p2_ios: "Directe 3D-sneeuwkaart, vorstgrens & sneeuwgrens",
+      p3_ios: "Natuursneeuw vs. kunstsneeuw in 2.000+ skigebieden",
+      p1_and: "Summit AI offline toppen-scanner — werkt in vliegtuigmodus",
+      p2_and: "Ochtend-poederalerts voor je favoriete skigebieden",
+      p3_and: "3D-sneeuwkaart, Skidagen-tracker & natuur- vs. kunstsneeuw",
+      p1_dsk: "Ochtend-poederalerts rechtstreeks op je telefoon",
+      p2_dsk: "Live 3D-sneeuwkaart & verhouding natuur- vs. kunstsneeuw",
+      p3_dsk: "Gratis op iPhone & Android — 2.000+ skigebieden",
+      cta_ios: "Gratis in de App Store", cta_and: "Gratis op Google Play",
+      scan: "Scan met je telefooncamera",
+      wait: "Verder op de website ({s}s)", cont: "Verder op de website →",
+      bar_t: "SnowScope-app", bar_s: "Poederalerts & 3D-sneeuwkaart · Gratis", bar_b: "GRATIS",
     },
   };
   let agArmed = false, agOpen = false;
