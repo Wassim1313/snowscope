@@ -10,7 +10,7 @@
  "budget_eur": 1000.0,
  "currency": "EUR",
  "fx": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "source": "frankfurter.app",
   "rate": null
  },
@@ -70,20 +70,20 @@
      "p20": 20,
      "p50": 25,
      "p80": 30,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 3,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 7,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 5,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 6,
        "p50_cm": 25
       }
      },
@@ -175,20 +175,20 @@
      "p20": 20,
      "p50": 25,
      "p80": 30,
-     "p_ge50": 0.06,
+     "p_ge50": 0.04,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 4,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 8,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 7,
        "p50_cm": 25
       }
      },
@@ -278,21 +278,21 @@
      "cm": 30,
      "p20": 25,
      "p50": 30,
-     "p80": 40,
-     "p_ge50": 0.09,
+     "p80": 35,
+     "p_ge50": 0.06,
      "basis": "ensemble+climatology",
      "normal_cm": 35,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
+       "horizon_days": 14,
        "snowfall_p50_cm": 3,
        "p50_cm": 30
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 5,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 7,
        "p50_cm": 30
       }
      },
@@ -390,13 +390,13 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 3,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
+       "horizon_days": 33,
        "snowfall_p50_cm": 3,
        "p50_cm": 25
       }
@@ -487,21 +487,21 @@
      "cm": 20,
      "p20": 15,
      "p50": 20,
-     "p80": 25,
+     "p80": 20,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 2,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 3,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 4,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 6,
        "p50_cm": 20
       }
      },
@@ -594,19 +594,19 @@
      "p20": 20,
      "p50": 25,
      "p80": 25,
-     "p_ge50": 0.03,
+     "p_ge50": 0.02,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
+       "horizon_days": 14,
        "snowfall_p50_cm": 1,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
+       "horizon_days": 33,
        "snowfall_p50_cm": 2,
        "p50_cm": 25
       }
@@ -705,13 +705,13 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 3,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 5,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
+       "horizon_days": 33,
        "snowfall_p50_cm": 3,
        "p50_cm": 15
       }
@@ -810,14 +810,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 2,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 4,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 6,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 7,
        "p50_cm": 20
       }
      },
@@ -910,21 +910,21 @@
      "p20": 15,
      "p50": 20,
      "p80": 25,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 5,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 11,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 20
+       "horizon_days": 33,
+       "snowfall_p50_cm": 5,
+       "p50_cm": 15
       }
      },
      "winters": 46
@@ -1016,20 +1016,20 @@
      "p20": 15,
      "p50": 20,
      "p80": 25,
-     "p_ge50": 0.01,
+     "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 45,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 3,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 7,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 6,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 7,
        "p50_cm": 20
       }
      },
