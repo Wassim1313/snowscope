@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-02",
+ "snow_day0": "2026-12-03",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -76,13 +76,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 26,
+       "snowfall_p50_cm": 24,
        "p50_cm": 125
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 17,
        "p50_cm": 120
       }
      },
@@ -181,14 +181,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 17,
+       "snowfall_p50_cm": 16,
        "p50_cm": 105
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 100
+       "snowfall_p50_cm": 15,
+       "p50_cm": 105
       }
      },
      "winters": 46
@@ -274,27 +274,27 @@
     "pass_multi"
    ],
    "snow": {
-    "now_cm": 40,
+    "now_cm": 35,
     "start": {
-     "cm": 50,
-     "p20": 50,
-     "p50": 50,
-     "p80": 60,
-     "p_ge50": 0.6,
+     "cm": 45,
+     "p20": 40,
+     "p50": 45,
+     "p80": 50,
+     "p_ge50": 0.19,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 31,
-       "p50_cm": 55
+       "snowfall_p50_cm": 30,
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 27,
-       "p50_cm": 50
+       "snowfall_p50_cm": 26,
+       "p50_cm": 45
       }
      },
      "winters": 46
@@ -324,19 +324,19 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.65,
+   "value_cm_per_eur": 0.58,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
     "1,251 EUR per person",
-    "~50 cm at the start",
+    "~45 cm at the start",
     "6-day pass 720 CAD"
    ],
-   "score": 52.2,
+   "score": 51.2,
    "score_parts": {
     "MONEY": 99,
-    "SNOW": 6
+    "SNOW": 4
    },
    "rank": 3
   },
@@ -383,9 +383,9 @@
     "now_cm": 75,
     "start": {
      "cm": 95,
-     "p20": 90,
+     "p20": 85,
      "p50": 95,
-     "p80": 105,
+     "p80": 100,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 150,
@@ -393,14 +393,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 49,
-       "p50_cm": 100
+       "snowfall_p50_cm": 46,
+       "p50_cm": 95
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 49,
-       "p50_cm": 95
+       "snowfall_p50_cm": 46,
+       "p50_cm": 90
       }
      },
      "winters": 46
@@ -486,10 +486,10 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 240,
+    "now_cm": 235,
     "start": {
      "cm": 295,
-     "p20": 280,
+     "p20": 275,
      "p50": 295,
      "p80": 310,
      "p_ge50": 1.0,
@@ -499,13 +499,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 114,
-       "p50_cm": 290
+       "snowfall_p50_cm": 115,
+       "p50_cm": 285
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 129,
+       "snowfall_p50_cm": 156,
        "p50_cm": 295
       }
      },
@@ -599,21 +599,21 @@
      "cm": 55,
      "p20": 50,
      "p50": 55,
-     "p80": 65,
-     "p_ge50": 0.88,
+     "p80": 60,
+     "p_ge50": 0.85,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 25,
-       "p50_cm": 60
+       "snowfall_p50_cm": 21,
+       "p50_cm": 55
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 26,
+       "snowfall_p50_cm": 24,
        "p50_cm": 55
       }
      },
@@ -700,27 +700,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 50,
+    "now_cm": 55,
     "start": {
      "cm": 60,
-     "p20": 55,
+     "p20": 60,
      "p50": 60,
      "p80": 65,
-     "p_ge50": 0.98,
+     "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 65,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 19,
-       "p50_cm": 60
+       "snowfall_p50_cm": 20,
+       "p50_cm": 65
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 15,
-       "p50_cm": 55
+       "snowfall_p50_cm": 17,
+       "p50_cm": 60
       }
      },
      "winters": 46
@@ -812,15 +812,15 @@
      "p20": 35,
      "p50": 35,
      "p80": 40,
-     "p_ge50": 0.04,
+     "p_ge50": 0.02,
      "basis": "ensemble+climatology",
      "normal_cm": 80,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 17,
-       "p50_cm": 40
+       "snowfall_p50_cm": 18,
+       "p50_cm": 35
       },
       "GFS": {
        "members": 31,
@@ -917,20 +917,20 @@
      "p20": 30,
      "p50": 35,
      "p80": 40,
-     "p_ge50": 0.05,
+     "p_ge50": 0.03,
      "basis": "ensemble+climatology",
      "normal_cm": 75,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 22,
+       "snowfall_p50_cm": 19,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 9,
+       "snowfall_p50_cm": 8,
        "p50_cm": 30
       }
      },

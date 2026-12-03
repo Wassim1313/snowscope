@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-02",
+ "snow_day0": "2026-12-03",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -63,12 +63,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 105,
+    "now_cm": 110,
     "start": {
-     "cm": 115,
-     "p20": 110,
-     "p50": 115,
-     "p80": 125,
+     "cm": 120,
+     "p20": 115,
+     "p50": 120,
+     "p80": 135,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 70,
@@ -76,14 +76,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 18,
-       "p50_cm": 115
+       "snowfall_p50_cm": 20,
+       "p50_cm": 120
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 28,
-       "p50_cm": 115
+       "snowfall_p50_cm": 22,
+       "p50_cm": 120
       }
      },
      "winters": 46
@@ -111,11 +111,11 @@
     "pass": "HIGH",
     "hotel": "HIGH",
     "pistes": "MID",
-    "snow": "MID"
+    "snow": "HIGH"
    },
-   "value_cm_per_eur": 0.95,
+   "value_cm_per_eur": 0.99,
    "pros": [
-    "solid all-rounder"
+    "~120 cm at the start"
    ],
    "cons": [
     "2,172 EUR per person",
@@ -182,14 +182,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 33,
+       "snowfall_p50_cm": 32,
        "p50_cm": 100
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 42,
-       "p50_cm": 100
+       "snowfall_p50_cm": 48,
+       "p50_cm": 105
       }
      },
      "winters": 46
@@ -229,10 +229,10 @@
     "nights from 128 EUR per person",
     "4-day pass 529 USD"
    ],
-   "score": 87.5,
+   "score": 84.6,
    "score_parts": {
     "MONEY": 93,
-    "SNOW": 82
+    "SNOW": 76
    },
    "rank": 2
   },
@@ -289,13 +289,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 18,
+       "snowfall_p50_cm": 17,
        "p50_cm": 85
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 14,
+       "snowfall_p50_cm": 11,
        "p50_cm": 80
       }
      },
@@ -337,10 +337,10 @@
     "nights from 138 EUR per person",
     "~80 cm at the start"
    ],
-   "score": 73.4,
+   "score": 70.4,
    "score_parts": {
     "MONEY": 88,
-    "SNOW": 59
+    "SNOW": 53
    },
    "rank": 3
   },
@@ -384,12 +384,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 55,
+    "now_cm": 60,
     "start": {
      "cm": 75,
-     "p20": 65,
+     "p20": 70,
      "p50": 75,
-     "p80": 80,
+     "p80": 85,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
@@ -397,13 +397,13 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 34,
+       "snowfall_p50_cm": 31,
        "p50_cm": 75
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 42,
+       "snowfall_p50_cm": 48,
        "p50_cm": 75
       }
      },
@@ -445,10 +445,10 @@
     "nights from 147 EUR per person",
     "~75 cm at the start"
    ],
-   "score": 72.5,
+   "score": 69.5,
    "score_parts": {
     "MONEY": 92,
-    "SNOW": 53
+    "SNOW": 47
    },
    "rank": 4
   },
@@ -495,10 +495,10 @@
     "now_cm": 60,
     "start": {
      "cm": 65,
-     "p20": 60,
+     "p20": 65,
      "p50": 65,
      "p80": 75,
-     "p_ge50": 0.98,
+     "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
@@ -511,7 +511,7 @@
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 16,
+       "snowfall_p50_cm": 13,
        "p50_cm": 65
       }
      },
@@ -552,12 +552,120 @@
     "nights from 128 EUR per person",
     "~65 cm at the start"
    ],
-   "score": 67.8,
+   "score": 64.8,
    "score_parts": {
     "MONEY": 94,
-    "SNOW": 41
+    "SNOW": 35
    },
    "rank": 5
+  },
+  {
+   "slug": "breckenridge_ski_resort",
+   "label": "Breckenridge",
+   "country": "US",
+   "area": "Colorado",
+   "lat": 39.47225,
+   "lon": -106.06571,
+   "top_m": 3913,
+   "base_m": 2918,
+   "km": 113.0,
+   "lifts": 35,
+   "opens": "2026-11-11",
+   "pass_day_eur": 268.63,
+   "pass_day_walkup": 268.63,
+   "pass_day_multi_eur": 91.82,
+   "pass_multi": {
+    "days": 7,
+    "price": 701.0,
+    "ccy": "USD",
+    "per_day": 100.14,
+    "estimated": false,
+    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
+    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 293.0,
+    "regular": 199.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day online advance purchase, dynamic pricing; published weekend price $293 used as holiday-window representative, weekday price used as a conservative read for regular mid-January midweek (resort's own dynamic range runs roughly $185-332 adult/day); Epic Pass ecosystem",
+   "pass_src": "https://skiliftticketprices.com/breckenridge-lift-ticket-prices/",
+   "night_eur": 128.36,
+   "food_day_eur": 68.76,
+   "stay_src": "estimate: Breckenridge town lodging runs slightly below Vail for comparable holiday-week doubles/condos; on-mountain lunch ~$20-35",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 45,
+    "start": {
+     "cm": 55,
+     "p20": 50,
+     "p50": 55,
+     "p80": 60,
+     "p_ge50": 0.86,
+     "basis": "ensemble+climatology",
+     "normal_cm": 80,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 25,
+       "p50_cm": 55
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 32,
+       "snowfall_p50_cm": 26,
+       "p50_cm": 55
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 551,
+    "hotel_eur": 899,
+    "food_eur": 481,
+    "total_eur": 1931,
+    "room_night_eur": 257,
+    "family4_pass_eur": 1928,
+    "family4_hotel_eur": 2696,
+    "family4_food_eur": 1685,
+    "family4_total_eur": 6309,
+    "family4_per_person_eur": 1577,
+    "pass_basis": "advance 7-day pass",
+    "pass_walkup": 1612,
+    "party_total_eur": 1931,
+    "left_eur": -931,
+    "need_eur": 931,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "HIGH",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.6,
+   "pros": [
+    "113 km of pistes",
+    "skiing up to 3913 m",
+    "35 lifts"
+   ],
+   "cons": [
+    "1,931 EUR per person",
+    "nights from 128 EUR per person",
+    "~55 cm at the start"
+   ],
+   "score": 61.8,
+   "score_parts": {
+    "MONEY": 100,
+    "SNOW": 24
+   },
+   "rank": 6
   },
   {
    "slug": "jackson_hole",
@@ -601,10 +709,10 @@
    "snow": {
     "now_cm": 65,
     "start": {
-     "cm": 85,
-     "p20": 75,
-     "p50": 85,
-     "p80": 90,
+     "cm": 80,
+     "p20": 70,
+     "p50": 80,
+     "p80": 85,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 125,
@@ -612,14 +720,14 @@
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 30,
-       "p50_cm": 85
+       "snowfall_p50_cm": 28,
+       "p50_cm": 80
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 42,
-       "p50_cm": 85
+       "snowfall_p50_cm": 45,
+       "p50_cm": 80
       }
      },
      "winters": 46
@@ -649,7 +757,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.7,
+   "value_cm_per_eur": 0.66,
    "pros": [
     "78 km of pistes",
     "skiing up to 3169 m"
@@ -657,120 +765,12 @@
    "cons": [
     "2,718 EUR per person",
     "nights from 202 EUR per person",
-    "~85 cm at the start"
+    "~80 cm at the start"
    ],
-   "score": 62.6,
+   "score": 56.8,
    "score_parts": {
     "MONEY": 61,
-    "SNOW": 65
-   },
-   "rank": 6
-  },
-  {
-   "slug": "breckenridge_ski_resort",
-   "label": "Breckenridge",
-   "country": "US",
-   "area": "Colorado",
-   "lat": 39.47225,
-   "lon": -106.06571,
-   "top_m": 3913,
-   "base_m": 2918,
-   "km": 113.0,
-   "lifts": 35,
-   "opens": "2026-11-11",
-   "pass_day_eur": 268.63,
-   "pass_day_walkup": 268.63,
-   "pass_day_multi_eur": 91.82,
-   "pass_multi": {
-    "days": 7,
-    "price": 701.0,
-    "ccy": "USD",
-    "per_day": 100.14,
-    "estimated": false,
-    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
-    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 293.0,
-    "regular": 199.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day online advance purchase, dynamic pricing; published weekend price $293 used as holiday-window representative, weekday price used as a conservative read for regular mid-January midweek (resort's own dynamic range runs roughly $185-332 adult/day); Epic Pass ecosystem",
-   "pass_src": "https://skiliftticketprices.com/breckenridge-lift-ticket-prices/",
-   "night_eur": 128.36,
-   "food_day_eur": 68.76,
-   "stay_src": "estimate: Breckenridge town lodging runs slightly below Vail for comparable holiday-week doubles/condos; on-mountain lunch ~$20-35",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 40,
-    "start": {
-     "cm": 50,
-     "p20": 45,
-     "p50": 50,
-     "p80": 55,
-     "p_ge50": 0.35,
-     "basis": "ensemble+climatology",
-     "normal_cm": 80,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 26,
-       "p50_cm": 50
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 32,
-       "snowfall_p50_cm": 22,
-       "p50_cm": 50
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 551,
-    "hotel_eur": 899,
-    "food_eur": 481,
-    "total_eur": 1931,
-    "room_night_eur": 257,
-    "family4_pass_eur": 1928,
-    "family4_hotel_eur": 2696,
-    "family4_food_eur": 1685,
-    "family4_total_eur": 6309,
-    "family4_per_person_eur": 1577,
-    "pass_basis": "advance 7-day pass",
-    "pass_walkup": 1612,
-    "party_total_eur": 1931,
-    "left_eur": -931,
-    "need_eur": 931,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "HIGH",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.54,
-   "pros": [
-    "113 km of pistes",
-    "skiing up to 3913 m",
-    "35 lifts"
-   ],
-   "cons": [
-    "1,931 EUR per person",
-    "nights from 128 EUR per person",
-    "~50 cm at the start"
-   ],
-   "score": 61.8,
-   "score_parts": {
-    "MONEY": 100,
-    "SNOW": 24
+    "SNOW": 53
    },
    "rank": 7
   },
@@ -814,13 +814,13 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 30,
+    "now_cm": 35,
     "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
-     "p80": 50,
-     "p_ge50": 0.15,
+     "cm": 50,
+     "p20": 45,
+     "p50": 50,
+     "p80": 55,
+     "p_ge50": 0.36,
      "basis": "ensemble+climatology",
      "normal_cm": 85,
      "families": {
@@ -828,13 +828,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 23,
-       "p50_cm": 40
+       "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 29,
-       "p50_cm": 45
+       "snowfall_p50_cm": 33,
+       "p50_cm": 50
       }
      },
      "winters": 46
@@ -864,7 +864,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.49,
+   "value_cm_per_eur": 0.54,
    "pros": [
     "215 km of pistes",
     "skiing up to 3526 m",
@@ -873,7 +873,7 @@
    "cons": [
     "2,091 EUR per person",
     "nights from 147 EUR per person",
-    "~45 cm at the start"
+    "~50 cm at the start"
    ],
    "score": 54.8,
    "score_parts": {
@@ -922,27 +922,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 20,
+    "now_cm": 25,
     "start": {
-     "cm": 30,
-     "p20": 25,
-     "p50": 30,
-     "p80": 40,
-     "p_ge50": 0.13,
+     "cm": 35,
+     "p20": 30,
+     "p50": 35,
+     "p80": 45,
+     "p_ge50": 0.11,
      "basis": "ensemble+climatology",
      "normal_cm": 110,
      "families": {
       "ECMWF": {
        "members": 51,
        "horizon_days": 13,
-       "snowfall_p50_cm": 29,
+       "snowfall_p50_cm": 30,
        "p50_cm": 40
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 17,
-       "p50_cm": 30
+       "snowfall_p50_cm": 25,
+       "p50_cm": 35
       }
      },
      "winters": 46
@@ -972,7 +972,7 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.25,
+   "value_cm_per_eur": 0.29,
    "pros": [
     "118 km of pistes",
     "skiing up to 3213 m"
@@ -980,7 +980,7 @@
    "cons": [
     "2,108 EUR per person",
     "nights from 128 EUR per person",
-    "~30 cm at the start"
+    "~35 cm at the start"
    ],
    "score": 45.6,
    "score_parts": {
@@ -1029,12 +1029,12 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 80,
+    "now_cm": 85,
     "start": {
-     "cm": 90,
-     "p20": 85,
-     "p50": 90,
-     "p80": 95,
+     "cm": 100,
+     "p20": 95,
+     "p50": 100,
+     "p80": 105,
      "p_ge50": 1.0,
      "basis": "ensemble+climatology",
      "normal_cm": 100,
@@ -1043,13 +1043,13 @@
        "members": 51,
        "horizon_days": 13,
        "snowfall_p50_cm": 30,
-       "p50_cm": 90
+       "p50_cm": 100
       },
       "GFS": {
        "members": 31,
        "horizon_days": 32,
-       "snowfall_p50_cm": 33,
-       "p50_cm": 90
+       "snowfall_p50_cm": 37,
+       "p50_cm": 100
       }
      },
      "winters": 46
@@ -1079,7 +1079,7 @@
     "pistes": "HIGH",
     "snow": "MID"
    },
-   "value_cm_per_eur": 0.61,
+   "value_cm_per_eur": 0.68,
    "pros": [
     "120 km of pistes",
     "skiing up to 3815 m"
@@ -1087,12 +1087,12 @@
    "cons": [
     "3,928 EUR per person",
     "nights from 344 EUR per person",
-    "~90 cm at the start"
+    "6-day pass 959 USD"
    ],
-   "score": 35.3,
+   "score": 38.2,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 71
+    "SNOW": 76
    },
    "rank": 10
   }

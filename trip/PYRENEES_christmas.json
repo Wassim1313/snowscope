@@ -18,11 +18,115 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-02",
+ "snow_day0": "2026-12-03",
  "snow_stale": false,
  "projection": true,
  "travel": null,
  "resorts": [
+  {
+   "slug": "saint_lary",
+   "label": "Saint-Lary",
+   "country": "FR",
+   "area": "Hautes-Pyrenees",
+   "lat": 42.82509,
+   "lon": 0.25219,
+   "top_m": 2462,
+   "base_m": 1595,
+   "km": 72.0,
+   "lifts": 27,
+   "opens": "2026-12-05",
+   "pass_day_eur": 59.0,
+   "pass_day_walkup": 59.0,
+   "pass_day_multi_eur": 47.5,
+   "pass_multi": {
+    "days": 6,
+    "price": 285.0,
+    "ccy": "EUR",
+    "per_day": 47.5,
+    "estimated": false,
+    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
+    "src": "https://www.altiservice.com/sites/default/files/2026-09/ALT_2026_Saint-Lary_Hiver_Fiche-Tarifs_paysage_WEB.pdf"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 59.0,
+    "regular": 54.7
+   },
+   "pass_period": "holiday",
+   "pass_note": "54.70 EUR is the published public adult day rate (ages 18-64); holiday-week uplift estimated by analogy with Grand Tourmalet (same N'PY-style Pyrenees pricing)",
+   "pass_src": "https://www.skideals.fr/station/saint-lary/forfaits",
+   "night_eur": 55.0,
+   "food_day_eur": 35.0,
+   "stay_src": "estimate: Saint-Lary studios/apartments from 58 EUR/night for the unit (~29 EUR pp for 2), 3-star hotels ~134 USD/night on booking.com; cafeteria lunch + simple dinner ~30-40 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 30,
+    "start": {
+     "cm": 35,
+     "p20": 30,
+     "p50": 35,
+     "p80": 40,
+     "p_ge50": 0.07,
+     "basis": "ensemble+climatology",
+     "normal_cm": 30,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 5,
+       "p50_cm": 35
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 2,
+       "p50_cm": 35
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 285,
+    "hotel_eur": 385,
+    "food_eur": 245,
+    "total_eur": 915,
+    "room_night_eur": 110,
+    "family4_pass_eur": 998,
+    "family4_hotel_eur": 1155,
+    "family4_food_eur": 858,
+    "family4_total_eur": 3011,
+    "family4_per_person_eur": 753,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 354,
+    "party_total_eur": 915,
+    "left_eur": 85,
+    "need_eur": 0,
+    "fits": true
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "LOW",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.74,
+   "pros": [
+    "cheap places to stay"
+   ],
+   "cons": [
+    "~35 cm at the start"
+   ],
+   "score": 91.6,
+   "score_parts": {
+    "MONEY": 83,
+    "SNOW": 100
+   },
+   "rank": 1
+  },
   {
    "slug": "ax_3_domaines",
    "label": "Ax 3 Domaines",
@@ -70,14 +174,14 @@
      "p20": 20,
      "p50": 25,
      "p80": 30,
-     "p_ge50": 0.0,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 7,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 5,
        "p50_cm": 25
       },
       "GFS": {
@@ -122,12 +226,117 @@
    "cons": [
     "~25 cm at the start"
    ],
-   "score": 83.3,
+   "score": 80.0,
    "score_parts": {
     "MONEY": 100,
-    "SNOW": 67
+    "SNOW": 60
    },
-   "rank": 1
+   "rank": 2
+  },
+  {
+   "slug": "formigal",
+   "label": "Formigal-Panticosa",
+   "country": "ES",
+   "area": "Aragon",
+   "lat": 42.77445,
+   "lon": -0.40679,
+   "top_m": 2264,
+   "base_m": 1502,
+   "km": 104.0,
+   "lifts": 25,
+   "opens": "2026-11-27",
+   "pass_day_eur": 60.0,
+   "pass_day_walkup": 60.0,
+   "pass_day_multi_eur": 51.67,
+   "pass_multi": {
+    "days": 6,
+    "price": 310.0,
+    "ccy": "EUR",
+    "per_day": 51.67,
+    "estimated": false,
+    "note": "6-day adult pass via aggregator, official Aramon JS booking widget not scrapeable, moderate confidence",
+    "src": "https://www.caranvasports.com/products/formigal-pass-2026-2027-season"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 61.0,
+    "regular": 55.0
+   },
+   "pass_period": "mixed",
+   "pass_note": "2025-26 confirmed rates carried forward as 2026-27 estimate (official 26-27 tariff not yet published); 61 EUR ticket window, ~55 EUR online",
+   "pass_src": "https://www.hoyaragon.es/aragon/cuanto-vale-esquiar-formigal-asi-son-tarifas-forfait-formigal-panticosa-temporada/20251211201500118571.html",
+   "night_eur": 70.0,
+   "food_day_eur": 40.0,
+   "stay_src": "estimate: Formigal/Sallent de Gallego 3-star doubles ~110-150 EUR in high season; menu del dia ~16-20 EUR, slope lunch ~20 EUR",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 35,
+    "start": {
+     "cm": 35,
+     "p20": 35,
+     "p50": 35,
+     "p80": 40,
+     "p_ge50": 0.07,
+     "basis": "ensemble+climatology",
+     "normal_cm": 35,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 35
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 2,
+       "p50_cm": 35
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 310,
+    "hotel_eur": 490,
+    "food_eur": 280,
+    "total_eur": 1080,
+    "room_night_eur": 140,
+    "family4_pass_eur": 1085,
+    "family4_hotel_eur": 1470,
+    "family4_food_eur": 980,
+    "family4_total_eur": 3535,
+    "family4_per_person_eur": 884,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 360,
+    "party_total_eur": 1080,
+    "left_eur": -80,
+    "need_eur": 80,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.68,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,080 EUR per person",
+    "~35 cm at the start"
+   ],
+   "score": 77.8,
+   "score_parts": {
+    "MONEY": 56,
+    "SNOW": 100
+   },
+   "rank": 3
   },
   {
    "slug": "grand_tourmalet",
@@ -181,14 +390,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 8,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 5,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 2,
        "p50_cm": 25
       }
      },
@@ -226,48 +435,48 @@
    "cons": [
     "~25 cm at the start"
    ],
-   "score": 78.3,
+   "score": 75.0,
    "score_parts": {
     "MONEY": 90,
-    "SNOW": 67
+    "SNOW": 60
    },
-   "rank": 2
+   "rank": 4
   },
   {
-   "slug": "formigal",
-   "label": "Formigal-Panticosa",
-   "country": "ES",
-   "area": "Aragon",
-   "lat": 42.77445,
-   "lon": -0.40679,
-   "top_m": 2264,
-   "base_m": 1502,
-   "km": 104.0,
-   "lifts": 25,
-   "opens": "2026-11-27",
-   "pass_day_eur": 60.0,
-   "pass_day_walkup": 60.0,
-   "pass_day_multi_eur": 51.67,
+   "slug": "pal_arinsal",
+   "label": "Pal Arinsal",
+   "country": "AD",
+   "area": "Andorra",
+   "lat": 42.54575,
+   "lon": 1.45333,
+   "top_m": 2494,
+   "base_m": 1554,
+   "km": 39.0,
+   "lifts": 31,
+   "opens": "2026-12-05",
+   "pass_day_eur": 54.17,
+   "pass_day_walkup": 54.17,
+   "pass_day_multi_eur": 50.0,
    "pass_multi": {
     "days": 6,
-    "price": 310.0,
+    "price": 300.0,
     "ccy": "EUR",
-    "per_day": 51.67,
+    "per_day": 50.0,
     "estimated": false,
-    "note": "6-day adult pass via aggregator, official Aramon JS booking widget not scrapeable, moderate confidence",
-    "src": "https://www.caranvasports.com/products/formigal-pass-2026-2027-season"
+    "note": "Nord Pass 6-day adult, valid Pal Arinsal+Ordino Arcalis (official Vallnord)",
+    "src": "https://www.palarinsal.com/es/forfait/temporada/nord-pass"
    },
    "pass_day_local": {
     "ccy": "EUR",
-    "holiday": 61.0,
-    "regular": 55.0
+    "holiday": 55.0,
+    "regular": 50.0
    },
    "pass_period": "mixed",
-   "pass_note": "2025-26 confirmed rates carried forward as 2026-27 estimate (official 26-27 tariff not yet published); 61 EUR ticket window, ~55 EUR online",
-   "pass_src": "https://www.hoyaragon.es/aragon/cuanto-vale-esquiar-formigal-asi-son-tarifas-forfait-formigal-panticosa-temporada/20251211201500118571.html",
-   "night_eur": 70.0,
+   "pass_note": "dynamic pricing, up to 15% discount buying online in advance; 50 EUR is the standard public adult day rate - holiday figure is an estimate; opening date is typical (no official 2026-27 date found)",
+   "pass_src": "https://www.caranvasports.com/products/pal-arinsal-ski-pass",
+   "night_eur": 75.0,
    "food_day_eur": 40.0,
-   "stay_src": "estimate: Formigal/Sallent de Gallego 3-star doubles ~110-150 EUR in high season; menu del dia ~16-20 EUR, slope lunch ~20 EUR",
+   "stay_src": "estimate: Pal-Arinsal lodging runs cheaper than Grandvalira/Baqueira; Andorra VAT-free dining ~15-20 EUR/meal",
    "estimates": [
     "night_eur",
     "food_day_eur"
@@ -279,272 +488,63 @@
      "p20": 25,
      "p50": 30,
      "p80": 35,
-     "p_ge50": 0.06,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 35,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 3,
        "p50_cm": 30
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 30
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 310,
-    "hotel_eur": 490,
-    "food_eur": 280,
-    "total_eur": 1080,
-    "room_night_eur": 140,
-    "family4_pass_eur": 1085,
-    "family4_hotel_eur": 1470,
-    "family4_food_eur": 980,
-    "family4_total_eur": 3535,
-    "family4_per_person_eur": 884,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 360,
-    "party_total_eur": 1080,
-    "left_eur": -80,
-    "need_eur": 80,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.58,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,080 EUR per person",
-    "~30 cm at the start"
-   ],
-   "score": 77.8,
-   "score_parts": {
-    "MONEY": 56,
-    "SNOW": 100
-   },
-   "rank": 3
-  },
-  {
-   "slug": "saint_lary",
-   "label": "Saint-Lary",
-   "country": "FR",
-   "area": "Hautes-Pyrenees",
-   "lat": 42.82509,
-   "lon": 0.25219,
-   "top_m": 2462,
-   "base_m": 1595,
-   "km": 72.0,
-   "lifts": 27,
-   "opens": "2026-12-05",
-   "pass_day_eur": 59.0,
-   "pass_day_walkup": 59.0,
-   "pass_day_multi_eur": 47.5,
-   "pass_multi": {
-    "days": 6,
-    "price": 285.0,
-    "ccy": "EUR",
-    "per_day": 47.5,
-    "estimated": false,
-    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
-    "src": "https://www.altiservice.com/sites/default/files/2026-09/ALT_2026_Saint-Lary_Hiver_Fiche-Tarifs_paysage_WEB.pdf"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 59.0,
-    "regular": 54.7
-   },
-   "pass_period": "holiday",
-   "pass_note": "54.70 EUR is the published public adult day rate (ages 18-64); holiday-week uplift estimated by analogy with Grand Tourmalet (same N'PY-style Pyrenees pricing)",
-   "pass_src": "https://www.skideals.fr/station/saint-lary/forfaits",
-   "night_eur": 55.0,
-   "food_day_eur": 35.0,
-   "stay_src": "estimate: Saint-Lary studios/apartments from 58 EUR/night for the unit (~29 EUR pp for 2), 3-star hotels ~134 USD/night on booking.com; cafeteria lunch + simple dinner ~30-40 EUR",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 25,
-    "start": {
-     "cm": 25,
-     "p20": 25,
-     "p50": 25,
-     "p80": 30,
-     "p_ge50": 0.03,
-     "basis": "ensemble+climatology",
-     "normal_cm": 30,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 8,
-       "p50_cm": 25
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 25
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 285,
-    "hotel_eur": 385,
-    "food_eur": 245,
-    "total_eur": 915,
-    "room_night_eur": 110,
-    "family4_pass_eur": 998,
-    "family4_hotel_eur": 1155,
-    "family4_food_eur": 858,
-    "family4_total_eur": 3011,
-    "family4_per_person_eur": 753,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 354,
-    "party_total_eur": 915,
-    "left_eur": 85,
-    "need_eur": 0,
-    "fits": true
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "LOW",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.53,
-   "pros": [
-    "cheap places to stay"
-   ],
-   "cons": [
-    "~25 cm at the start"
-   ],
-   "score": 74.9,
-   "score_parts": {
-    "MONEY": 83,
-    "SNOW": 67
-   },
-   "rank": 4
-  },
-  {
-   "slug": "font_romeu_pyrenees_2000_font_romeu",
-   "label": "Font-Romeu Pyrénées 2000",
-   "country": "FR",
-   "area": "Pyrenees-Orientales",
-   "lat": 42.53068,
-   "lon": 2.03614,
-   "top_m": 2215,
-   "base_m": 1716,
-   "km": 36.0,
-   "lifts": 25,
-   "opens": "2026-12-04",
-   "pass_day_eur": 52.0,
-   "pass_day_walkup": 52.0,
-   "pass_day_multi_eur": 42.67,
-   "pass_multi": {
-    "days": 6,
-    "price": 256.0,
-    "ccy": "EUR",
-    "per_day": 42.67,
-    "estimated": false,
-    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
-    "src": "https://www.altiservice.com/sites/default/files/2026-10/ALT_2026_FRP2K_Hiver_FICHE-TARIFS_FR_WEB-1.pdf"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 52.0,
-    "regular": 49.5
-   },
-   "pass_period": "holiday",
-   "pass_note": "49.50 EUR is the published public day rate; one aggregator listed a lower 44.60 EUR school-holiday figure that looks anomalous (lower than regular) and was treated as an outlier - holiday price here is a conservative small-uplift estimate",
-   "pass_src": "https://skiradar.fr/stations/font-romeu/forfaits",
-   "night_eur": 48.0,
-   "food_day_eur": 32.0,
-   "stay_src": "estimate: similar budget tier to other small Pyrenees-Orientales resorts",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 15,
-    "start": {
-     "cm": 20,
-     "p20": 15,
-     "p50": 20,
-     "p80": 20,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 20,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
        "snowfall_p50_cm": 6,
-       "p50_cm": 20
+       "p50_cm": 30
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 256,
-    "hotel_eur": 336,
-    "food_eur": 224,
-    "total_eur": 816,
-    "room_night_eur": 96,
-    "family4_pass_eur": 896,
-    "family4_hotel_eur": 1008,
-    "family4_food_eur": 784,
-    "family4_total_eur": 2688,
-    "family4_per_person_eur": 672,
+    "pass_eur": 300,
+    "hotel_eur": 525,
+    "food_eur": 280,
+    "total_eur": 1105,
+    "room_night_eur": 150,
+    "family4_pass_eur": 1050,
+    "family4_hotel_eur": 1575,
+    "family4_food_eur": 980,
+    "family4_total_eur": 3605,
+    "family4_per_person_eur": 901,
     "pass_basis": "advance 6-day pass",
-    "pass_walkup": 312,
-    "party_total_eur": 816,
-    "left_eur": 184,
-    "need_eur": 0,
-    "fits": true
+    "pass_walkup": 325,
+    "party_total_eur": 1105,
+    "left_eur": -105,
+    "need_eur": 105,
+    "fits": false
    },
    "tiers": {
-    "pass": "LOW",
-    "hotel": "LOW",
+    "pass": "MID",
+    "hotel": "MID",
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.47,
+   "value_cm_per_eur": 0.6,
    "pros": [
-    "6-day pass 256 EUR",
-    "cheap places to stay"
+    "31 lifts"
    ],
    "cons": [
-    "only 36 km of pistes",
-    "~20 cm at the start"
+    "1,105 EUR per person",
+    "only 39 km of pistes",
+    "~30 cm at the start"
    ],
-   "score": 66.6,
+   "score": 65.7,
    "score_parts": {
-    "MONEY": 100,
-    "SNOW": 33
+    "MONEY": 51,
+    "SNOW": 80
    },
    "rank": 5
   },
@@ -591,23 +591,23 @@
     "now_cm": 25,
     "start": {
      "cm": 25,
-     "p20": 20,
+     "p20": 25,
      "p50": 25,
-     "p80": 25,
-     "p_ge50": 0.02,
+     "p80": 30,
+     "p_ge50": 0.04,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 1,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 2,
+       "snowfall_p50_cm": 1,
        "p50_cm": 25
       }
      },
@@ -646,12 +646,118 @@
     "1,041 EUR per person",
     "~25 cm at the start"
    ],
-   "score": 64.4,
+   "score": 61.0,
    "score_parts": {
     "MONEY": 62,
-    "SNOW": 67
+    "SNOW": 60
    },
    "rank": 6
+  },
+  {
+   "slug": "font_romeu_pyrenees_2000_font_romeu",
+   "label": "Font-Romeu Pyrénées 2000",
+   "country": "FR",
+   "area": "Pyrenees-Orientales",
+   "lat": 42.53068,
+   "lon": 2.03614,
+   "top_m": 2215,
+   "base_m": 1716,
+   "km": 36.0,
+   "lifts": 25,
+   "opens": "2026-12-04",
+   "pass_day_eur": 52.0,
+   "pass_day_walkup": 52.0,
+   "pass_day_multi_eur": 42.67,
+   "pass_multi": {
+    "days": 6,
+    "price": 256.0,
+    "ccy": "EUR",
+    "per_day": 42.67,
+    "estimated": false,
+    "note": "6-day adult Saison tariff, official Altiservice PDF, season covers Christmas/NY",
+    "src": "https://www.altiservice.com/sites/default/files/2026-10/ALT_2026_FRP2K_Hiver_FICHE-TARIFS_FR_WEB-1.pdf"
+   },
+   "pass_day_local": {
+    "ccy": "EUR",
+    "holiday": 52.0,
+    "regular": 49.5
+   },
+   "pass_period": "holiday",
+   "pass_note": "49.50 EUR is the published public day rate; one aggregator listed a lower 44.60 EUR school-holiday figure that looks anomalous (lower than regular) and was treated as an outlier - holiday price here is a conservative small-uplift estimate",
+   "pass_src": "https://skiradar.fr/stations/font-romeu/forfaits",
+   "night_eur": 48.0,
+   "food_day_eur": 32.0,
+   "stay_src": "estimate: similar budget tier to other small Pyrenees-Orientales resorts",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 10,
+    "start": {
+     "cm": 15,
+     "p20": 10,
+     "p50": 15,
+     "p80": 20,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 20,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 2,
+       "p50_cm": 15
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 5,
+       "p50_cm": 15
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 256,
+    "hotel_eur": 336,
+    "food_eur": 224,
+    "total_eur": 816,
+    "room_night_eur": 96,
+    "family4_pass_eur": 896,
+    "family4_hotel_eur": 1008,
+    "family4_food_eur": 784,
+    "family4_total_eur": 2688,
+    "family4_per_person_eur": 672,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 312,
+    "party_total_eur": 816,
+    "left_eur": 184,
+    "need_eur": 0,
+    "fits": true
+   },
+   "tiers": {
+    "pass": "LOW",
+    "hotel": "LOW",
+    "pistes": "LOW",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.35,
+   "pros": [
+    "6-day pass 256 EUR",
+    "cheap places to stay"
+   ],
+   "cons": [
+    "only 36 km of pistes",
+    "~15 cm at the start"
+   ],
+   "score": 59.9,
+   "score_parts": {
+    "MONEY": 100,
+    "SNOW": 20
+   },
+   "rank": 7
   },
   {
    "slug": "peyragudes",
@@ -695,25 +801,25 @@
    "snow": {
     "now_cm": 10,
     "start": {
-     "cm": 15,
+     "cm": 10,
      "p20": 10,
-     "p50": 15,
-     "p80": 20,
+     "p50": 10,
+     "p80": 15,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 5,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 4,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 3,
-       "p50_cm": 15
+       "snowfall_p50_cm": 2,
+       "p50_cm": 10
       }
      },
      "winters": 46
@@ -743,124 +849,18 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.33,
+   "value_cm_per_eur": 0.22,
    "pros": [
     "cheap places to stay"
    ],
    "cons": [
     "only 44 km of pistes",
-    "~15 cm at the start"
+    "~10 cm at the start"
    ],
    "score": 42.4,
    "score_parts": {
     "MONEY": 85,
     "SNOW": 0
-   },
-   "rank": 7
-  },
-  {
-   "slug": "pal_arinsal",
-   "label": "Pal Arinsal",
-   "country": "AD",
-   "area": "Andorra",
-   "lat": 42.54575,
-   "lon": 1.45333,
-   "top_m": 2494,
-   "base_m": 1554,
-   "km": 39.0,
-   "lifts": 31,
-   "opens": "2026-12-05",
-   "pass_day_eur": 54.17,
-   "pass_day_walkup": 54.17,
-   "pass_day_multi_eur": 50.0,
-   "pass_multi": {
-    "days": 6,
-    "price": 300.0,
-    "ccy": "EUR",
-    "per_day": 50.0,
-    "estimated": false,
-    "note": "Nord Pass 6-day adult, valid Pal Arinsal+Ordino Arcalis (official Vallnord)",
-    "src": "https://www.palarinsal.com/es/forfait/temporada/nord-pass"
-   },
-   "pass_day_local": {
-    "ccy": "EUR",
-    "holiday": 55.0,
-    "regular": 50.0
-   },
-   "pass_period": "mixed",
-   "pass_note": "dynamic pricing, up to 15% discount buying online in advance; 50 EUR is the standard public adult day rate - holiday figure is an estimate; opening date is typical (no official 2026-27 date found)",
-   "pass_src": "https://www.caranvasports.com/products/pal-arinsal-ski-pass",
-   "night_eur": 75.0,
-   "food_day_eur": 40.0,
-   "stay_src": "estimate: Pal-Arinsal lodging runs cheaper than Grandvalira/Baqueira; Andorra VAT-free dining ~15-20 EUR/meal",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 20,
-    "start": {
-     "cm": 20,
-     "p20": 20,
-     "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.01,
-     "basis": "ensemble+climatology",
-     "normal_cm": 35,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 20
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 7,
-       "p50_cm": 20
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 300,
-    "hotel_eur": 525,
-    "food_eur": 280,
-    "total_eur": 1105,
-    "room_night_eur": 150,
-    "family4_pass_eur": 1050,
-    "family4_hotel_eur": 1575,
-    "family4_food_eur": 980,
-    "family4_total_eur": 3605,
-    "family4_per_person_eur": 901,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 325,
-    "party_total_eur": 1105,
-    "left_eur": -105,
-    "need_eur": 105,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "LOW",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.4,
-   "pros": [
-    "31 lifts"
-   ],
-   "cons": [
-    "1,105 EUR per person",
-    "only 39 km of pistes",
-    "~20 cm at the start"
-   ],
-   "score": 42.3,
-   "score_parts": {
-    "MONEY": 51,
-    "SNOW": 33
    },
    "rank": 8
   },
@@ -904,27 +904,27 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 15,
+    "now_cm": 25,
     "start": {
-     "cm": 20,
-     "p20": 15,
-     "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.0,
+     "cm": 30,
+     "p20": 25,
+     "p50": 30,
+     "p80": 35,
+     "p_ge50": 0.04,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 20
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
+       "p50_cm": 30
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 15
+       "snowfall_p50_cm": 4,
+       "p50_cm": 30
       }
      },
      "winters": 46
@@ -954,19 +954,19 @@
     "pistes": "HIGH",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.34,
+   "value_cm_per_eur": 0.51,
    "pros": [
     "154 km of pistes",
     "36 lifts"
    ],
    "cons": [
     "1,405 EUR per person",
-    "~20 cm at the start"
+    "~30 cm at the start"
    ],
-   "score": 17.2,
+   "score": 40.5,
    "score_parts": {
     "MONEY": 1,
-    "SNOW": 33
+    "SNOW": 80
    },
    "rank": 9
   },
@@ -1010,26 +1010,26 @@
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 15,
+    "now_cm": 20,
     "start": {
      "cm": 20,
-     "p20": 15,
+     "p20": 20,
      "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.0,
+     "p80": 30,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 45,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 7,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 4,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 6,
        "p50_cm": 20
       }
      },
@@ -1070,10 +1070,10 @@
     "~20 cm at the start",
     "6-day pass 396 EUR"
    ],
-   "score": 16.7,
+   "score": 20.0,
    "score_parts": {
     "MONEY": 0,
-    "SNOW": 33
+    "SNOW": 40
    },
    "rank": 10
   }
