@@ -3484,7 +3484,7 @@
     }
     box.innerHTML = h;
   }
-  // ---- powder alert sign-up (CONTRACT powder alert): e-mail + threshold + storm, GET subscribe, double opt-in
+  // ---- powder alert sign-up (CONTRACT powder alert): e-mail + threshold + storm, POST subscribe, double opt-in
   function alertSheet(slug) {
     const x = BY[slug]; if (!x) return;
     const us = U.us(), TH = [10, 20, 30];
@@ -3501,11 +3501,26 @@
       const say = (t, cls) => { msg.hidden = false; msg.className = "msg" + (cls ? " " + cls : ""); msg.textContent = t; };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { say(I18N.t("Please enter a valid e-mail address."), "err"); return; }
       const th = +(el.querySelector('[data-t][aria-pressed="true"]') || {}).dataset.t || 10;
-      const q = new URLSearchParams({ email: em, resorts: slug, threshold: String(th), storm: el.querySelector("[data-as]").checked ? "1" : "0",
-        lang: ["fr", "de", "it", "es"].includes(I18N.lang) ? I18N.lang : "en", units: us ? "imperial" : "metric" });
+      const payload = {
+        email: em, resorts: [slug], threshold: th, storm: !!el.querySelector("[data-as]").checked,
+        lang: ["fr", "de", "it", "es"].includes(I18N.lang) ? I18N.lang : "en", units: us ? "imperial" : "metric",
+      };
       btn.disabled = true;
       try {
-        const r = await SS.api("/v1/alerts/powder/subscribe?" + q.toString(), { auth: false, timeout: 15000 });
+        const apiBase = (SS.S && SS.S.api) || "https://api.snowscope.app";
+        const ctl = new AbortController();
+        const tm = setTimeout(() => ctl.abort(), 15000);
+        let r;
+        try {
+          const resp = await fetch(apiBase + "/v1/alerts/powder/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: ctl.signal,
+          });
+          if (!resp.ok) { const e = new Error("HTTP " + resp.status); e.status = resp.status; throw e; }
+          r = await resp.json();
+        } finally { clearTimeout(tm); }
         say(r && r.status === "active" ? I18N.t("Done - alerts updated.") : I18N.t("Check your inbox to confirm."), "ok");
         SS.hit("/alert/powder/subscribe", "web");
       } catch (e) {
