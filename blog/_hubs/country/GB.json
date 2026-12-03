@@ -1891,6 +1891,101 @@
 },
 "change_vs_yesterday_km2": 150,
 "change_vs_7_days_km2": -11820
+},
+"2026-12-03": {
+"country": "UK",
+"country_code": "GB",
+"date": "2026-12-03",
+"quiet": false,
+"modelled_km2": 37520,
+"snow_km2_today": 230,
+"snow_km2_yesterday": 410,
+"snow_km2_7_days_ago": 13140,
+"new_cm_24h_max": 0,
+"new_cm_72h_max": 1,
+"area_km2_5cm_new_72h": 0,
+"next_3_days_max_cm": 0,
+"next_7_days_max_cm": 4,
+"snowiest_day": "2026-12-09",
+"snowiest_day_cm": 3,
+"first_snow_day": "2026-12-09",
+"hotspots": [
+{
+"name": "the Northwest Highlands",
+"new_cm_72h": 4,
+"lat": 57.293,
+"lon": -5.097
+},
+{
+"name": "Lochaber (Ben Nevis)",
+"new_cm_72h": 3,
+"lat": 56.929,
+"lon": -5.29
+}
+],
+"bands": [
+{
+"from_m": 0,
+"to_m": 500,
+"mean_depth_cm": 0,
+"snow_cover_pct": 0
+},
+{
+"from_m": 500,
+"to_m": 1000,
+"mean_depth_cm": 0,
+"snow_cover_pct": 2
+},
+{
+"from_m": 1000,
+"to_m": 1500,
+"mean_depth_cm": 2,
+"snow_cover_pct": 43
+}
+],
+"snow_line_m": null,
+"white_share_pct": 1,
+"resorts": [
+{
+"name": "Nevis Range",
+"slug": "nevis_range",
+"depth_cm": 17,
+"new_cm_72h": 3,
+"next_3_days_cm": 0,
+"top_m": 1190
+},
+{
+"name": "Glencoe",
+"slug": "glencoe_mountain_resort",
+"depth_cm": 5,
+"new_cm_72h": 1,
+"next_3_days_cm": 0,
+"top_m": 1079
+},
+{
+"name": "Glenshee",
+"slug": "glenshee_ski_center",
+"depth_cm": 5,
+"new_cm_72h": 0,
+"next_3_days_cm": 0,
+"top_m": 1028
+}
+],
+"n_resorts": 30,
+"n_resorts_with_snow": 3,
+"resort_next_until": "2026-12-06",
+"week2": {
+"week1_max_cm": 2,
+"week2_max_cm": 1,
+"week2_days": [
+"2026-12-11",
+"2026-12-17"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -180,
+"change_vs_7_days_km2": -12910
 }
 }
 }
