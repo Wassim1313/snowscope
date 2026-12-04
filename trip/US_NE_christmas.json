@@ -10,7 +10,7 @@
  "budget_eur": 1000.0,
  "currency": "EUR",
  "fx": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "source": "frankfurter.app",
   "rate": null
  },
@@ -18,7 +18,7 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-03",
+ "snow_day0": "2026-12-04",
  "snow_stale": false,
  "projection": true,
  "travel": null,
@@ -35,9 +35,9 @@
    "km": 41.0,
    "lifts": 9,
    "opens": "2026-11-26",
-   "pass_day_eur": 96.27,
-   "pass_day_walkup": 96.27,
-   "pass_day_multi_eur": 73.16,
+   "pass_day_eur": 96.98,
+   "pass_day_walkup": 96.98,
+   "pass_day_multi_eur": 73.7,
    "pass_multi": {
     "days": 5,
     "price": 399.0,
@@ -55,8 +55,8 @@
    "pass_period": "regular",
    "pass_note": "adult 1-day, online advance (resort's own 'advance purchase' rate, $20 off vs walk-up); independent resort (not Epic/Ikon); holiday window per resort's own 2026-27 ticket page",
    "pass_src": "https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets",
-   "night_eur": 100.85,
-   "food_day_eur": 50.43,
+   "night_eur": 101.6,
+   "food_day_eur": 50.8,
    "stay_src": "estimate: Jay Peak is in a remote/rural part of far-northern Vermont with generally lower lodging and food costs than central/southern VT resorts",
    "estimates": [
     "night_eur",
@@ -66,124 +66,18 @@
     "now_cm": 30,
     "start": {
      "cm": 35,
-     "p20": 30,
+     "p20": 35,
      "p50": 35,
-     "p80": 40,
-     "p_ge50": 0.02,
+     "p80": 45,
+     "p_ge50": 0.06,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 35
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 10,
-       "p50_cm": 30
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 439,
-    "hotel_eur": 706,
-    "food_eur": 353,
-    "total_eur": 1498,
-    "room_night_eur": 202,
-    "family4_pass_eur": 1536,
-    "family4_hotel_eur": 2118,
-    "family4_food_eur": 1235,
-    "family4_total_eur": 4889,
-    "family4_per_person_eur": 1222,
-    "pass_basis": "advance 5-day pass",
-    "pass_walkup": 578,
-    "party_total_eur": 1498,
-    "left_eur": -498,
-    "need_eur": 498,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "MID",
-    "pistes": "LOW",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.48,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,498 EUR per person",
-    "only 41 km of pistes",
-    "~35 cm at the start"
-   ],
-   "score": 100.0,
-   "score_parts": {
-    "MONEY": 100,
-    "SNOW": 100
-   },
-   "rank": 1
-  },
-  {
-   "slug": "loon_mountain_resort",
-   "label": "Loon Mountain",
-   "country": "US",
-   "area": "New Hampshire",
-   "lat": 44.04903,
-   "lon": -71.63661,
-   "top_m": 929,
-   "base_m": 262,
-   "km": 46.0,
-   "lifts": 12,
-   "opens": "2026-11-21",
-   "pass_day_eur": 160.45,
-   "pass_day_walkup": 160.45,
-   "pass_day_multi_eur": 121.25,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 175.0,
-    "regular": 99.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner (Boyne) resort; search results showed a wide and inconsistent range (from $89 far in advance up to a $159 'weekday' figure), so the holiday price here is an estimate toward the upper end of that range rather than a single confirmed published figure",
-   "pass_src": "estimate based on https://www.loonmtn.com/lift-tickets/day-ticket and https://www.onthesnow.com/new-hampshire/loon-mountain/lift-tickets (dynamic calendar prices not statically retrievable, Nov 2026)",
-   "night_eur": 128.36,
-   "food_day_eur": 55.01,
-   "stay_src": "estimate: Lincoln NH area hotels (e.g. RiverWalk Resort at Loon Mountain) reported around $260-$291/night total during peak season, halved per person sharing a double room; NH has no sales tax which slightly lowers food costs",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 30,
-    "start": {
-     "cm": 35,
-     "p20": 30,
-     "p50": 35,
-     "p80": 40,
-     "p_ge50": 0.03,
-     "basis": "ensemble+climatology",
-     "normal_cm": 25,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 13,
-       "p50_cm": 35
+       "horizon_days": 13,
+       "snowfall_p50_cm": 11,
+       "p50_cm": 40
       },
       "GFS": {
        "members": 31,
@@ -196,256 +90,44 @@
     }
    },
    "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 899,
-    "food_eur": 385,
-    "total_eur": 2012,
-    "room_night_eur": 257,
-    "family4_pass_eur": 2546,
-    "family4_hotel_eur": 2696,
-    "family4_food_eur": 1348,
-    "family4_total_eur": 6590,
-    "family4_per_person_eur": 1648,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 963,
-    "party_total_eur": 2012,
-    "left_eur": -1012,
-    "need_eur": 1012,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "LOW",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.29,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "2,012 EUR per person",
-    "nights from 128 EUR per person",
-    "only 46 km of pistes"
-   ],
-   "score": 60.0,
-   "score_parts": {
-    "MONEY": 20,
-    "SNOW": 100
-   },
-   "rank": 2
-  },
-  {
-   "slug": "stowe",
-   "label": "Stowe",
-   "country": "US",
-   "area": "Vermont",
-   "lat": 44.53036,
-   "lon": -72.78816,
-   "top_m": 1112,
-   "base_m": 400,
-   "km": 67.0,
-   "lifts": 12,
-   "opens": "2026-11-21",
-   "pass_day_eur": 206.29,
-   "pass_day_walkup": 206.29,
-   "pass_day_multi_eur": 91.82,
-   "pass_multi": {
-    "days": 7,
-    "price": 701.0,
-    "ccy": "USD",
-    "per_day": 100.14,
-    "estimated": false,
-    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
-    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 225.0,
-    "regular": 169.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance, dynamic by date; 2026-27 adult day tickets reported in the $169-$239 range with weekday listed around $207; holiday figure is a representative peak-week price, not exact published holiday rate",
-   "pass_src": "https://www.onthesnow.com/vermont/stowe-mountain-resort/lift-tickets (official stowe.com ticket calendar did not return static prices for this fetch, Nov 2026)",
-   "night_eur": 146.69,
-   "food_day_eur": 64.18,
-   "stay_src": "estimate: based on Stowe hotel search (general range ~$90-$500+/night, Green Mountain Inn Christmas package ~$534 pp/2 nights) and Stowe's higher cost tier vs other VT resorts; food slightly above Killington/Okemo tier",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 20,
-    "start": {
-     "cm": 20,
-     "p20": 20,
-     "p50": 20,
-     "p80": 30,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 30,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 17,
-       "p50_cm": 25
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 6,
-       "p50_cm": 20
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 551,
-    "hotel_eur": 1027,
-    "food_eur": 449,
-    "total_eur": 2027,
-    "room_night_eur": 293,
-    "family4_pass_eur": 1928,
-    "family4_hotel_eur": 3081,
-    "family4_food_eur": 1572,
-    "family4_total_eur": 6581,
-    "family4_per_person_eur": 1645,
-    "pass_basis": "advance 7-day pass",
-    "pass_walkup": 1238,
-    "party_total_eur": 2027,
-    "left_eur": -1027,
-    "need_eur": 1027,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.22,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "2,027 EUR per person",
-    "nights from 147 EUR per person",
-    "~20 cm at the start"
-   ],
-   "score": 33.8,
-   "score_parts": {
-    "MONEY": 18,
-    "SNOW": 50
-   },
-   "rank": 3
-  },
-  {
-   "slug": "sugarbush_resort",
-   "label": "Sugarbush",
-   "country": "US",
-   "area": "Vermont",
-   "lat": 44.14817,
-   "lon": -72.90809,
-   "top_m": 1238,
-   "base_m": 461,
-   "km": 80.0,
-   "lifts": 18,
-   "opens": "2026-11-21",
-   "pass_day_eur": 182.45,
-   "pass_day_walkup": 182.45,
-   "pass_day_multi_eur": 121.25,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 199.0,
-    "regular": 129.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance; Sugarbush publishes a flat weekday ($129) / weekend ($199) adult online price rather than per-day dynamic calendar pricing for 2026-27 (Ikon-partner resort); holiday period treated as weekend-tier pricing",
-   "pass_src": "https://www.sugarbush.com/plan-your-trip/lift-tickets",
-   "night_eur": 119.19,
-   "food_day_eur": 59.59,
-   "stay_src": "estimate: based on general Mad River Valley (Warren/Waitsfield VT) lodging cost tier, similar to Killington/Okemo, plus ~$20-25 on-mountain lunch",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 15,
-    "start": {
-     "cm": 15,
-     "p20": 15,
-     "p50": 15,
-     "p80": 20,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 20,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 20
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 15
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 834,
-    "food_eur": 417,
-    "total_eur": 1979,
-    "room_night_eur": 238,
-    "family4_pass_eur": 2546,
-    "family4_hotel_eur": 2503,
-    "family4_food_eur": 1460,
-    "family4_total_eur": 6509,
-    "family4_per_person_eur": 1627,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 1095,
-    "party_total_eur": 1979,
-    "left_eur": -979,
-    "need_eur": 979,
+    "pass_eur": 442,
+    "hotel_eur": 711,
+    "food_eur": 356,
+    "total_eur": 1509,
+    "room_night_eur": 203,
+    "family4_pass_eur": 1548,
+    "family4_hotel_eur": 2134,
+    "family4_food_eur": 1245,
+    "family4_total_eur": 4927,
+    "family4_per_person_eur": 1232,
+    "pass_basis": "advance 5-day pass",
+    "pass_walkup": 582,
+    "party_total_eur": 1509,
+    "left_eur": -509,
+    "need_eur": 509,
     "fits": false
    },
    "tiers": {
     "pass": "HIGH",
     "hotel": "MID",
-    "pistes": "MID",
+    "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.12,
+   "value_cm_per_eur": 0.47,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "1,979 EUR per person",
-    "~15 cm at the start",
-    "4-day pass 529 USD"
+    "1,509 EUR per person",
+    "only 41 km of pistes",
+    "~35 cm at the start"
    ],
-   "score": 29.2,
+   "score": 100.0,
    "score_parts": {
-    "MONEY": 25,
-    "SNOW": 33
+    "MONEY": 100,
+    "SNOW": 100
    },
-   "rank": 4
+   "rank": 1
   },
   {
    "slug": "sunday_river",
@@ -459,9 +141,9 @@
    "km": 86.0,
    "lifts": 20,
    "opens": "2026-11-18",
-   "pass_day_eur": 145.78,
-   "pass_day_walkup": 145.78,
-   "pass_day_multi_eur": 121.25,
+   "pass_day_eur": 146.86,
+   "pass_day_walkup": 146.86,
+   "pass_day_multi_eur": 122.15,
    "pass_multi": {
     "days": 4,
     "price": 529.0,
@@ -479,56 +161,56 @@
    "pass_period": "holiday",
    "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner (Boyne) resort; 2026-27 adult day tickets reported ranging ~$89-$159 at peak, with weekday ~$81/weekend ~$117 cited separately; holiday figure is the top of that reported peak range",
    "pass_src": "https://www.sundayriver.com/lift-tickets/full-day ; range cross-checked via https://www.onthesnow.com/maine/sunday-river/lift-tickets (Nov 2026)",
-   "night_eur": 110.02,
-   "food_day_eur": 55.01,
+   "night_eur": 110.83,
+   "food_day_eur": 55.42,
    "stay_src": "estimate: based on Sunday River condo-rental search (condos roughly $120-$680/night total depending on size), per-person figure assumes sharing a 2-4 person condo; Bethel ME area food costs modest",
    "estimates": [
     "night_eur",
     "food_day_eur"
    ],
    "snow": {
-    "now_cm": 0,
+    "now_cm": 25,
     "start": {
-     "cm": 10,
-     "p20": 5,
-     "p50": 10,
-     "p80": 15,
-     "p_ge50": 0.0,
+     "cm": 30,
+     "p20": 30,
+     "p50": 30,
+     "p80": 40,
+     "p_ge50": 0.02,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 14,
-       "p50_cm": 10
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
+       "p50_cm": 35
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 5
+       "snowfall_p50_cm": 10,
+       "p50_cm": 30
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 770,
-    "food_eur": 385,
-    "total_eur": 1883,
-    "room_night_eur": 220,
-    "family4_pass_eur": 2546,
-    "family4_hotel_eur": 2310,
-    "family4_food_eur": 1348,
-    "family4_total_eur": 6204,
-    "family4_per_person_eur": 1551,
+    "pass_eur": 733,
+    "hotel_eur": 776,
+    "food_eur": 388,
+    "total_eur": 1897,
+    "room_night_eur": 222,
+    "family4_pass_eur": 2565,
+    "family4_hotel_eur": 2328,
+    "family4_food_eur": 1358,
+    "family4_total_eur": 6251,
+    "family4_per_person_eur": 1563,
     "pass_basis": "advance 4-day pass",
-    "pass_walkup": 875,
-    "party_total_eur": 1883,
-    "left_eur": -883,
-    "need_eur": 883,
+    "pass_walkup": 881,
+    "party_total_eur": 1897,
+    "left_eur": -897,
+    "need_eur": 897,
     "fits": false
    },
    "tiers": {
@@ -537,19 +219,337 @@
     "pistes": "MID",
     "snow": "LOW"
    },
+   "value_cm_per_eur": 0.25,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,897 EUR per person",
+    "~30 cm at the start",
+    "4-day pass 529 USD"
+   ],
+   "score": 62.9,
+   "score_parts": {
+    "MONEY": 40,
+    "SNOW": 86
+   },
+   "rank": 2
+  },
+  {
+   "slug": "stowe",
+   "label": "Stowe",
+   "country": "US",
+   "area": "Vermont",
+   "lat": 44.53036,
+   "lon": -72.78816,
+   "top_m": 1112,
+   "base_m": 400,
+   "km": 67.0,
+   "lifts": 12,
+   "opens": "2026-11-21",
+   "pass_day_eur": 207.81,
+   "pass_day_walkup": 207.81,
+   "pass_day_multi_eur": 92.49,
+   "pass_multi": {
+    "days": 7,
+    "price": 701.0,
+    "ccy": "USD",
+    "per_day": 100.14,
+    "estimated": false,
+    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
+    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 225.0,
+    "regular": 169.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance, dynamic by date; 2026-27 adult day tickets reported in the $169-$239 range with weekday listed around $207; holiday figure is a representative peak-week price, not exact published holiday rate",
+   "pass_src": "https://www.onthesnow.com/vermont/stowe-mountain-resort/lift-tickets (official stowe.com ticket calendar did not return static prices for this fetch, Nov 2026)",
+   "night_eur": 147.78,
+   "food_day_eur": 64.65,
+   "stay_src": "estimate: based on Stowe hotel search (general range ~$90-$500+/night, Green Mountain Inn Christmas package ~$534 pp/2 nights) and Stowe's higher cost tier vs other VT resorts; food slightly above Killington/Okemo tier",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 25,
+    "start": {
+     "cm": 30,
+     "p20": 25,
+     "p50": 30,
+     "p80": 35,
+     "p_ge50": 0.01,
+     "basis": "ensemble+climatology",
+     "normal_cm": 30,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 14,
+       "p50_cm": 30
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 4,
+       "p50_cm": 25
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 555,
+    "hotel_eur": 1034,
+    "food_eur": 453,
+    "total_eur": 2042,
+    "room_night_eur": 296,
+    "family4_pass_eur": 1942,
+    "family4_hotel_eur": 3103,
+    "family4_food_eur": 1584,
+    "family4_total_eur": 6629,
+    "family4_per_person_eur": 1657,
+    "pass_basis": "advance 7-day pass",
+    "pass_walkup": 1247,
+    "party_total_eur": 2042,
+    "left_eur": -1042,
+    "need_eur": 1042,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.32,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "2,042 EUR per person",
+    "nights from 148 EUR per person",
+    "~30 cm at the start"
+   ],
+   "score": 51.7,
+   "score_parts": {
+    "MONEY": 18,
+    "SNOW": 86
+   },
+   "rank": 3
+  },
+  {
+   "slug": "loon_mountain_resort",
+   "label": "Loon Mountain",
+   "country": "US",
+   "area": "New Hampshire",
+   "lat": 44.04903,
+   "lon": -71.63661,
+   "top_m": 929,
+   "base_m": 262,
+   "km": 46.0,
+   "lifts": 12,
+   "opens": "2026-11-21",
+   "pass_day_eur": 161.63,
+   "pass_day_walkup": 161.63,
+   "pass_day_multi_eur": 122.15,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 175.0,
+    "regular": 99.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner (Boyne) resort; search results showed a wide and inconsistent range (from $89 far in advance up to a $159 'weekday' figure), so the holiday price here is an estimate toward the upper end of that range rather than a single confirmed published figure",
+   "pass_src": "estimate based on https://www.loonmtn.com/lift-tickets/day-ticket and https://www.onthesnow.com/new-hampshire/loon-mountain/lift-tickets (dynamic calendar prices not statically retrievable, Nov 2026)",
+   "night_eur": 129.31,
+   "food_day_eur": 55.42,
+   "stay_src": "estimate: Lincoln NH area hotels (e.g. RiverWalk Resort at Loon Mountain) reported around $260-$291/night total during peak season, halved per person sharing a double room; NH has no sales tax which slightly lowers food costs",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 20,
+    "start": {
+     "cm": 20,
+     "p20": 20,
+     "p50": 20,
+     "p80": 25,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 25,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
+       "p50_cm": 25
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 6,
+       "p50_cm": 20
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 733,
+    "hotel_eur": 905,
+    "food_eur": 388,
+    "total_eur": 2026,
+    "room_night_eur": 259,
+    "family4_pass_eur": 2565,
+    "family4_hotel_eur": 2715,
+    "family4_food_eur": 1358,
+    "family4_total_eur": 6638,
+    "family4_per_person_eur": 1660,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 970,
+    "party_total_eur": 2026,
+    "left_eur": -1026,
+    "need_eur": 1026,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "LOW",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.16,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "2,026 EUR per person",
+    "nights from 129 EUR per person",
+    "only 46 km of pistes"
+   ],
+   "score": 38.6,
+   "score_parts": {
+    "MONEY": 20,
+    "SNOW": 57
+   },
+   "rank": 4
+  },
+  {
+   "slug": "sugarbush_resort",
+   "label": "Sugarbush",
+   "country": "US",
+   "area": "Vermont",
+   "lat": 44.14817,
+   "lon": -72.90809,
+   "top_m": 1238,
+   "base_m": 461,
+   "km": 80.0,
+   "lifts": 18,
+   "opens": "2026-11-21",
+   "pass_day_eur": 183.8,
+   "pass_day_walkup": 183.8,
+   "pass_day_multi_eur": 122.15,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 199.0,
+    "regular": 129.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance; Sugarbush publishes a flat weekday ($129) / weekend ($199) adult online price rather than per-day dynamic calendar pricing for 2026-27 (Ikon-partner resort); holiday period treated as weekend-tier pricing",
+   "pass_src": "https://www.sugarbush.com/plan-your-trip/lift-tickets",
+   "night_eur": 120.07,
+   "food_day_eur": 60.04,
+   "stay_src": "estimate: based on general Mad River Valley (Warren/Waitsfield VT) lodging cost tier, similar to Killington/Okemo, plus ~$20-25 on-mountain lunch",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 10,
+    "start": {
+     "cm": 10,
+     "p20": 10,
+     "p50": 10,
+     "p80": 20,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 20,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 9,
+       "p50_cm": 15
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 3,
+       "p50_cm": 10
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 733,
+    "hotel_eur": 840,
+    "food_eur": 420,
+    "total_eur": 1993,
+    "room_night_eur": 240,
+    "family4_pass_eur": 2565,
+    "family4_hotel_eur": 2521,
+    "family4_food_eur": 1471,
+    "family4_total_eur": 6557,
+    "family4_per_person_eur": 1639,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 1103,
+    "party_total_eur": 1993,
+    "left_eur": -993,
+    "need_eur": 993,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
    "value_cm_per_eur": 0.08,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "1,883 EUR per person",
-    "~10 cm at the start",
-    "4-day pass 529 USD"
+    "1,993 EUR per person",
+    "nights from 120 EUR per person",
+    "~10 cm at the start"
    ],
-   "score": 28.3,
+   "score": 26.9,
    "score_parts": {
-    "MONEY": 40,
-    "SNOW": 17
+    "MONEY": 25,
+    "SNOW": 29
    },
    "rank": 5
   },
@@ -565,9 +565,9 @@
    "km": 61.0,
    "lifts": 19,
    "opens": "2026-11-21",
-   "pass_day_eur": 182.45,
-   "pass_day_walkup": 182.45,
-   "pass_day_multi_eur": 91.82,
+   "pass_day_eur": 183.8,
+   "pass_day_walkup": 183.8,
+   "pass_day_multi_eur": 92.49,
    "pass_multi": {
     "days": 7,
     "price": 701.0,
@@ -585,8 +585,8 @@
    "pass_period": "holiday",
    "pass_note": "adult 1-day, online advance, dynamic by date; Epic-pass resort (Vail Resorts); 2026-27 adult day tickets reported ranging ~$139-$229 (weekday ~$157/weekend ~$176 cited separately); holiday figure represents a peak late-Dec day",
    "pass_src": "https://www.mountsnow.com/plan-your-trip/lift-access/passes.aspx ; range cross-checked via https://www.onthesnow.com/vermont/mount-snow/lift-tickets (Nov 2026)",
-   "night_eur": 119.19,
-   "food_day_eur": 59.59,
+   "night_eur": 120.07,
+   "food_day_eur": 60.04,
    "stay_src": "estimate: West Dover/Wilmington VT area lodging, mid-range tier similar to Killington/Okemo, plus typical on-mountain lunch cost",
    "estimates": [
     "night_eur",
@@ -595,9 +595,9 @@
    "snow": {
     "now_cm": 0,
     "start": {
-     "cm": 5,
+     "cm": 0,
      "p20": 0,
-     "p50": 5,
+     "p50": 0,
      "p80": 10,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -605,14 +605,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 12,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
        "p50_cm": 5
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 5,
+       "snowfall_p50_cm": 4,
        "p50_cm": 0
       }
      },
@@ -620,127 +620,21 @@
     }
    },
    "cost": {
-    "pass_eur": 551,
-    "hotel_eur": 834,
-    "food_eur": 417,
-    "total_eur": 1802,
-    "room_night_eur": 238,
-    "family4_pass_eur": 1928,
-    "family4_hotel_eur": 2503,
-    "family4_food_eur": 1460,
-    "family4_total_eur": 5891,
-    "family4_per_person_eur": 1473,
+    "pass_eur": 555,
+    "hotel_eur": 840,
+    "food_eur": 420,
+    "total_eur": 1815,
+    "room_night_eur": 240,
+    "family4_pass_eur": 1942,
+    "family4_hotel_eur": 2521,
+    "family4_food_eur": 1471,
+    "family4_total_eur": 5934,
+    "family4_per_person_eur": 1484,
     "pass_basis": "advance 7-day pass",
-    "pass_walkup": 1095,
-    "party_total_eur": 1802,
-    "left_eur": -802,
-    "need_eur": 802,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.05,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,802 EUR per person",
-    "~5 cm at the start",
-    "7-day pass 701 USD"
-   ],
-   "score": 26.3,
-   "score_parts": {
-    "MONEY": 53,
-    "SNOW": 0
-   },
-   "rank": 6
-  },
-  {
-   "slug": "stratton_mountain_resort",
-   "label": "Stratton",
-   "country": "US",
-   "area": "Vermont",
-   "lat": 43.10215,
-   "lon": -72.91156,
-   "top_m": 1183,
-   "base_m": 607,
-   "km": 72.0,
-   "lifts": 17,
-   "opens": "2026-11-25",
-   "pass_day_eur": 191.62,
-   "pass_day_walkup": 191.62,
-   "pass_day_multi_eur": 121.25,
-   "pass_multi": {
-    "days": 4,
-    "price": 529.0,
-    "ccy": "USD",
-    "per_day": 132.25,
-    "estimated": false,
-    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
-    "src": "https://www.ikonpass.com/en/passes/session-pass"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 209.0,
-    "regular": 139.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner resort; 2026-27 Stratton publishes an explicit 'Peak Days + Weekends' adult rate of $209, with weekday/weekend list prices of $201/$229 and early-booking online rates as low as $127-$139",
-   "pass_src": "https://www.onthesnow.com/vermont/stratton-mountain/lift-tickets ; early-booking rate via https://www.stratton.com/plan-your-trip/deals-and-packages/early-booking-offer",
-   "night_eur": 137.53,
-   "food_day_eur": 64.18,
-   "stay_src": "estimate: Stratton/Manchester VT area is on the pricier side similar to Stowe; general hotel/condo search context, no exact Christmas-week figure found",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 15,
-    "start": {
-     "cm": 20,
-     "p20": 15,
-     "p50": 20,
-     "p80": 25,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 20,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 20
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 15
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 728,
-    "hotel_eur": 963,
-    "food_eur": 449,
-    "total_eur": 2140,
-    "room_night_eur": 275,
-    "family4_pass_eur": 2546,
-    "family4_hotel_eur": 2888,
-    "family4_food_eur": 1572,
-    "family4_total_eur": 7006,
-    "family4_per_person_eur": 1752,
-    "pass_basis": "advance 4-day pass",
-    "pass_walkup": 1150,
-    "party_total_eur": 2140,
-    "left_eur": -1140,
-    "need_eur": 1140,
+    "pass_walkup": 1103,
+    "party_total_eur": 1815,
+    "left_eur": -815,
+    "need_eur": 815,
     "fits": false
    },
    "tiers": {
@@ -749,21 +643,21 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.16,
+   "value_cm_per_eur": null,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "2,140 EUR per person",
-    "nights from 138 EUR per person",
-    "~20 cm at the start"
+    "1,815 EUR per person",
+    "nights from 120 EUR per person",
+    "~0 cm at the start"
    ],
-   "score": 25.0,
+   "score": 26.4,
    "score_parts": {
-    "MONEY": 0,
-    "SNOW": 50
+    "MONEY": 53,
+    "SNOW": 0
    },
-   "rank": 7
+   "rank": 6
   },
   {
    "slug": "okemo_mountain",
@@ -777,9 +671,9 @@
    "km": 70.0,
    "lifts": 21,
    "opens": "2026-11-21",
-   "pass_day_eur": 209.96,
-   "pass_day_walkup": 209.96,
-   "pass_day_multi_eur": 91.82,
+   "pass_day_eur": 211.51,
+   "pass_day_walkup": 211.51,
+   "pass_day_multi_eur": 92.49,
    "pass_multi": {
     "days": 7,
     "price": 701.0,
@@ -797,8 +691,8 @@
    "pass_period": "holiday",
    "pass_note": "adult 1-day, online advance, dynamic by date; Epic-pass resort (Vail Resorts); 2026-27 adult day tickets reported ranging ~$149-$239 (weekday ~$161/weekend ~$219 cited separately); holiday figure represents a peak late-Dec day",
    "pass_src": "https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx ; range cross-checked via https://www.onthesnow.com/vermont/okemo-mountain-resort/lift-tickets (Nov 2026)",
-   "night_eur": 123.77,
-   "food_day_eur": 59.59,
+   "night_eur": 124.69,
+   "food_day_eur": 60.04,
    "stay_src": "estimate: based on Ludlow VT area lodging cost tier (similar to Killington), plus typical $20-25 on-mountain lunch",
    "estimates": [
     "night_eur",
@@ -807,9 +701,9 @@
    "snow": {
     "now_cm": 0,
     "start": {
-     "cm": 5,
+     "cm": 0,
      "p20": 0,
-     "p50": 5,
+     "p50": 0,
      "p80": 10,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -817,14 +711,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 12,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 8,
        "p50_cm": 5
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 5,
+       "snowfall_p50_cm": 3,
        "p50_cm": 0
       }
      },
@@ -832,21 +726,21 @@
     }
    },
    "cost": {
-    "pass_eur": 551,
-    "hotel_eur": 866,
-    "food_eur": 417,
-    "total_eur": 1834,
-    "room_night_eur": 248,
-    "family4_pass_eur": 1928,
-    "family4_hotel_eur": 2599,
-    "family4_food_eur": 1460,
-    "family4_total_eur": 5987,
-    "family4_per_person_eur": 1497,
+    "pass_eur": 555,
+    "hotel_eur": 873,
+    "food_eur": 420,
+    "total_eur": 1848,
+    "room_night_eur": 249,
+    "family4_pass_eur": 1942,
+    "family4_hotel_eur": 2618,
+    "family4_food_eur": 1471,
+    "family4_total_eur": 6031,
+    "family4_per_person_eur": 1508,
     "pass_basis": "advance 7-day pass",
-    "pass_walkup": 1260,
-    "party_total_eur": 1834,
-    "left_eur": -834,
-    "need_eur": 834,
+    "pass_walkup": 1269,
+    "party_total_eur": 1848,
+    "left_eur": -848,
+    "need_eur": 848,
     "fits": false
    },
    "tiers": {
@@ -855,21 +749,21 @@
     "pistes": "MID",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.05,
+   "value_cm_per_eur": null,
    "pros": [
     "solid all-rounder"
    ],
    "cons": [
-    "1,834 EUR per person",
-    "nights from 124 EUR per person",
-    "~5 cm at the start"
+    "1,848 EUR per person",
+    "nights from 125 EUR per person",
+    "~0 cm at the start"
    ],
    "score": 23.8,
    "score_parts": {
     "MONEY": 48,
     "SNOW": 0
    },
-   "rank": 8
+   "rank": 7
   },
   {
    "slug": "killington",
@@ -883,9 +777,9 @@
    "km": 107.0,
    "lifts": 22,
    "opens": "2026-11-17",
-   "pass_day_eur": 164.11,
-   "pass_day_walkup": 164.11,
-   "pass_day_multi_eur": 101.77,
+   "pass_day_eur": 165.33,
+   "pass_day_walkup": 165.33,
+   "pass_day_multi_eur": 102.52,
    "pass_multi": {
     "days": 4,
     "price": 444.0,
@@ -903,8 +797,8 @@
    "pass_period": "holiday",
    "pass_note": "adult 1-day, online advance, dynamic by date; resort/OnTheSnow list 2026-27 adult day tickets ranging roughly $129-$219, walk-up window rate seen at $225; holiday figure here is a representative late-Dec price, regular is a typical mid-Jan online-advance midweek price",
    "pass_src": "https://killington.com/lift-tickets ; range cross-checked via https://www.onthesnow.com/vermont/killington-resort/lift-tickets (Nov 2026)",
-   "night_eur": 128.36,
-   "food_day_eur": 59.59,
+   "night_eur": 129.31,
+   "food_day_eur": 60.04,
    "stay_src": "estimate: based on Orbitz/Booking.com/Priceline Killington-area hotel listings (avg ~$223/night double occupancy, higher at Christmas) halved per person, plus typical $20-25 on-mountain lunch + simple breakfast/dinner",
    "estimates": [
     "night_eur",
@@ -914,7 +808,7 @@
     "now_cm": 0,
     "start": {
      "cm": 5,
-     "p20": 5,
+     "p20": 0,
      "p50": 5,
      "p80": 10,
      "p_ge50": 0.0,
@@ -923,36 +817,36 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 12,
-       "p50_cm": 10
+       "horizon_days": 13,
+       "snowfall_p50_cm": 9,
+       "p50_cm": 5
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 5,
-       "p50_cm": 5
+       "snowfall_p50_cm": 3,
+       "p50_cm": 0
       }
      },
      "winters": 46
     }
    },
    "cost": {
-    "pass_eur": 611,
-    "hotel_eur": 899,
-    "food_eur": 417,
-    "total_eur": 1927,
-    "room_night_eur": 257,
-    "family4_pass_eur": 2137,
-    "family4_hotel_eur": 2696,
-    "family4_food_eur": 1460,
-    "family4_total_eur": 6293,
-    "family4_per_person_eur": 1573,
+    "pass_eur": 615,
+    "hotel_eur": 905,
+    "food_eur": 420,
+    "total_eur": 1940,
+    "room_night_eur": 259,
+    "family4_pass_eur": 2153,
+    "family4_hotel_eur": 2715,
+    "family4_food_eur": 1471,
+    "family4_total_eur": 6339,
+    "family4_per_person_eur": 1585,
     "pass_basis": "advance 4-day pass",
-    "pass_walkup": 985,
-    "party_total_eur": 1927,
-    "left_eur": -927,
-    "need_eur": 927,
+    "pass_walkup": 992,
+    "party_total_eur": 1940,
+    "left_eur": -940,
+    "need_eur": 940,
     "fits": false
    },
    "tiers": {
@@ -966,14 +860,120 @@
     "solid all-rounder"
    ],
    "cons": [
-    "1,927 EUR per person",
-    "nights from 128 EUR per person",
+    "1,940 EUR per person",
+    "nights from 129 EUR per person",
     "~5 cm at the start"
    ],
-   "score": 16.6,
+   "score": 23.8,
    "score_parts": {
     "MONEY": 33,
-    "SNOW": 0
+    "SNOW": 14
+   },
+   "rank": 8
+  },
+  {
+   "slug": "stratton_mountain_resort",
+   "label": "Stratton",
+   "country": "US",
+   "area": "Vermont",
+   "lat": 43.10215,
+   "lon": -72.91156,
+   "top_m": 1183,
+   "base_m": 607,
+   "km": 72.0,
+   "lifts": 17,
+   "opens": "2026-11-25",
+   "pass_day_eur": 193.04,
+   "pass_day_walkup": 193.04,
+   "pass_day_multi_eur": 122.15,
+   "pass_multi": {
+    "days": 4,
+    "price": 529.0,
+    "ccy": "USD",
+    "per_day": 132.25,
+    "estimated": false,
+    "note": "Ikon Session Pass 4-Day, adult 23+, 2026-27 season, advance online purchase",
+    "src": "https://www.ikonpass.com/en/passes/session-pass"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 209.0,
+    "regular": 139.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance, dynamic by date; Ikon-partner resort; 2026-27 Stratton publishes an explicit 'Peak Days + Weekends' adult rate of $209, with weekday/weekend list prices of $201/$229 and early-booking online rates as low as $127-$139",
+   "pass_src": "https://www.onthesnow.com/vermont/stratton-mountain/lift-tickets ; early-booking rate via https://www.stratton.com/plan-your-trip/deals-and-packages/early-booking-offer",
+   "night_eur": 138.54,
+   "food_day_eur": 64.65,
+   "stay_src": "estimate: Stratton/Manchester VT area is on the pricier side similar to Stowe; general hotel/condo search context, no exact Christmas-week figure found",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 15,
+    "start": {
+     "cm": 15,
+     "p20": 15,
+     "p50": 15,
+     "p80": 25,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 20,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 12,
+       "p50_cm": 20
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 4,
+       "p50_cm": 15
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 733,
+    "hotel_eur": 970,
+    "food_eur": 453,
+    "total_eur": 2156,
+    "room_night_eur": 277,
+    "family4_pass_eur": 2565,
+    "family4_hotel_eur": 2909,
+    "family4_food_eur": 1584,
+    "family4_total_eur": 7058,
+    "family4_per_person_eur": 1764,
+    "pass_basis": "advance 4-day pass",
+    "pass_walkup": 1158,
+    "party_total_eur": 2156,
+    "left_eur": -1156,
+    "need_eur": 1156,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.12,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "2,156 EUR per person",
+    "nights from 139 EUR per person",
+    "~15 cm at the start"
+   ],
+   "score": 21.4,
+   "score_parts": {
+    "MONEY": 0,
+    "SNOW": 43
    },
    "rank": 9
   }

@@ -10,7 +10,7 @@
  "budget_eur": 1000.0,
  "currency": "EUR",
  "fx": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "source": "frankfurter.app",
   "rate": null
  },
@@ -18,116 +18,11 @@
   "MONEY",
   "SNOW"
  ],
- "snow_day0": "2026-12-03",
+ "snow_day0": "2026-12-04",
  "snow_stale": false,
  "projection": true,
  "travel": null,
  "resorts": [
-  {
-   "slug": "are",
-   "label": "Åre",
-   "country": "SE",
-   "area": "Jamtland",
-   "lat": 63.40571,
-   "lon": 13.02728,
-   "top_m": 1318,
-   "base_m": 389,
-   "km": 116.0,
-   "lifts": 48,
-   "opens": "2026-12-12",
-   "pass_day_eur": 74.58,
-   "pass_day_walkup": 74.58,
-   "pass_day_multi_eur": 54.62,
-   "pass_multi": {
-    "days": 6,
-    "price": 3669.0,
-    "ccy": "SEK",
-    "per_day": 611.5,
-    "estimated": false,
-    "note": "6-8 day SkiPass flat price band, advance-online rate (same-day 3919 SEK)",
-    "src": "https://www.skistar.com/sv/boka-online/skipass/are"
-   },
-   "pass_day_local": {
-    "ccy": "SEK",
-    "holiday": 835.0,
-    "regular": 750.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "SkiStar dynamic pricing; 835 SEK reported as the 2026-27 adult day rate (peak weeks), 750 SEK the from-price in lower-demand periods",
-   "pass_src": "https://www.freeride.se/liftkortspriser-sverige-fjallen/",
-   "night_eur": 80.39,
-   "food_day_eur": 35.73,
-   "stay_src": "estimate: Are village hotels ~110-180 USD/night per room on booking.com (~SEK 1000-1900 total for 2); on-mountain dagens lunch 120-180 SEK + village dinner 200-400 SEK",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 30,
-    "start": {
-     "cm": 45,
-     "p20": 40,
-     "p50": 45,
-     "p80": 50,
-     "p_ge50": 0.19,
-     "basis": "ensemble+climatology",
-     "normal_cm": 50,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 37,
-       "p50_cm": 45
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 31,
-       "p50_cm": 45
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 328,
-    "hotel_eur": 563,
-    "food_eur": 250,
-    "total_eur": 1141,
-    "room_night_eur": 161,
-    "family4_pass_eur": 1147,
-    "family4_hotel_eur": 1688,
-    "family4_food_eur": 875,
-    "family4_total_eur": 3710,
-    "family4_per_person_eur": 928,
-    "pass_basis": "advance 6-day pass",
-    "pass_walkup": 447,
-    "party_total_eur": 1141,
-    "left_eur": -141,
-    "need_eur": 141,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "MID",
-    "hotel": "MID",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": 0.82,
-   "pros": [
-    "48 lifts"
-   ],
-   "cons": [
-    "1,141 EUR per person",
-    "~45 cm at the start"
-   ],
-   "score": 93.4,
-   "score_parts": {
-    "MONEY": 87,
-    "SNOW": 100
-   },
-   "rank": 1
-  },
   {
    "slug": "hemsedal",
    "label": "Hemsedal",
@@ -140,9 +35,9 @@
    "km": 48.0,
    "lifts": 22,
    "opens": "2026-12-11",
-   "pass_day_eur": 84.13,
-   "pass_day_walkup": 84.13,
-   "pass_day_multi_eur": 55.3,
+   "pass_day_eur": 84.2,
+   "pass_day_walkup": 84.2,
+   "pass_day_multi_eur": 55.35,
    "pass_multi": {
     "days": 6,
     "price": 3546.0,
@@ -160,8 +55,8 @@
    "pass_period": "holiday",
    "pass_note": "SkiStar dynamic pricing, 755-899 NOK range reported for 2026-27 adult day pass",
    "pass_src": "https://www.skiinfo.no/ostlandet/hemsedal/heiskort",
-   "night_eur": 88.9,
-   "food_day_eur": 42.11,
+   "night_eur": 88.98,
+   "food_day_eur": 42.15,
    "stay_src": "estimate: Hemsedal high-season average ~286 USD/night per room (tripadvisor), one of the pricier Norwegian resorts; Norway restaurant pricing similar to Trysil",
    "estimates": [
     "night_eur",
@@ -171,23 +66,23 @@
     "now_cm": 40,
     "start": {
      "cm": 45,
-     "p20": 45,
+     "p20": 40,
      "p50": 45,
      "p80": 50,
-     "p_ge50": 0.24,
+     "p_ge50": 0.22,
      "basis": "ensemble+climatology",
      "normal_cm": 90,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 9,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
        "p50_cm": 45
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 10,
+       "snowfall_p50_cm": 7,
        "p50_cm": 45
       }
      },
@@ -196,20 +91,20 @@
    },
    "cost": {
     "pass_eur": 332,
-    "hotel_eur": 622,
+    "hotel_eur": 623,
     "food_eur": 295,
-    "total_eur": 1249,
+    "total_eur": 1250,
     "room_night_eur": 178,
-    "family4_pass_eur": 1161,
-    "family4_hotel_eur": 1867,
-    "family4_food_eur": 1032,
-    "family4_total_eur": 4060,
-    "family4_per_person_eur": 1015,
+    "family4_pass_eur": 1162,
+    "family4_hotel_eur": 1869,
+    "family4_food_eur": 1033,
+    "family4_total_eur": 4064,
+    "family4_per_person_eur": 1016,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 505,
-    "party_total_eur": 1249,
-    "left_eur": -249,
-    "need_eur": 249,
+    "party_total_eur": 1250,
+    "left_eur": -250,
+    "need_eur": 250,
     "fits": false
    },
    "tiers": {
@@ -223,14 +118,119 @@
     "solid all-rounder"
    ],
    "cons": [
-    "1,249 EUR per person",
+    "1,250 EUR per person",
     "only 48 km of pistes",
     "~45 cm at the start"
    ],
-   "score": 89.5,
+   "score": 89.4,
    "score_parts": {
     "MONEY": 79,
     "SNOW": 100
+   },
+   "rank": 1
+  },
+  {
+   "slug": "are",
+   "label": "Åre",
+   "country": "SE",
+   "area": "Jamtland",
+   "lat": 63.40571,
+   "lon": 13.02728,
+   "top_m": 1318,
+   "base_m": 389,
+   "km": 116.0,
+   "lifts": 48,
+   "opens": "2026-12-12",
+   "pass_day_eur": 74.4,
+   "pass_day_walkup": 74.4,
+   "pass_day_multi_eur": 54.49,
+   "pass_multi": {
+    "days": 6,
+    "price": 3669.0,
+    "ccy": "SEK",
+    "per_day": 611.5,
+    "estimated": false,
+    "note": "6-8 day SkiPass flat price band, advance-online rate (same-day 3919 SEK)",
+    "src": "https://www.skistar.com/sv/boka-online/skipass/are"
+   },
+   "pass_day_local": {
+    "ccy": "SEK",
+    "holiday": 835.0,
+    "regular": 750.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "SkiStar dynamic pricing; 835 SEK reported as the 2026-27 adult day rate (peak weeks), 750 SEK the from-price in lower-demand periods",
+   "pass_src": "https://www.freeride.se/liftkortspriser-sverige-fjallen/",
+   "night_eur": 80.2,
+   "food_day_eur": 35.64,
+   "stay_src": "estimate: Are village hotels ~110-180 USD/night per room on booking.com (~SEK 1000-1900 total for 2); on-mountain dagens lunch 120-180 SEK + village dinner 200-400 SEK",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 30,
+    "start": {
+     "cm": 40,
+     "p20": 40,
+     "p50": 40,
+     "p80": 50,
+     "p_ge50": 0.1,
+     "basis": "ensemble+climatology",
+     "normal_cm": 50,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 31,
+       "p50_cm": 45
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 24,
+       "p50_cm": 40
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 327,
+    "hotel_eur": 561,
+    "food_eur": 249,
+    "total_eur": 1137,
+    "room_night_eur": 160,
+    "family4_pass_eur": 1144,
+    "family4_hotel_eur": 1684,
+    "family4_food_eur": 873,
+    "family4_total_eur": 3701,
+    "family4_per_person_eur": 925,
+    "pass_basis": "advance 6-day pass",
+    "pass_walkup": 446,
+    "party_total_eur": 1137,
+    "left_eur": -137,
+    "need_eur": 137,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "MID",
+    "hotel": "MID",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.73,
+   "pros": [
+    "48 lifts"
+   ],
+   "cons": [
+    "1,137 EUR per person",
+    "~40 cm at the start"
+   ],
+   "score": 86.3,
+   "score_parts": {
+    "MONEY": 87,
+    "SNOW": 86
    },
    "rank": 2
   },
@@ -246,9 +246,9 @@
    "km": 90.0,
    "lifts": 98,
    "opens": "2026-11-28",
-   "pass_day_eur": 71.45,
-   "pass_day_walkup": 71.45,
-   "pass_day_multi_eur": 46.5,
+   "pass_day_eur": 71.29,
+   "pass_day_walkup": 71.29,
+   "pass_day_multi_eur": 46.39,
    "pass_multi": {
     "days": 6,
     "price": 3124.0,
@@ -266,8 +266,8 @@
    "pass_period": "holiday",
    "pass_note": "SkiStar dynamic pricing; 715 SEK is the published 2026-27 Lindvallen/Hogfjallet adult day rate (+4% YoY), holiday figure is a dynamic-pricing estimate",
    "pass_src": "https://pistat.se/liftkortspriser",
-   "night_eur": 62.52,
-   "food_day_eur": 33.94,
+   "night_eur": 62.37,
+   "food_day_eur": 33.86,
    "stay_src": "estimate: Salen cheap-hotel average ~107 USD/night, 3-star ~209 USD/night per room on booking.com; on-mountain lunch ~195 SEK confirmed (SkiStar Salen), Salen is one of the pricier food destinations in Sweden despite budget lodging",
    "estimates": [
     "night_eur",
@@ -277,23 +277,23 @@
     "now_cm": 20,
     "start": {
      "cm": 25,
-     "p20": 25,
+     "p20": 20,
      "p50": 25,
-     "p80": 30,
+     "p80": 25,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 7,
        "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 8,
+       "snowfall_p50_cm": 4,
        "p50_cm": 25
       }
      },
@@ -301,20 +301,20 @@
     }
    },
    "cost": {
-    "pass_eur": 279,
-    "hotel_eur": 438,
-    "food_eur": 238,
-    "total_eur": 955,
+    "pass_eur": 278,
+    "hotel_eur": 437,
+    "food_eur": 237,
+    "total_eur": 952,
     "room_night_eur": 125,
-    "family4_pass_eur": 977,
-    "family4_hotel_eur": 1313,
-    "family4_food_eur": 832,
-    "family4_total_eur": 3122,
-    "family4_per_person_eur": 780,
+    "family4_pass_eur": 974,
+    "family4_hotel_eur": 1310,
+    "family4_food_eur": 830,
+    "family4_total_eur": 3114,
+    "family4_per_person_eur": 778,
     "pass_basis": "advance 6-day pass",
-    "pass_walkup": 429,
-    "party_total_eur": 955,
-    "left_eur": 45,
+    "pass_walkup": 428,
+    "party_total_eur": 952,
+    "left_eur": 48,
     "need_eur": 0,
     "fits": true
    },
@@ -380,9 +380,9 @@
    "snow": {
     "now_cm": 25,
     "start": {
-     "cm": 30,
+     "cm": 25,
      "p20": 25,
-     "p50": 30,
+     "p50": 25,
      "p80": 30,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -390,14 +390,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 13,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 10,
        "p50_cm": 30
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 8,
        "p50_cm": 25
       }
      },
@@ -428,19 +428,19 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.68,
+   "value_cm_per_eur": 0.57,
    "pros": [
     "6-day pass 265 EUR"
    ],
    "cons": [
     "1,175 EUR per person",
     "only 25 km of pistes",
-    "~30 cm at the start"
+    "~25 cm at the start"
    ],
-   "score": 70.7,
+   "score": 63.5,
    "score_parts": {
     "MONEY": 84,
-    "SNOW": 57
+    "SNOW": 43
    },
    "rank": 4
   },
@@ -456,9 +456,9 @@
    "km": 39.0,
    "lifts": 17,
    "opens": "2026-11-28",
-   "pass_day_eur": 65.41,
-   "pass_day_walkup": 65.41,
-   "pass_day_multi_eur": 51.45,
+   "pass_day_eur": 65.47,
+   "pass_day_walkup": 65.47,
+   "pass_day_multi_eur": 51.5,
    "pass_multi": {
     "days": 6,
     "price": 3299.0,
@@ -476,8 +476,8 @@
    "pass_period": "holiday",
    "pass_note": "Alpinco dynamic pricing, 599-699 NOK range reported for the 2026-27 adult day pass",
    "pass_src": "https://www.onthesnow.co.uk/eastern-norway/hafjell/skipass",
-   "night_eur": 65.5,
-   "food_day_eur": 37.43,
+   "night_eur": 65.56,
+   "food_day_eur": 37.46,
    "stay_src": "estimate: Hafjell/Lillehammer area, mid-range Norwegian pricing, Olympic-legacy family resort",
    "estimates": [
     "night_eur",
@@ -496,14 +496,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 6,
-       "p50_cm": 20
+       "p50_cm": 25
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 7,
+       "snowfall_p50_cm": 4,
        "p50_cm": 20
       }
      },
@@ -516,13 +516,13 @@
     "food_eur": 262,
     "total_eur": 1030,
     "room_night_eur": 131,
-    "family4_pass_eur": 1080,
-    "family4_hotel_eur": 1376,
-    "family4_food_eur": 917,
-    "family4_total_eur": 3373,
-    "family4_per_person_eur": 843,
+    "family4_pass_eur": 1081,
+    "family4_hotel_eur": 1377,
+    "family4_food_eur": 918,
+    "family4_total_eur": 3376,
+    "family4_per_person_eur": 844,
     "pass_basis": "advance 6-day pass",
-    "pass_walkup": 392,
+    "pass_walkup": 393,
     "party_total_eur": 1030,
     "left_eur": -30,
     "need_eur": 30,
@@ -543,9 +543,9 @@
     "only 39 km of pistes",
     "~20 cm at the start"
    ],
-   "score": 61.6,
+   "score": 61.5,
    "score_parts": {
-    "MONEY": 95,
+    "MONEY": 94,
     "SNOW": 29
    },
    "rank": 5
@@ -562,9 +562,9 @@
    "km": 35.0,
    "lifts": 20,
    "opens": "2026-11-28",
-   "pass_day_eur": 74.77,
-   "pass_day_walkup": 74.77,
-   "pass_day_multi_eur": 49.69,
+   "pass_day_eur": 74.83,
+   "pass_day_walkup": 74.83,
+   "pass_day_multi_eur": 49.73,
    "pass_multi": {
     "days": 6,
     "price": 3186.0,
@@ -582,8 +582,8 @@
    "pass_period": "holiday",
    "pass_note": "dynamic pricing, 693-799 NOK range reported for the 2026-27 adult day pass",
    "pass_src": "https://www.skiinfo.no/ostlandet/geilo/heiskort",
-   "night_eur": 70.18,
-   "food_day_eur": 39.3,
+   "night_eur": 70.24,
+   "food_day_eur": 39.34,
    "stay_src": "estimate: Geilo is slightly cheaper than Hemsedal/Trysil, a traditional lower-key Norwegian resort town",
    "estimates": [
     "night_eur",
@@ -602,14 +602,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 11,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 9,
+       "snowfall_p50_cm": 7,
        "p50_cm": 15
       }
      },
@@ -618,20 +618,20 @@
    },
    "cost": {
     "pass_eur": 298,
-    "hotel_eur": 491,
+    "hotel_eur": 492,
     "food_eur": 275,
-    "total_eur": 1064,
+    "total_eur": 1065,
     "room_night_eur": 140,
-    "family4_pass_eur": 1043,
-    "family4_hotel_eur": 1474,
-    "family4_food_eur": 963,
-    "family4_total_eur": 3480,
-    "family4_per_person_eur": 870,
+    "family4_pass_eur": 1044,
+    "family4_hotel_eur": 1475,
+    "family4_food_eur": 964,
+    "family4_total_eur": 3483,
+    "family4_per_person_eur": 871,
     "pass_basis": "advance 6-day pass",
     "pass_walkup": 449,
-    "party_total_eur": 1064,
-    "left_eur": -64,
-    "need_eur": 64,
+    "party_total_eur": 1065,
+    "left_eur": -65,
+    "need_eur": 65,
     "fits": false
    },
    "tiers": {
@@ -645,11 +645,11 @@
     "solid all-rounder"
    ],
    "cons": [
-    "1,064 EUR per person",
+    "1,065 EUR per person",
     "only 35 km of pistes",
     "~15 cm at the start"
    ],
-   "score": 53.3,
+   "score": 53.1,
    "score_parts": {
     "MONEY": 92,
     "SNOW": 14
@@ -668,9 +668,9 @@
    "km": 101.0,
    "lifts": 40,
    "opens": "2026-11-28",
-   "pass_day_eur": 84.22,
-   "pass_day_walkup": 84.22,
-   "pass_day_multi_eur": 56.47,
+   "pass_day_eur": 84.29,
+   "pass_day_walkup": 84.29,
+   "pass_day_multi_eur": 56.52,
    "pass_multi": {
     "days": 6,
     "price": 3621.0,
@@ -688,8 +688,8 @@
    "pass_period": "holiday",
    "pass_note": "SkiStar dynamic pricing; 803 NOK is the recently published 2026-27 adult day rate, Christmas/New Year typically runs higher - holiday figure is an estimate",
    "pass_src": "https://www.skiinfo.no/ostlandet/trysil/heiskort",
-   "night_eur": 79.54,
-   "food_day_eur": 42.11,
+   "night_eur": 79.61,
+   "food_day_eur": 42.15,
    "stay_src": "estimate: Trysil winter high-season average ~187 USD/night per room (tripadvisor/booking); Norway restaurant lunch 200-400 NOK + dinner 350-600 NOK",
    "estimates": [
     "night_eur",
@@ -708,15 +708,15 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 6,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 7,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 8,
-       "p50_cm": 15
+       "snowfall_p50_cm": 4,
+       "p50_cm": 10
       }
      },
      "winters": 46
@@ -728,13 +728,13 @@
     "food_eur": 295,
     "total_eur": 1191,
     "room_night_eur": 159,
-    "family4_pass_eur": 1186,
-    "family4_hotel_eur": 1670,
-    "family4_food_eur": 1032,
-    "family4_total_eur": 3888,
-    "family4_per_person_eur": 972,
+    "family4_pass_eur": 1187,
+    "family4_hotel_eur": 1672,
+    "family4_food_eur": 1033,
+    "family4_total_eur": 3892,
+    "family4_per_person_eur": 973,
     "pass_basis": "advance 6-day pass",
-    "pass_walkup": 505,
+    "pass_walkup": 506,
     "party_total_eur": 1191,
     "left_eur": -191,
     "need_eur": 191,
@@ -754,7 +754,7 @@
     "1,191 EUR per person",
     "~15 cm at the start"
    ],
-   "score": 48.7,
+   "score": 48.6,
    "score_parts": {
     "MONEY": 83,
     "SNOW": 14
@@ -773,9 +773,9 @@
    "km": 38.0,
    "lifts": 14,
    "opens": "2026-11-28",
-   "pass_day_eur": 53.25,
-   "pass_day_walkup": 53.25,
-   "pass_day_multi_eur": 51.45,
+   "pass_day_eur": 53.29,
+   "pass_day_walkup": 53.29,
+   "pass_day_multi_eur": 51.5,
    "pass_multi": {
     "days": 6,
     "price": 3299.0,
@@ -793,8 +793,8 @@
    "pass_period": "holiday",
    "pass_note": "569 NOK is the flat published adult day rate; limited public dynamic-pricing detail found specifically for Kvitfjell, so holiday = regular here",
    "pass_src": "https://www.skiinfo.no/ostlandet/kvitfjell/heiskort",
-   "night_eur": 60.83,
-   "food_day_eur": 37.43,
+   "night_eur": 60.88,
+   "food_day_eur": 37.46,
    "stay_src": "estimate: Kvitfjell is quieter/smaller than sister resort Hafjell with similar regional pricing, limited on-mountain lodging",
    "estimates": [
     "night_eur",
@@ -813,14 +813,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 6,
        "p50_cm": 15
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 6,
+       "snowfall_p50_cm": 3,
        "p50_cm": 10
       }
      },
@@ -833,13 +833,13 @@
     "food_eur": 262,
     "total_eur": 997,
     "room_night_eur": 122,
-    "family4_pass_eur": 1080,
-    "family4_hotel_eur": 1277,
-    "family4_food_eur": 917,
-    "family4_total_eur": 3274,
-    "family4_per_person_eur": 818,
+    "family4_pass_eur": 1081,
+    "family4_hotel_eur": 1278,
+    "family4_food_eur": 918,
+    "family4_total_eur": 3277,
+    "family4_per_person_eur": 819,
     "pass_basis": "advance 6-day pass",
-    "pass_walkup": 319,
+    "pass_walkup": 320,
     "party_total_eur": 997,
     "left_eur": 3,
     "need_eur": 0,
@@ -859,7 +859,7 @@
     "only 38 km of pistes",
     "~10 cm at the start"
    ],
-   "score": 48.5,
+   "score": 48.4,
    "score_parts": {
     "MONEY": 97,
     "SNOW": 0
@@ -908,9 +908,9 @@
    "snow": {
     "now_cm": 15,
     "start": {
-     "cm": 20,
+     "cm": 15,
      "p20": 15,
-     "p50": 20,
+     "p50": 15,
      "p80": 20,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
@@ -918,14 +918,14 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
+       "horizon_days": 13,
        "snowfall_p50_cm": 10,
        "p50_cm": 20
       },
       "GFS": {
        "members": 31,
        "horizon_days": 33,
-       "snowfall_p50_cm": 8,
+       "snowfall_p50_cm": 7,
        "p50_cm": 15
       }
      },
@@ -956,7 +956,7 @@
     "pistes": "LOW",
     "snow": "LOW"
    },
-   "value_cm_per_eur": 0.44,
+   "value_cm_per_eur": 0.33,
    "pros": [
     "solid all-rounder"
    ],
@@ -965,10 +965,10 @@
     "nights from 150 EUR per person",
     "only 18 km of pistes"
    ],
-   "score": 39.9,
+   "score": 32.7,
    "score_parts": {
     "MONEY": 51,
-    "SNOW": 29
+    "SNOW": 14
    },
    "rank": 9
   },
@@ -1024,8 +1024,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 14,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 13,
+       "snowfall_p50_cm": 9,
        "p50_cm": 15
       },
       "GFS": {
