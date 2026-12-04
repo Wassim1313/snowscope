@@ -68,16 +68,16 @@
      "cm": 35,
      "p20": 35,
      "p50": 35,
-     "p80": 45,
-     "p_ge50": 0.06,
+     "p80": 40,
+     "p_ge50": 0.07,
      "basis": "ensemble+climatology",
      "normal_cm": 25,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 11,
-       "p50_cm": 40
+       "horizon_days": 14,
+       "snowfall_p50_cm": 14,
+       "p50_cm": 35
       },
       "GFS": {
        "members": 31,
@@ -175,14 +175,14 @@
      "p20": 30,
      "p50": 30,
      "p80": 40,
-     "p_ge50": 0.02,
+     "p_ge50": 0.01,
      "basis": "ensemble+climatology",
      "normal_cm": 30,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 14,
        "p50_cm": 35
       },
       "GFS": {
@@ -287,8 +287,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 14,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 16,
        "p50_cm": 30
       },
       "GFS": {
@@ -393,8 +393,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 10,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 12,
        "p50_cm": 25
       },
       "GFS": {
@@ -448,6 +448,112 @@
    "rank": 4
   },
   {
+   "slug": "mount_snow",
+   "label": "Mount Snow",
+   "country": "US",
+   "area": "Vermont",
+   "lat": 42.96253,
+   "lon": -72.91024,
+   "top_m": 1093,
+   "base_m": 591,
+   "km": 61.0,
+   "lifts": 19,
+   "opens": "2026-11-21",
+   "pass_day_eur": 183.8,
+   "pass_day_walkup": 183.8,
+   "pass_day_multi_eur": 92.49,
+   "pass_multi": {
+    "days": 7,
+    "price": 701.0,
+    "ccy": "USD",
+    "per_day": 100.14,
+    "estimated": false,
+    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
+    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
+   },
+   "pass_day_local": {
+    "ccy": "USD",
+    "holiday": 199.0,
+    "regular": 139.0
+   },
+   "pass_period": "holiday",
+   "pass_note": "adult 1-day, online advance, dynamic by date; Epic-pass resort (Vail Resorts); 2026-27 adult day tickets reported ranging ~$139-$229 (weekday ~$157/weekend ~$176 cited separately); holiday figure represents a peak late-Dec day",
+   "pass_src": "https://www.mountsnow.com/plan-your-trip/lift-access/passes.aspx ; range cross-checked via https://www.onthesnow.com/vermont/mount-snow/lift-tickets (Nov 2026)",
+   "night_eur": 120.07,
+   "food_day_eur": 60.04,
+   "stay_src": "estimate: West Dover/Wilmington VT area lodging, mid-range tier similar to Killington/Okemo, plus typical on-mountain lunch cost",
+   "estimates": [
+    "night_eur",
+    "food_day_eur"
+   ],
+   "snow": {
+    "now_cm": 0,
+    "start": {
+     "cm": 5,
+     "p20": 0,
+     "p50": 5,
+     "p80": 10,
+     "p_ge50": 0.0,
+     "basis": "ensemble+climatology",
+     "normal_cm": 20,
+     "families": {
+      "ECMWF": {
+       "members": 51,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 13,
+       "p50_cm": 5
+      },
+      "GFS": {
+       "members": 31,
+       "horizon_days": 33,
+       "snowfall_p50_cm": 4,
+       "p50_cm": 0
+      }
+     },
+     "winters": 46
+    }
+   },
+   "cost": {
+    "pass_eur": 555,
+    "hotel_eur": 840,
+    "food_eur": 420,
+    "total_eur": 1815,
+    "room_night_eur": 240,
+    "family4_pass_eur": 1942,
+    "family4_hotel_eur": 2521,
+    "family4_food_eur": 1471,
+    "family4_total_eur": 5934,
+    "family4_per_person_eur": 1484,
+    "pass_basis": "advance 7-day pass",
+    "pass_walkup": 1103,
+    "party_total_eur": 1815,
+    "left_eur": -815,
+    "need_eur": 815,
+    "fits": false
+   },
+   "tiers": {
+    "pass": "HIGH",
+    "hotel": "HIGH",
+    "pistes": "MID",
+    "snow": "LOW"
+   },
+   "value_cm_per_eur": 0.05,
+   "pros": [
+    "solid all-rounder"
+   ],
+   "cons": [
+    "1,815 EUR per person",
+    "nights from 120 EUR per person",
+    "~5 cm at the start"
+   ],
+   "score": 33.5,
+   "score_parts": {
+    "MONEY": 53,
+    "SNOW": 14
+   },
+   "rank": 5
+  },
+  {
    "slug": "sugarbush_resort",
    "label": "Sugarbush",
    "country": "US",
@@ -492,15 +598,15 @@
      "cm": 10,
      "p20": 10,
      "p50": 10,
-     "p80": 20,
+     "p80": 15,
      "p_ge50": 0.0,
      "basis": "ensemble+climatology",
      "normal_cm": 20,
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 9,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 12,
        "p50_cm": 15
       },
       "GFS": {
@@ -550,112 +656,6 @@
    "score_parts": {
     "MONEY": 25,
     "SNOW": 29
-   },
-   "rank": 5
-  },
-  {
-   "slug": "mount_snow",
-   "label": "Mount Snow",
-   "country": "US",
-   "area": "Vermont",
-   "lat": 42.96253,
-   "lon": -72.91024,
-   "top_m": 1093,
-   "base_m": 591,
-   "km": 61.0,
-   "lifts": 19,
-   "opens": "2026-11-21",
-   "pass_day_eur": 183.8,
-   "pass_day_walkup": 183.8,
-   "pass_day_multi_eur": 92.49,
-   "pass_multi": {
-    "days": 7,
-    "price": 701.0,
-    "ccy": "USD",
-    "per_day": 100.14,
-    "estimated": false,
-    "note": "Epic Day Pass 7-Day unrestricted tier (no blackout dates, holiday-valid), 2026-27 adult, advance online",
-    "src": "https://www.onthesnow.com/news/epic-pass-buyers-guide/"
-   },
-   "pass_day_local": {
-    "ccy": "USD",
-    "holiday": 199.0,
-    "regular": 139.0
-   },
-   "pass_period": "holiday",
-   "pass_note": "adult 1-day, online advance, dynamic by date; Epic-pass resort (Vail Resorts); 2026-27 adult day tickets reported ranging ~$139-$229 (weekday ~$157/weekend ~$176 cited separately); holiday figure represents a peak late-Dec day",
-   "pass_src": "https://www.mountsnow.com/plan-your-trip/lift-access/passes.aspx ; range cross-checked via https://www.onthesnow.com/vermont/mount-snow/lift-tickets (Nov 2026)",
-   "night_eur": 120.07,
-   "food_day_eur": 60.04,
-   "stay_src": "estimate: West Dover/Wilmington VT area lodging, mid-range tier similar to Killington/Okemo, plus typical on-mountain lunch cost",
-   "estimates": [
-    "night_eur",
-    "food_day_eur"
-   ],
-   "snow": {
-    "now_cm": 0,
-    "start": {
-     "cm": 0,
-     "p20": 0,
-     "p50": 0,
-     "p80": 10,
-     "p_ge50": 0.0,
-     "basis": "ensemble+climatology",
-     "normal_cm": 20,
-     "families": {
-      "ECMWF": {
-       "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 10,
-       "p50_cm": 5
-      },
-      "GFS": {
-       "members": 31,
-       "horizon_days": 33,
-       "snowfall_p50_cm": 4,
-       "p50_cm": 0
-      }
-     },
-     "winters": 46
-    }
-   },
-   "cost": {
-    "pass_eur": 555,
-    "hotel_eur": 840,
-    "food_eur": 420,
-    "total_eur": 1815,
-    "room_night_eur": 240,
-    "family4_pass_eur": 1942,
-    "family4_hotel_eur": 2521,
-    "family4_food_eur": 1471,
-    "family4_total_eur": 5934,
-    "family4_per_person_eur": 1484,
-    "pass_basis": "advance 7-day pass",
-    "pass_walkup": 1103,
-    "party_total_eur": 1815,
-    "left_eur": -815,
-    "need_eur": 815,
-    "fits": false
-   },
-   "tiers": {
-    "pass": "HIGH",
-    "hotel": "HIGH",
-    "pistes": "MID",
-    "snow": "LOW"
-   },
-   "value_cm_per_eur": null,
-   "pros": [
-    "solid all-rounder"
-   ],
-   "cons": [
-    "1,815 EUR per person",
-    "nights from 120 EUR per person",
-    "~0 cm at the start"
-   ],
-   "score": 26.4,
-   "score_parts": {
-    "MONEY": 53,
-    "SNOW": 0
    },
    "rank": 6
   },
@@ -711,8 +711,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 8,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 11,
        "p50_cm": 5
       },
       "GFS": {
@@ -817,8 +817,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 9,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 11,
        "p50_cm": 5
       },
       "GFS": {
@@ -923,8 +923,8 @@
      "families": {
       "ECMWF": {
        "members": 51,
-       "horizon_days": 13,
-       "snowfall_p50_cm": 12,
+       "horizon_days": 14,
+       "snowfall_p50_cm": 15,
        "p50_cm": 20
       },
       "GFS": {
