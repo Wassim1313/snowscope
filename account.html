@@ -49,10 +49,11 @@
       (window.SSPay && SSPay.enabled() ? ' <button class="btn ghost" style="margin-top:8px" data-buy-pro>Get Pro</button>' : "");
     else if (S.pro) pro = '<p class="kv"><span><span class="pro"><span class="ms f">workspace_premium</span>PRO</span> You have SnowScope Pro.</span></p>' +
       (ent.lifetime ? "<p>Yours forever.</p>" : ent.expiry_utc ? "<p>" + (ent.auto_renewing ? "Renews on " : "Until ") + date(ent.expiry_utc) + ".</p>" : acc.comp_until ? "<p>Until " + date(acc.comp_until) + ".</p>" : "") +
-      (ent.payment_issue ? '<p class="warn">There is a problem with your payment. ' + (ent.source === "paddle" ? "Update your card with Manage or cancel below." : "Fix it in Google Play → Subscriptions.") + "</p>" : "") +
+      (ent.payment_issue ? '<p class="warn">There is a problem with your payment. ' + (ent.source === "paddle" ? "Update your card with Manage or cancel below." : (window.SSNative || ent.source === "apple" || ent.source === "app_store") ? "Fix it in your Apple Account → Subscriptions." : "Fix it in Google Play → Subscriptions.") + "</p>" : "") +
       (ent.source === "paddle" && !ent.lifetime ? '<button class="btn tonal" style="margin-top:6px" data-manage-pro>Manage or cancel</button>' : "") +
       "<p>No ads on the website, and every map layer and day.</p>";
-    else pro = "<p>Free plan" + (S.noAds ? " without ads" : "") + '.</p>' + (window.SSPay && SSPay.enabled() ? '<button class="btn ski" style="margin-top:8px" data-buy-pro>Get Pro</button> <a class="linkbtn" href="refund.html">Refunds and cancelling</a>'
+    else pro = "<p>Free plan" + (S.noAds ? " without ads" : "") + '.</p>' + (window.SSNative && SSNative.paywall ? '<button type="button" class="btn ski" style="margin-top:8px" data-native-paywall>SnowScope Pro</button>'
+      : window.SSPay && SSPay.enabled() ? '<button class="btn ski" style="margin-top:8px" data-buy-pro>Get Pro</button> <a class="linkbtn" href="refund.html">Refunds and cancelling</a>'
       : '<a class="btn ski" style="margin-top:8px" href="' + esc(SS.appUrl("account")) + '">Get Pro in the app</a>');
     box.innerHTML = '<h1>Your account</h1>' + (note ? '<p class="msg ok">' + esc(note) + "</p>" : "") +
       '<div class="card"><h2>' + esc(u.displayName || u.email || "Signed in") + "</h2><p>" + esc(u.email || u.phoneNumber || "") + "</p>" +

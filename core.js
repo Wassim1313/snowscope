@@ -665,6 +665,11 @@
     if (sellOpen) return null;
     const src = String(o.src || feature || "pro").replace(/[^a-z0-9_]/gi, "").slice(0, 24) || "pro";
     const native = isNative();
+    if (native && window.SSNative && typeof SSNative.paywall === "function") {
+      seen.set();
+      hit("/pro/sell/" + src + "/show", "web");
+      return SSNative.paywall({ feature, title: PT(o.title || SELL_TITLE[feature] || "SnowScope Pro"), line: o.line ? PT(o.line) : "", src });
+    }
     const pay = !native && !!(window.SSPay && SSPay.enabled());
     const bullets = ["Every day of the forecast, not just the next 2", "72-hour and 7-day snow totals, hour by hour",
       "The full powder ranking and unlimited powder alerts",
@@ -751,6 +756,9 @@
   }, 5000);
 
   function upsell(what) {
+    if (isNative() && window.SSNative && typeof SSNative.paywall === "function") {
+      return SSNative.paywall({ line: what || "", src: "upsell" });
+    }
     if (proSplit()) return proSell("", { line: what || "", src: "upsell" });   // mode pro: one sales sheet everywhere
     const scoped = !!(S.pro && S.scope);
     const m = modal(head('<span class="pro"><span class="ms f">lock</span>PRO</span>') +
