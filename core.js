@@ -1139,7 +1139,7 @@
   // Shows a big, platform-smart iOS / Android / Desktop QR popup after 60 s of active human browsing across the session.
   // Never shows inside the native apps, never to bots/crawlers, never on legal/account/download pages, and lets the
   // visitor continue using the website cleanly after a short reading pause (4 s), with a 24 h cooldown (7 d after install click).
-  const AG_AFTER_S = 60, AG_PAUSE_S = 4, AG_COOLDOWN_MS = 24 * 3600 * 1000, AG_CLICKED_MS = 7 * 864e5;
+  const AG_AFTER_S = 60, AG_AFTER_MOBILE_S = 28, AG_PAUSE_S = 4, AG_COOLDOWN_MS = 24 * 3600 * 1000, AG_CLICKED_MS = 7 * 864e5;
   const AG_SKIP = /(^|\/)(download|account|pricing|refund|privacy|terms|legal|delete|sources|contact|welcome|studio|404)(\.html|\/|$)/i;
   const AG_FALLBACK_IOS = "6838321925", AG_FALLBACK_PLAY = "snowruler.app";
   const AG_COPY = {
@@ -1153,13 +1153,13 @@
       sub_desktop: "Scan with your phone camera to unlock alerts and live mountain tools.",
       p1_ios: "Morning powder push alerts for your favourite resorts",
       p2_ios: "Instant 3D snow map, freezing level & snow line",
-      p3_ios: "Real vs. machine snow across 2,000+ ski resorts",
+      p3_ios: "Real vs. machine snow across 3,800+ ski resorts",
       p1_and: "Summit AI offline peak scanner — works in Airplane Mode",
       p2_and: "Morning powder push alerts for your favourite resorts",
       p3_and: "3D snow map, Ski Days tracker & real vs. machine snow",
       p1_dsk: "Morning powder push alerts straight to your phone",
       p2_dsk: "Live 3D snow map & real vs. machine snow breakdown",
-      p3_dsk: "Free on iPhone & Android — 2,000+ ski resorts",
+      p3_dsk: "Free on iPhone & Android — 3,800+ ski resorts",
       cta_ios: "Download Free on App Store", cta_and: "Get Free on Google Play",
       scan: "Scan with your phone camera",
       wait: "Continue on website ({s}s)", cont: "Continue using website →",
@@ -1175,13 +1175,13 @@
       sub_desktop: "Scannez avec votre téléphone pour recevoir les alertes neige.",
       p1_ios: "Alertes push poudreuse chaque matin pour vos stations",
       p2_ios: "Carte neige 3D instantanée et limite pluie-neige",
-      p3_ios: "Neige naturelle vs neige de culture sur 2 000+ stations",
+      p3_ios: "Neige naturelle vs neige de culture sur 3 800+ stations",
       p1_and: "Summit AI : identifiez chaque sommet hors-ligne (mode avion)",
       p2_and: "Alertes push poudreuse chaque matin pour vos stations",
       p3_and: "Carte neige 3D, suivi Ski Days et neige naturelle vs canon",
       p1_dsk: "Alertes poudreuse chaque matin sur votre téléphone",
       p2_dsk: "Carte neige 3D et part neige naturelle vs neige de culture",
-      p3_dsk: "Gratuit sur iPhone et Android — 2 000+ stations",
+      p3_dsk: "Gratuit sur iPhone et Android — 3 800+ stations",
       cta_ios: "Télécharger sur l’App Store", cta_and: "Télécharger sur Google Play",
       scan: "Scannez avec l’appareil photo",
       wait: "Continuer sur le site ({s}s)", cont: "Continuer sur le site web →",
@@ -1197,13 +1197,13 @@
       sub_desktop: "Mit der Handykamera scannen und morgens Powder-Alarme erhalten.",
       p1_ios: "Morgendliche Powder-Push-Alarme für deine Skigebiete",
       p2_ios: "Sofortige 3D-Schneekarte & Schneefallgrenze",
-      p3_ios: "Naturschnee vs. Kunstschnee für 2.000+ Skigebiete",
+      p3_ios: "Naturschnee vs. Kunstschnee für 3.800+ Skigebiete",
       p1_and: "Summit AI Offline-Gipfelscanner — funktioniert im Flugmodus",
       p2_and: "Morgendliche Powder-Push-Alarme für deine Skigebiete",
       p3_and: "3D-Schneekarte, Skitage & Naturschnee vs. Kunstschnee",
       p1_dsk: "Morgendliche Powder-Push-Alarme direkt aufs Handy",
       p2_dsk: "3D-Schneekarte & Naturschnee vs. Kunstschnee live",
-      p3_dsk: "Kostenlos für iPhone & Android — 2.000+ Skigebiete",
+      p3_dsk: "Kostenlos für iPhone & Android — 3.800+ Skigebiete",
       cta_ios: "Gratis im App Store laden", cta_and: "Gratis bei Google Play",
       scan: "Mit der Handykamera scannen",
       wait: "Weiter auf der Website ({s}s)", cont: "Weiter auf der Website →",
@@ -1219,13 +1219,13 @@
       sub_desktop: "Inquadra col telefono per attivare allerte powder e mappa 3D.",
       p1_ios: "Notifiche push powder ogni mattina per le tue località",
       p2_ios: "Mappa neve 3D istantanea e quota neve",
-      p3_ios: "Neve naturale vs artificiale in oltre 2.000 località",
+      p3_ios: "Neve naturale vs artificiale in oltre 3.800 località",
       p1_and: "Summit AI: riconosci ogni cima offline in modalità aereo",
       p2_and: "Notifiche push powder ogni mattina per le tue località",
       p3_and: "Mappa neve 3D, Ski Days e neve naturale vs artificiale",
       p1_dsk: "Notifiche push powder ogni mattina sul telefono",
       p2_dsk: "Mappa neve 3D e neve naturale vs artificiale live",
-      p3_dsk: "Gratis su iPhone e Android — oltre 2.000 località",
+      p3_dsk: "Gratis su iPhone e Android — oltre 3.800 località",
       cta_ios: "Scarica gratis su App Store", cta_and: "Scarica gratis su Google Play",
       scan: "Inquadra con la fotocamera",
       wait: "Continua sul sito ({s}s)", cont: "Continua sul sito web →",
@@ -1241,13 +1241,13 @@
       sub_desktop: "Escanea con tu móvil para recibir alertas de nieve fresca.",
       p1_ios: "Alertas push de nieve polvo cada mañana en tus estaciones",
       p2_ios: "Mapa de nieve 3D al instante y cota de nieve",
-      p3_ios: "Nieve natural vs artificial en más de 2.000 estaciones",
+      p3_ios: "Nieve natural vs artificial en más de 3.800 estaciones",
       p1_and: "Summit AI: identifica cada pico sin conexión (modo avión)",
       p2_and: "Alertas push de nieve polvo cada mañana en tus estaciones",
       p3_and: "Mapa 3D, días de esquí y nieve natural vs cañones",
       p1_dsk: "Alertas push de nieve fresca cada mañana en tu móvil",
       p2_dsk: "Mapa 3D y desglose de nieve natural vs artificial",
-      p3_dsk: "Gratis en iPhone y Android — más de 2.000 estaciones",
+      p3_dsk: "Gratis en iPhone y Android — más de 3.800 estaciones",
       cta_ios: "Descargar gratis en App Store", cta_and: "Descargar gratis en Google Play",
       scan: "Escanea con la cámara de tu móvil",
       wait: "Seguir en la web ({s}s)", cont: "Seguir usando la web →",
@@ -1263,13 +1263,13 @@
       sub_desktop: "سكاني الكود بتيليفونك باش تفعّل تنبيهات الثلج والخريطة 3D.",
       p1_ios: "تنبيهات الثلج الصباحية للمحطات المفضلة عندك",
       p2_ios: "خريطة الثلج 3D وحدّ تساقط الثلج لحظة بلحظة",
-      p3_ios: "الثلج الطبيعي مقابل الاصطناعي لأكثر من 2000 محطة",
+      p3_ios: "الثلج الطبيعي مقابل الاصطناعي لأكثر من 3800 محطة",
       p1_and: "Summit AI: تعرّف على القمم بالكاميرا بدون إنترنت",
       p2_and: "تنبيهات الثلج الصباحية للمحطات المفضلة عندك",
       p3_and: "خريطة الثلج 3D وفرق الثلج الطبيعي والاصطناعي",
       p1_dsk: "تنبيهات الثلج الصباحية مباشرة فتيليفونك",
       p2_dsk: "خريطة الثلج 3D والتوقعات اليومية",
-      p3_dsk: "مجاني على iPhone و Android — أكثر من 2000 محطة",
+      p3_dsk: "مجاني على iPhone و Android — أكثر من 3800 محطة",
       cta_ios: "حمّلو مجاناً من App Store", cta_and: "حمّلو مجاناً من Google Play",
       scan: "سكاني بكاميرا التيليفون",
       wait: "كمّل فالموقع ({s}ث)", cont: "كمّل فالموقع الإلكتروني ←",
@@ -1285,13 +1285,13 @@
       sub_desktop: "Scan met je telefooncamera voor poederalerts en live bergtools.",
       p1_ios: "Ochtend-poederalerts voor je favoriete skigebieden",
       p2_ios: "Directe 3D-sneeuwkaart, vorstgrens & sneeuwgrens",
-      p3_ios: "Natuursneeuw vs. kunstsneeuw in 2.000+ skigebieden",
+      p3_ios: "Natuursneeuw vs. kunstsneeuw in 3.800+ skigebieden",
       p1_and: "Summit AI offline toppen-scanner — werkt in vliegtuigmodus",
       p2_and: "Ochtend-poederalerts voor je favoriete skigebieden",
       p3_and: "3D-sneeuwkaart, Skidagen-tracker & natuur- vs. kunstsneeuw",
       p1_dsk: "Ochtend-poederalerts rechtstreeks op je telefoon",
       p2_dsk: "Live 3D-sneeuwkaart & verhouding natuur- vs. kunstsneeuw",
-      p3_dsk: "Gratis op iPhone & Android — 2.000+ skigebieden",
+      p3_dsk: "Gratis op iPhone & Android — 3.800+ skigebieden",
       cta_ios: "Gratis in de App Store", cta_and: "Gratis op Google Play",
       scan: "Scan met je telefooncamera",
       wait: "Verder op de website ({s}s)", cont: "Verder op de website →",
@@ -1538,9 +1538,10 @@
       const q = new URLSearchParams(location.search);
       if (q.get("appgate") === "1") { setTimeout(() => showAppGate(q.get("sim") || platform()), 350); return; }
     } catch { /* ignore */ }
-    // On mobile landing pages (Google / ChatGPT referrals: blog, jobs, resorts, christmas, planner), show slim bar after 12-15 s
-    if (platform() !== "desktop" && (/^\/(blog|jobs|resorts)\//.test(location.pathname) || /^\/(christmas|planner)\.html/.test(location.pathname))) {
-      setTimeout(() => { if (HUMAN && !agOpen) showAppBar(); }, 13000);
+    // On mobile web, show slim App Store / Play bar after 6 s on every landing page (home map, resorts, blog, planner, snowday, etc.)
+    const isMob = platform() !== "desktop";
+    if (isMob) {
+      setTimeout(() => { if (HUMAN && !agOpen) showAppBar(); }, 6000);
     }
     // On desktop, track page views in this session: after 2+ pages (e.g. engaged Google/ChatGPT explorers), show sleek corner app pill
     if (platform() === "desktop") {
@@ -1559,7 +1560,7 @@
       if (document.visibilityState !== "visible" || !HUMAN) return;
       secs += 2;
       try { sessionStorage.setItem("ss_appgate_s", String(secs)); } catch { /* private */ }
-      if (secs < AG_AFTER_S) return;
+      if (secs < (isMob ? AG_AFTER_MOBILE_S : AG_AFTER_S)) return;
       if (document.querySelector(".scrim")) return;            // wait if another modal is open
       clearInterval(iv);
       showAppGate();
