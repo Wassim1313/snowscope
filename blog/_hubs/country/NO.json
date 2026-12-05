@@ -2273,6 +2273,129 @@
 },
 "change_vs_yesterday_km2": -9970,
 "change_vs_7_days_km2": -53300
+},
+"2026-12-05": {
+"country": "Norway",
+"country_code": "NO",
+"date": "2026-12-05",
+"quiet": false,
+"modelled_km2": 282220,
+"snow_km2_today": 212400,
+"snow_km2_yesterday": 219760,
+"snow_km2_7_days_ago": 273240,
+"new_cm_24h_max": 12,
+"new_cm_72h_max": 46,
+"area_km2_5cm_new_72h": 97950,
+"next_3_days_max_cm": 68,
+"next_7_days_max_cm": 81,
+"snowiest_day": "2026-12-07",
+"snowiest_day_cm": 32,
+"first_snow_day": "2026-12-06",
+"hotspots": [
+{
+"name": "the Narvik mountains",
+"new_cm_72h": 104,
+"lat": 68.342,
+"lon": 17.35
+},
+{
+"name": "the Lyngen Alps",
+"new_cm_72h": 61,
+"lat": 69.121,
+"lon": 19.461
+}
+],
+"bands": [
+{
+"from_m": 0,
+"to_m": 500,
+"mean_depth_cm": 6,
+"snow_cover_pct": 55
+},
+{
+"from_m": 500,
+"to_m": 1000,
+"mean_depth_cm": 20,
+"snow_cover_pct": 92
+},
+{
+"from_m": 1000,
+"to_m": 1500,
+"mean_depth_cm": 30,
+"snow_cover_pct": 100
+},
+{
+"from_m": 1500,
+"to_m": 2000,
+"mean_depth_cm": 36,
+"snow_cover_pct": 100
+},
+{
+"from_m": 2000,
+"to_m": 2500,
+"mean_depth_cm": 47,
+"snow_cover_pct": 100
+}
+],
+"snow_line_m": 200,
+"white_share_pct": 75,
+"resorts": [
+{
+"name": "Riksgränsen",
+"slug": "riksgransen",
+"depth_cm": 163,
+"new_cm_72h": 31,
+"next_3_days_cm": 55,
+"top_m": 900
+},
+{
+"name": "Sulitjelma Fjellandsby",
+"slug": "sulitjelma_fjellandsby",
+"depth_cm": 122,
+"new_cm_72h": 21,
+"next_3_days_cm": 57,
+"top_m": 542
+},
+{
+"name": "Tromsø Alpinpark",
+"slug": "troms_alpinpark_norway",
+"depth_cm": 122,
+"new_cm_72h": 17,
+"next_3_days_cm": 38,
+"top_m": null
+},
+{
+"name": "Galdhøpiggen Sommerskisenter",
+"slug": "galdhpiggen_sommerskisenter",
+"depth_cm": 69,
+"new_cm_72h": 5,
+"next_3_days_cm": 2,
+"top_m": 2180
+},
+{
+"name": "Steilia",
+"slug": "steilia",
+"depth_cm": 64,
+"new_cm_72h": 15,
+"next_3_days_cm": 56,
+"top_m": null
+}
+],
+"n_resorts": 155,
+"n_resorts_with_snow": 124,
+"resort_next_until": "2026-12-08",
+"week2": {
+"week1_max_cm": 69,
+"week2_max_cm": 53,
+"week2_days": [
+"2026-12-13",
+"2026-12-19"
+],
+"from_day": 8,
+"to_day": 14
+},
+"change_vs_yesterday_km2": -7360,
+"change_vs_7_days_km2": -60840
 }
 }
 }
